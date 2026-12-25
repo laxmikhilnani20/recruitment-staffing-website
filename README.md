@@ -1,0 +1,117 @@
+# Recruitment & Staffing Platform — website
+
+The static marketing website for the Recruitment & Staffing Platform, built with [Astro](https://astro.build) (v7). It has exactly three pages:
+
+| Page | URL | Source |
+| --- | --- | --- |
+| Home | `/` | `src/pages/index.astro` |
+| About Us | `/about/` | `src/pages/about.astro` |
+| Contact | `/contact/` | `src/pages/contact.astro` |
+
+The brand name is intentionally blank for now: the header shows only the abstract logo mark (`src/components/LogoMark.astro`), and page titles read "Recruitment & Staffing Platform".
+
+## Requirements
+
+- Node.js 22.23.4 or newer (required by Astro 7)
+- npm 9.6.5 or newer
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open <http://localhost:4321/>.
+
+## Build
+
+```bash
+npm run build
+```
+
+The static site is written to `dist/`:
+
+- `dist/index.html` — Home
+- `dist/about/index.html` — About Us
+- `dist/contact/index.html` — Contact
+
+To check the production build locally:
+
+```bash
+npm run preview
+```
+
+Then open <http://localhost:4321/>.
+
+## Where to change things
+
+### Brand name
+
+`src/data/site.ts` → `site.brandName` (currently `''`). Nothing renders a wordmark yet; when the name is chosen, set it there and add it to the places it should appear (for example `src/components/Header.astro` and `src/components/Footer.astro`). Page titles are built from `site.productName` in `src/layouts/BaseLayout.astro`.
+
+### Contact details
+
+`src/data/site.ts` → `site.contact`. Currently placeholders:
+
+```ts
+contact: {
+  email: 'hello@example.com',
+  phone: '+91 00000 00000',
+  location: 'India',
+},
+```
+
+These values are used by the footer (`src/components/Footer.astro`), the contact details card on the Contact page (`src/components/ContactForm.astro`) and the demo form's success message. The email in the success message is inlined at build time, so rebuild after changing it.
+
+### Content
+
+All copy lives in `src/data/`:
+
+- `src/data/site.ts` — product name, description, navigation items and contact details.
+- `src/data/home.ts` — Home page: thread stages and facts, root causes, modules, comparison rows, differentiators, what's new, roles, gates, promises and journey steps.
+- `src/data/about.ts` — About Us page: pillars, principles, roadmap and the never list.
+- `src/data/contact.ts` — Contact page: topics (the form's select options) and FAQs.
+
+The pages render those files through the shared components in `src/components/` and the shared layout in `src/layouts/BaseLayout.astro`.
+
+### Design tokens
+
+`src/styles/global.css` — the `:root` block at the top of the file holds every colour, font, type size, layout and motion token used across the site. Components reference them with `var(--…)`; add or adjust a token there rather than writing literal values in component styles.
+
+### Site URL
+
+`astro.config.mjs` → `site` is the placeholder `https://example.com`. Replace it with the real domain before deploying so canonical URLs are correct.
+
+## Deploy
+
+The site is fully static. Run `npm run build` and deploy the contents of `dist/` to any static host.
+
+Links use directory-style URLs with trailing slashes (`/about/`, `/contact/`) because `build.format: 'directory'` is set in `astro.config.mjs`. Serve `dist/` from the root of a domain so the root-relative links resolve.
+
+### Vercel
+
+- Import the repository; framework preset: Astro.
+- Build command: `npm run build`
+- Output directory: `dist`
+
+### Netlify
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+
+### Cloudflare Pages
+
+- Framework preset: Astro
+- Build command: `npm run build`
+- Build output directory: `dist`
+
+### Any other static host
+
+Upload the contents of `dist/` to the web root, keeping the `about/` and `contact/` directories as they are (for example GitHub Pages, an S3 bucket + CloudFront, or nginx).
+
+## Notes
+
+- The contact form is a demo: `src/components/ContactForm.astro` validates the fields in the browser and shows a success message. It does not send anything and makes no network request.
+- With JavaScript disabled, all content and the FAQ (native `<details>`) still render; only the form falls back to the browser's native validation.
+- Git ignores `node_modules/`, `dist/` and `.astro/` (see `.gitignore`), so the build output is never committed.
