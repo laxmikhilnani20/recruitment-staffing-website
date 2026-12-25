@@ -73,7 +73,7 @@ All copy lives in `src/data/`:
 - `src/data/about.ts` — About Us page: pillars, principles, roadmap, never list.
 - `src/data/contact.ts` — Contact page: topics and FAQs.
 
-The Home and About pages are intentionally minimal (very little copy); edit the arrays in `src/data/` to change the text.
+The Home and About pages are intentionally minimal (very little copy); edit the data files in `src/data/` to change the text. The About Us page is close to its word budget (about 200 visible words), so trim as you add.
 
 The pages render those files through the shared components in `src/components/` and the shared layout in `src/layouts/BaseLayout.astro`.
 

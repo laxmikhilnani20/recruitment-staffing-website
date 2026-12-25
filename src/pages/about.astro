@@ -88,10 +88,6 @@ import { pillars, principles, roadmap, neverList } from '../data/about';
 </BaseLayout>
 
 <style>
-  .section {
-    scroll-margin-top: 88px;
-  }
-
   /* Hero */
   .hero {
     padding-top: clamp(40px, 6vw, 72px);
@@ -182,6 +178,7 @@ import { pillars, principles, roadmap, neverList } from '../data/about';
     font-weight: 500;
     line-height: 1.4;
     color: var(--ink);
+    overflow-wrap: break-word;
   }
 
   .principles li::before {
@@ -212,6 +209,7 @@ import { pillars, principles, roadmap, neverList } from '../data/about';
     font-size: var(--text-sm);
     font-weight: 600;
     line-height: 1.4;
+    overflow-wrap: break-word;
   }
 
   /* What it will never be */
@@ -231,6 +229,7 @@ import { pillars, principles, roadmap, neverList } from '../data/about';
     font-weight: 500;
     line-height: 1.4;
     color: var(--ink);
+    overflow-wrap: break-word;
   }
 
   @media (min-width: 720px) {
