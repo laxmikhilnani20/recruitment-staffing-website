@@ -1,0 +1,133 @@
+---
+import LogoMark from './LogoMark.astro';
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="footer-brand-link" href="/" aria-label="Home">
+        <LogoMark tone="paper" />
+      </a>
+      <p class="footer-product">{site.productName}</p>
+    </div>
+
+    <nav class="footer-col" aria-label="Footer">
+      <h2 class="footer-heading">Pages</h2>
+      <ul class="footer-list">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Contact</h2>
+      <ul class="footer-list">
+        <li>
+          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+        </li>
+        <li>
+          <a href={phoneHref}>{site.contact.phone}</a>
+        </li>
+        <li>
+          <span>{site.contact.location}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-base">
+    <p class="footer-copy">© {year}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink-deep);
+    color: var(--paper);
+    padding-top: clamp(48px, 7vw, 80px);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-bottom: clamp(40px, 6vw, 64px);
+  }
+
+  .footer-brand-link {
+    display: inline-flex;
+    padding: 4px;
+    margin-left: -4px;
+    border-radius: var(--radius-sm);
+  }
+
+  .footer-product {
+    margin: 14px 0 0;
+    max-width: 20ch;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--paper);
+  }
+
+  .footer-heading {
+    margin: 0 0 10px;
+    font-size: var(--text-lg);
+    font-weight: 500;
+    color: var(--paper);
+  }
+
+  .footer-list {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-list a,
+  .footer-list span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    color: var(--paper);
+    font-size: var(--text-base);
+    text-decoration: none;
+    transition: color var(--dur) var(--ease);
+  }
+
+  .footer-list a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  .footer-base {
+    padding-block: 20px 24px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .footer-copy {
+    margin: 0;
+    font-size: var(--text-base);
+    color: var(--paper);
+  }
+
+  @media (min-width: 720px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: clamp(32px, 5vw, 64px);
+    }
+  }
+</style>

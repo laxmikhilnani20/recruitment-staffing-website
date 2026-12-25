@@ -1,0 +1,37 @@
+---
+interface Props {
+  /** Thread colour: `ink` on light surfaces, `paper` on the dark footer band. */
+  tone?: 'ink' | 'paper';
+}
+
+const { tone = 'ink' } = Astro.props;
+const thread = tone === 'paper' ? 'var(--paper)' : 'var(--ink)';
+---
+
+<svg
+  class="logo-mark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="32"
+  height="32"
+  viewBox="0 0 32 32"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    class="logo-mark__thread"
+    d="M16 24c-4.7 0-8.5-3.35-8.5-8s3.8-8 8.5-8 8.5 3.35 8.5 8-3.8 8-8.5 8c-3.3 0-6-1.8-6-4.2 0-1.8 1.45-3.3 3.25-3.3"
+    stroke={thread}
+    stroke-width="2.25"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle class="logo-mark__dot" cx="19.75" cy="16.5" r="1.75" fill="var(--accent)" />
+</svg>
+
+<style>
+  .logo-mark {
+    display: block;
+    flex: none;
+  }
+</style>
