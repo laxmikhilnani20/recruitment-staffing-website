@@ -111,8 +111,13 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
+}
+
+/* Dark surfaces keep the marigold ring so it stays visible on deep green. */
+.site-footer :focus-visible {
+  outline-color: var(--accent);
 }
 
 /* ==========================================================================
