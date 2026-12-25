@@ -2,49 +2,37 @@
 import { whatsNew } from '../data/home';
 ---
 
-<ol class="whats-new-list" role="list">
+<ul class="whats-new-list" role="list">
   {
     whatsNew.map((item) => (
-      <li class="whats-new-item">
-        <p class="whats-new-area">{item.area}</p>
-        <div class="whats-new-body">
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
-        </div>
-      </li>
+      <li>{item}</li>
     ))
   }
-</ol>
+</ul>
 
 <style>
   .whats-new-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px 40px;
     margin: 0;
     padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--border);
   }
 
-  .whats-new-item {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-    padding-block: clamp(20px, 3vw, 28px);
-    border-top: 1px solid var(--border);
-  }
-
-  .whats-new-area {
+  .whats-new-list li {
     display: flex;
     align-items: baseline;
-    gap: 10px;
-    margin: 0;
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--teal);
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--ink);
   }
 
-  .whats-new-area::before {
+  .whats-new-list li::before {
     content: '';
     flex: none;
     width: 8px;
@@ -53,28 +41,9 @@ import { whatsNew } from '../data/home';
     background: var(--accent);
   }
 
-  .whats-new-body h3 {
-    margin: 0 0 6px;
-    font-size: var(--text-xl);
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-
-  .whats-new-body p {
-    margin: 0;
-    max-width: 68ch;
-    color: var(--text);
-  }
-
-  @media (min-width: 820px) {
-    .whats-new-item {
-      grid-template-columns: 160px minmax(0, 1fr);
-      gap: 32px;
-    }
-
-    .whats-new-area {
-      padding-top: 4px;
+  @media (min-width: 720px) {
+    .whats-new-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

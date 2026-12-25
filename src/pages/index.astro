@@ -3,13 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import ThreadStrip from '../components/ThreadStrip.astro';
 import ModuleGrid from '../components/ModuleGrid.astro';
-import ComparisonTable from '../components/ComparisonTable.astro';
 import WhatsNewList from '../components/WhatsNewList.astro';
-import RoleList from '../components/RoleList.astro';
-import GatesList from '../components/GatesList.astro';
-import JourneyStrip from '../components/JourneyStrip.astro';
+import RulesList from '../components/RulesList.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { differentiators, rootCauses } from '../data/home';
+import { differentiators } from '../data/home';
 import { site } from '../data/site';
 ---
 
@@ -26,39 +23,16 @@ import { site } from '../data/site';
     </div>
   </section>
 
-  <section id="problem" class="section">
-    <div class="container">
-      <SectionHeader
-        heading="Today the business lives in five places at once."
-        lede="Excel files, WhatsApp, email, Tally and recruiter memory — no single home, no shared definitions."
-      />
-
-      <ul class="root-causes" role="list">
-        {
-          rootCauses.map((cause) => (
-            <li>
-              <h3>{cause.title}</h3>
-              <p>{cause.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-
-      <p class="problem-closing">The answer is one continuous record: Candidate → Employee → Deployed → Attendance → Payslip → Invoice → Margin. Nothing is re-typed.</p>
-    </div>
-  </section>
-
   <section id="whats-inside" class="section">
     <div class="container">
-      <SectionHeader heading="One platform for the whole business." />
+      <SectionHeader heading="One platform." />
       <ModuleGrid />
     </div>
   </section>
 
   <section id="different" class="section">
     <div class="container">
-      <SectionHeader heading="How it is different from others." />
-      <ComparisonTable />
+      <SectionHeader heading="Why it's different." />
       <ul class="differentiators" role="list" aria-label="What sets this platform apart">
         {
           differentiators.map((item) => (
@@ -71,32 +45,15 @@ import { site } from '../data/site';
 
   <section id="whats-new" class="section">
     <div class="container">
-      <SectionHeader
-        heading="What's new in this version."
-        lede="New rules and automations in the next version of the platform."
-      />
+      <SectionHeader heading="What's new." />
       <WhatsNewList />
-    </div>
-  </section>
-
-  <section id="roles" class="section">
-    <div class="container">
-      <SectionHeader heading="Built for every role." />
-      <RoleList />
     </div>
   </section>
 
   <section id="rules" class="section">
     <div class="container">
-      <SectionHeader heading="The rules the system never breaks." />
-      <GatesList />
-    </div>
-  </section>
-
-  <section id="thread" class="section">
-    <div class="container">
-      <SectionHeader heading="How the thread runs." />
-      <JourneyStrip />
+      <SectionHeader heading="The rules we never break." />
+      <RulesList />
     </div>
   </section>
 
@@ -138,47 +95,6 @@ import { site } from '../data/site';
     margin-top: 32px;
   }
 
-  .root-causes {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px 48px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .root-causes li {
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-  }
-
-  .root-causes h3 {
-    margin: 0 0 8px;
-    font-size: var(--text-xl);
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-
-  .root-causes p {
-    margin: 0;
-    max-width: 54ch;
-    color: var(--text);
-  }
-
-  .problem-closing {
-    margin: clamp(36px, 5vw, 56px) 0 0;
-    padding: clamp(20px, 3vw, 28px);
-    border-left: 4px solid var(--accent);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-    background: var(--surface);
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 500;
-    line-height: 1.35;
-    color: var(--ink);
-  }
-
   .differentiators {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -208,10 +124,6 @@ import { site } from '../data/site';
   }
 
   @media (min-width: 720px) {
-    .root-causes {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .differentiators {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
