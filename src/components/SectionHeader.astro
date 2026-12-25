@@ -1,0 +1,40 @@
+---
+// Headings are static strings written in source, never user input. `set:html` keeps
+// punctuation such as the apostrophe in "What's new in this version." literal in the built
+// HTML (Astro's normal interpolation escapes it to an HTML entity).
+interface Props {
+  heading: string;
+  lede?: string;
+}
+
+const { heading, lede } = Astro.props;
+---
+
+<div class="section-header">
+  <h2 set:html={heading}></h2>
+  {lede && <p class="lede">{lede}</p>}
+</div>
+
+<style>
+  .section-header {
+    margin-bottom: clamp(32px, 5vw, 56px);
+    text-align: left;
+  }
+
+  .section-header h2 {
+    margin: 0;
+    font-size: var(--text-3xl);
+    font-weight: 600;
+    line-height: 1.08;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .section-header .lede {
+    margin: 16px 0 0;
+    max-width: 62ch;
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: var(--muted);
+  }
+</style>

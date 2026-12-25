@@ -1,0 +1,80 @@
+---
+import { whatsNew } from '../data/home';
+---
+
+<ol class="whats-new-list">
+  {
+    whatsNew.map((item) => (
+      <li class="whats-new-item">
+        <p class="whats-new-area">{item.area}</p>
+        <div class="whats-new-body">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .whats-new-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .whats-new-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding-block: clamp(20px, 3vw, 28px);
+    border-top: 1px solid var(--border);
+  }
+
+  .whats-new-area {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--teal);
+  }
+
+  .whats-new-area::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .whats-new-body h3 {
+    margin: 0 0 6px;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .whats-new-body p {
+    margin: 0;
+    max-width: 68ch;
+    color: var(--text);
+  }
+
+  @media (min-width: 820px) {
+    .whats-new-item {
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .whats-new-area {
+      padding-top: 4px;
+    }
+  }
+</style>
