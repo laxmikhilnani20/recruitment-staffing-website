@@ -16,7 +16,7 @@
 - Exactly 3 pages: `/`, `/about/`, `/contact/` (`build.format: 'directory'`).
 - No invented metrics, testimonials, client logos or case studies — only facts from the documents in `/Users/laxmikhilnani/Documents/Nikita/`.
 - Every colour and font comes from CSS custom properties in `:root` at the top of `src/styles/global.css`; no literal colours/font families elsewhere (use `var(--…)`).
-- `overflow-x: clip` on `html` and `body`; no `transition: all`; never animate `width`, `height`, `top`, `left`; `prefers-reduced-motion: reduce` fallback; visible `:focus-visible`; skip link; labels on every input.
+- `overflow-x: clip` on `html` and `body`; no `transition: all`; never animate `width`, `height`, `top`, `left`; `prefers-reduced-motion: reduce` fallback; visible `:focus-visible` (`var(--ink)` outline on light surfaces, `var(--accent)` on dark surfaces such as `.site-footer` and `.cta-band`); skip link; labels on every input.
 - Content must render with JS disabled (FAQ uses `<details>/<summary>`).
 - Responsive 360px → 1920px; container max 1200px.
 - English only; `₹` for amounts.
@@ -173,7 +173,7 @@ Define all tokens in `:root`:
 - Layout: `--container: 1200px; --gutter: clamp(20px, 5vw, 48px); --section-pad: clamp(64px, 9vw, 112px); --radius-sm: 8px; --radius-md: 16px; --radius-pill: 999px;`
 - Motion: `--ease: cubic-bezier(0.2, 0.7, 0.2, 1); --dur: 0.5s;`
 
-Base rules: box-sizing reset; `html { scroll-behavior: smooth; }`; `html, body { overflow-x: clip; }`; `body { font-family: var(--font-body); color: var(--text); background: var(--paper); font-size: var(--text-base); line-height: 1.65; margin: 0; }`; `h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; }`; `:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }`; `.skip-link` visually hidden until focused; `.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }`; `.section { padding-block: var(--section-pad); }`; `.btn`, `.btn-primary` (accent background, `--ink-deep` text), `.btn-secondary` (transparent, 2px border `--ink`); `.visually-hidden`; `@media (prefers-reduced-motion: reduce)` block that reduces animation and transition durations to `0.01ms` and sets `scroll-behavior: auto`.
+Base rules: box-sizing reset; `html { scroll-behavior: smooth; }`; `html, body { overflow-x: clip; }`; `body { font-family: var(--font-body); color: var(--text); background: var(--paper); font-size: var(--text-base); line-height: 1.65; margin: 0; }`; `h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; }`; `:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }` and `outline-color: var(--accent)` on dark surfaces (`.site-footer :focus-visible`, and `.cta-band :focus-visible` when Task 3 adds it); `.skip-link` visually hidden until focused; `.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }`; `.section { padding-block: var(--section-pad); }`; `.btn`, `.btn-primary` (accent background, `--ink-deep` text), `.btn-secondary` (transparent, 2px border `--ink`); `.visually-hidden`; `@media (prefers-reduced-motion: reduce)` block that reduces animation and transition durations to `0.01ms` and sets `scroll-behavior: auto`.
 
 - [ ] **Step 3: `src/components/LogoMark.astro`** — inline `<svg>` about 32×32 of an abstract continuous thread loop in `--ink` with a small `--accent` dot; no letters, no text; `aria-hidden="true"` (the link around it carries `aria-label="Home"`).
 
