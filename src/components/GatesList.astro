@@ -2,7 +2,7 @@
 import { gates, promises } from '../data/home';
 ---
 
-<ul class="gates">
+<ul class="gates" role="list">
   {
     gates.map((gate) => (
       <li class="gate">
@@ -15,7 +15,7 @@ import { gates, promises } from '../data/home';
 
 <div class="promises">
   <h3 class="promises-title">Five promises</h3>
-  <ol class="promises-list">
+  <ol class="promises-list" role="list">
     {
       promises.map((promise) => (
         <li>{promise}</li>

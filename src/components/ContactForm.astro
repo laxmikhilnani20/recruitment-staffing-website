@@ -70,7 +70,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
       <button type="submit" class="btn btn-primary form-submit">Send message</button>
     </div>
 
-    <p id="form-success" class="form-success" role="status" hidden></p>
+    <p id="form-success" class="form-success" role="status"></p>
   </form>
 
   <aside class="contact-details" aria-labelledby="contact-details-heading">
@@ -166,7 +166,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
         setError(messageInput, messageError, messageMessage);
 
         if (success instanceof HTMLElement) {
-          success.hidden = true;
+          success.textContent = '';
         }
 
         if (nameMessage) {
@@ -186,7 +186,6 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
 
       if (success instanceof HTMLElement) {
         success.textContent = `Thanks, ${name}. This is a demo website, so your message was not sent. You can reach us at ${contactEmail}.`;
-        success.hidden = false;
       }
 
       form.reset();
@@ -234,7 +233,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
     width: 100%;
     min-height: 48px;
     padding: 11px 14px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--muted);
     border-radius: var(--radius-sm);
     background: var(--surface);
     color: var(--text);
@@ -251,7 +250,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
   .field input:hover,
   .field select:hover,
   .field textarea:hover {
-    border-color: var(--muted);
+    border-color: var(--ink);
   }
 
   .field input:focus-visible,
@@ -298,7 +297,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
     line-height: 1.5;
   }
 
-  .form-success[hidden] {
+  .form-success:empty {
     display: none;
   }
 

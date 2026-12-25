@@ -9,5 +9,9 @@
   },
   "dependencies": {
     "astro": "^7.5.3"
+  },
+  "engines": {
+    "node": ">=22.23.4",
+    "npm": ">=9.6.5"
   }
 }

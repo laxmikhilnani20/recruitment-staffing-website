@@ -3,7 +3,7 @@ import { threadFacts, threadStages } from '../data/home';
 ---
 
 <div class="thread-strip">
-  <ol class="thread-stages" aria-label="The thread, from requirement to margin">
+  <ol class="thread-stages" role="list" aria-label="The thread, from requirement to margin">
     {
       threadStages.map((stage) => (
         <li class="thread-stage">
@@ -14,7 +14,7 @@ import { threadFacts, threadStages } from '../data/home';
     }
   </ol>
 
-  <ul class="thread-facts">
+  <ul class="thread-facts" role="list">
     {
       threadFacts.map((fact) => (
         <li>{fact}</li>

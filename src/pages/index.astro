@@ -13,7 +13,7 @@ import { differentiators, rootCauses } from '../data/home';
 import { site } from '../data/site';
 ---
 
-<BaseLayout title="Recruitment & Staffing Platform" description={site.description}>
+<BaseLayout title={site.productName} description={site.description}>
   <section class="section hero">
     <div class="container">
       <h1>Run your whole staffing business from one login.</h1>
@@ -33,7 +33,7 @@ import { site } from '../data/site';
         lede="Excel files, WhatsApp, email, Tally and recruiter memory — no single home, no shared definitions."
       />
 
-      <ul class="root-causes">
+      <ul class="root-causes" role="list">
         {
           rootCauses.map((cause) => (
             <li>
@@ -59,7 +59,7 @@ import { site } from '../data/site';
     <div class="container">
       <SectionHeader heading="How it is different from others." />
       <ComparisonTable />
-      <ul class="differentiators" aria-label="What sets this platform apart">
+      <ul class="differentiators" role="list" aria-label="What sets this platform apart">
         {
           differentiators.map((item) => (
             <li>{item}</li>
