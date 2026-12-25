@@ -1,15 +1,76 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import FaqList from '../components/FaqList.astro';
 ---
 
 <BaseLayout
   title="Contact"
   description="Get in touch about a demo, a product question or a partnership."
 >
-  <section class="section">
+  <section class="section hero">
     <div class="container">
-      <h1>Contact</h1>
-      <p>Get in touch about a demo, a product question or a partnership.</p>
+      <span class="hero-mark" aria-hidden="true"></span>
+      <h1>Let's talk.</h1>
+      <p class="hero-lede">Questions about the platform, a demo, or a partnership? Send us a message and we'll get back to you.</p>
+    </div>
+  </section>
+
+  <section id="enquiry" class="section contact-section">
+    <div class="container">
+      <ContactForm />
+    </div>
+  </section>
+
+  <section id="faq" class="section faq-section">
+    <div class="container">
+      <SectionHeader heading="Questions we hear often" />
+      <FaqList />
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    padding-top: clamp(40px, 6vw, 72px);
+    padding-bottom: clamp(32px, 4.5vw, 56px);
+  }
+
+  .hero-mark {
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin-bottom: clamp(20px, 3vw, 28px);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    margin: 0;
+    max-width: 24ch;
+    font-size: var(--text-hero);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .hero-lede {
+    margin: 24px 0 0;
+    max-width: 60ch;
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .contact-section {
+    padding-top: clamp(16px, 2vw, 24px);
+    padding-bottom: clamp(56px, 8vw, 96px);
+  }
+
+  .faq-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+</style>
