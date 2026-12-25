@@ -19,7 +19,7 @@
 - `overflow-x: clip` on `html` and `body`; no `transition: all`; never animate `width`, `height`, `top`, `left`; `prefers-reduced-motion: reduce` fallback; visible `:focus-visible` (`var(--ink)` outline on light surfaces, `var(--accent)` on dark surfaces such as `.site-footer` and `.cta-band`); skip link; labels on every input.
 - Content must render with JS disabled; the FAQ stays native `<details>/<summary>`.
 - Responsive 360px → 1920px; container max 1200px; English only; `₹` for amounts.
-- **Copy budgets (visible words, measured on built HTML with `<details>` content stripped): Home ≤ 250 · About Us ≤ 200 · Contact ≤ 150.**
+- **Copy budgets (visible words: built HTML with `<script>`, `<style>`, `<details>` content, `<title>` and the offscreen `.skip-link` stripped): Home ≤ 250 · About Us ≤ 200 · Contact ≤ 150.**
 - Contact form behaviour stays exactly as built: ids `contact-form`, `name`, `email`, `company`, `phone`, `topic`, `message`, `name-error`, `email-error`, `message-error`, `form-success`; error strings "Please tell us your name.", "Please enter your email address.", "Please enter a valid email address.", "Please write a short message."; success string `Thanks, ${name}. This is a demo website, so your message was not sent. You can reach us at hello@example.com.`; no network request.
 - No new dependencies or integrations. `npm run build` prints `Complete!`.
 
@@ -153,7 +153,8 @@ grep -q "How it is different from others" dist/index.html && echo "OLD HEADING S
 python3 - <<'EOF'
 import re, html, pathlib
 s = pathlib.Path('dist/index.html').read_text()
-s = re.sub(r'<script.*?</script>|<style.*?</style>|<details.*?</details>', ' ', s, flags=re.S)
+s = re.sub(r'<script.*?</script>|<style.*?</style>|<details.*?</details>|<title>.*?</title>', ' ', s, flags=re.S)
+s = re.sub(r'<a[^>]*class="skip-link"[^>]*>.*?</a>', ' ', s, flags=re.S)
 print('home words:', len(html.unescape(re.sub(r'<[^>]+>', ' ', s)).split()))
 EOF
 ```
@@ -236,7 +237,8 @@ grep -q "What it will never be." dist/about/index.html && echo "never OK"
 python3 - <<'EOF'
 import re, html, pathlib
 s = pathlib.Path('dist/about/index.html').read_text()
-s = re.sub(r'<script.*?</script>|<style.*?</style>|<details.*?</details>', ' ', s, flags=re.S)
+s = re.sub(r'<script.*?</script>|<style.*?</style>|<details.*?</details>|<title>.*?</title>', ' ', s, flags=re.S)
+s = re.sub(r'<a[^>]*class="skip-link"[^>]*>.*?</a>', ' ', s, flags=re.S)
 print('about words:', len(html.unescape(re.sub(r'<[^>]+>', ' ', s)).split()))
 EOF
 ```
@@ -307,7 +309,8 @@ grep -rn "ComparisonTable\|RoleList\|GatesList\|JourneyStrip" src/ || echo "no r
 python3 - <<'EOF'
 import re, html, pathlib
 s = pathlib.Path('dist/contact/index.html').read_text()
-s = re.sub(r'<script.*?</script>|<style.*?</style>|<details.*?</details>', ' ', s, flags=re.S)
+s = re.sub(r'<script.*?</script>|<style.*?</style>|<details.*?</details>|<title>.*?</title>', ' ', s, flags=re.S)
+s = re.sub(r'<a[^>]*class="skip-link"[^>]*>.*?</a>', ' ', s, flags=re.S)
 print('contact visible words:', len(html.unescape(re.sub(r'<[^>]+>', ' ', s)).split()))
 EOF
 ```
@@ -339,7 +342,8 @@ python3 - <<'EOF'
 import re, html, pathlib
 for p in ['dist/index.html', 'dist/about/index.html', 'dist/contact/index.html']:
     s = pathlib.Path(p).read_text()
-    s = re.sub(r'<script.*?</script>|<style.*?</style>|<details.*?</details>', ' ', s, flags=re.S)
+    s = re.sub(r'<script.*?</script>|<style.*?</style>|<details.*?</details>|<title>.*?</title>', ' ', s, flags=re.S)
+    s = re.sub(r'<a[^>]*class="skip-link"[^>]*>.*?</a>', ' ', s, flags=re.S)
     print(p, len(html.unescape(re.sub(r'<[^>]+>', ' ', s)).split()))
 EOF
 grep -rn "transition: all" src/ || echo "no transition: all"
@@ -372,7 +376,8 @@ python3 - <<'EOF'
 import re, html, pathlib
 for p in ['dist/index.html', 'dist/about/index.html', 'dist/contact/index.html']:
     s = pathlib.Path(p).read_text()
-    s = re.sub(r'<script.*?</script>|<style.*?</style>|<details.*?</details>', ' ', s, flags=re.S)
+    s = re.sub(r'<script.*?</script>|<style.*?</style>|<details.*?</details>|<title>.*?</title>', ' ', s, flags=re.S)
+    s = re.sub(r'<a[^>]*class="skip-link"[^>]*>.*?</a>', ' ', s, flags=re.S)
     print(p, len(html.unescape(re.sub(r'<[^>]+>', ' ', s)).split()))
 EOF
 grep -q "Run your whole staffing business from one login." dist/index.html && echo "hero OK"
@@ -380,7 +385,7 @@ grep -q "One platform." dist/index.html && echo "one-platform OK"
 grep -q "Why it's different." dist/index.html && echo "different OK"
 grep -q "What's new." dist/index.html && echo "whats-new OK"
 grep -q "The rules we never break." dist/index.html && echo "rules OK"
-grep -q "The operating system for recruitment &amp; staffing agencies." dist/about/index.html && echo "about hero OK"
+grep -q "The operating system for recruitment & staffing agencies." dist/about/index.html && echo "about hero OK"
 grep -q 'id="contact-form"' dist/contact/index.html && echo "form OK"
 grep -rn "transition: all" src/ || echo "no transition: all"
 grep -rnE "#[0-9a-fA-F]{3,8}" src/ | grep -v "global.css" || echo "no literal colours outside global.css"
