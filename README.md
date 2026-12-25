@@ -69,9 +69,11 @@ These values are used by the footer (`src/components/Footer.astro`), the contact
 All copy lives in `src/data/`:
 
 - `src/data/site.ts` — product name, description, navigation items and contact details.
-- `src/data/home.ts` — Home page: thread stages and facts, root causes, modules, comparison rows, differentiators, what's new, roles, gates, promises and journey steps.
-- `src/data/about.ts` — About Us page: pillars, principles, roadmap and the never list.
-- `src/data/contact.ts` — Contact page: topics (the form's select options) and FAQs.
+- `src/data/home.ts` — Home page: thread stages and facts, module names, differentiators, what's new, rules.
+- `src/data/about.ts` — About Us page: pillars, principles, roadmap, never list.
+- `src/data/contact.ts` — Contact page: topics and FAQs.
+
+The Home and About pages are intentionally minimal (very little copy); edit the arrays in `src/data/` to change the text.
 
 The pages render those files through the shared components in `src/components/` and the shared layout in `src/layouts/BaseLayout.astro`.
 
@@ -119,4 +121,4 @@ For GitHub Pages, this only works as a user/organization site (`<user>.github.io
 
 - The contact form is a demo: `src/components/ContactForm.astro` validates the fields in the browser and shows a success message. It does not send anything and makes no network request.
 - With JavaScript disabled, all content and the FAQ (native `<details>`) still render; only the form falls back to the browser's native validation.
-- Git ignores `node_modules/`, `dist/` and `.astro/` (see `.gitignore`), so the build output is never committed.
+- Git ignores `node_modules/`, `dist/`, `.astro/` and `.DS_Store` (see `.gitignore`), so the build output is never committed.
