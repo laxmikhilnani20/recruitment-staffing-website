@@ -10,14 +10,14 @@ import FaqList from '../components/FaqList.astro';
   description="Get in touch about a demo, a product question or a partnership."
 >
   <section class="section hero">
-    <div class="container">
+    <div class="container hero-enter">
       <span class="hero-mark" aria-hidden="true"></span>
-      <h1>Let's talk.</h1>
+      <h1>Let’s talk.</h1>
       <p class="hero-lede">Questions, a demo, or a partnership? Send us a message.</p>
     </div>
   </section>
 
-  <section id="enquiry" class="section contact-section">
+  <section id="enquiry" class="section">
     <div class="container">
       <ContactForm />
     </div>
@@ -33,44 +33,10 @@ import FaqList from '../components/FaqList.astro';
 
 <style>
   .hero {
-    padding-top: clamp(40px, 6vw, 72px);
-    padding-bottom: clamp(32px, 4.5vw, 56px);
-  }
-
-  .hero-mark {
-    display: block;
-    width: 64px;
-    height: 4px;
-    margin-bottom: clamp(20px, 3vw, 28px);
-    border-radius: var(--radius-pill);
-    background: var(--accent);
-  }
-
-  .hero h1 {
-    margin: 0;
-    max-width: 24ch;
-    font-size: var(--text-hero);
-    font-weight: 600;
-    line-height: 1.05;
-    color: var(--ink);
-    overflow-wrap: break-word;
-  }
-
-  .hero-lede {
-    margin: 24px 0 0;
-    max-width: 60ch;
-    font-size: var(--text-lg);
-    line-height: 1.55;
-    color: var(--muted);
-  }
-
-  .contact-section {
-    padding-top: clamp(16px, 2vw, 24px);
-    padding-bottom: clamp(56px, 8vw, 96px);
+    padding-bottom: clamp(32px, 4.5vw, 48px);
   }
 
   .faq-section {
     background: var(--surface);
-    border-top: 1px solid var(--border);
   }
 </style>

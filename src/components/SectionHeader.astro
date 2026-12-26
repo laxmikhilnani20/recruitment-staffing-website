@@ -10,14 +10,15 @@ interface Props {
 const { heading, lede } = Astro.props;
 ---
 
-<div class="section-header">
+<div class="section-header" data-reveal>
+  <span class="section-mark" aria-hidden="true"></span>
   <h2 set:html={heading}></h2>
   {lede && <p class="lede">{lede}</p>}
 </div>
 
 <style>
   .section-header {
-    margin-bottom: clamp(32px, 5vw, 56px);
+    margin-bottom: clamp(24px, 4vw, 40px);
     text-align: left;
   }
 
@@ -32,7 +33,7 @@ const { heading, lede } = Astro.props;
 
   .section-header .lede {
     margin: 16px 0 0;
-    max-width: 62ch;
+    max-width: 60ch;
     font-size: var(--text-lg);
     line-height: 1.55;
     color: var(--muted);

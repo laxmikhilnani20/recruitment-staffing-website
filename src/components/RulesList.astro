@@ -4,8 +4,8 @@ import { rules } from '../data/home';
 
 <ul class="rules-list" role="list">
   {
-    rules.map((item) => (
-      <li class="rule">
+    rules.map((item, index) => (
+      <li class="rule" data-reveal style={`--i: ${index}`}>
         <span class="rule-figure">{item.figure}</span>
         <span class="rule-label">{item.label}</span>
       </li>
@@ -17,15 +17,15 @@ import { rules } from '../data/home';
   .rules-list {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px 48px;
+    gap: 28px 48px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .rule {
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    border-top: 2px solid var(--ink);
   }
 
   .rule-figure {
@@ -34,14 +34,17 @@ import { rules } from '../data/home';
     font-size: var(--text-3xl);
     font-weight: 600;
     line-height: 1.05;
+    letter-spacing: -0.02em;
     color: var(--ink);
+    font-variant-numeric: tabular-nums;
     overflow-wrap: break-word;
   }
 
   .rule-label {
     display: block;
-    margin-top: 6px;
-    font-size: var(--text-base);
+    margin-top: 8px;
+    font-size: var(--text-lg);
+    line-height: 1.4;
     color: var(--text);
     overflow-wrap: break-word;
   }

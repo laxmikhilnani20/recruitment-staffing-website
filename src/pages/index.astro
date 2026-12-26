@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import ThreadStrip from '../components/ThreadStrip.astro';
+import ThreadTicker from '../components/ThreadTicker.astro';
 import ModuleGrid from '../components/ModuleGrid.astro';
 import WhatsNewList from '../components/WhatsNewList.astro';
 import RulesList from '../components/RulesList.astro';
@@ -13,15 +14,22 @@ import { site } from '../data/site';
 <BaseLayout title={site.productName} description={site.description}>
   <section class="section hero">
     <div class="container">
-      <h1>Run your whole staffing business from one login.</h1>
-      <p class="hero-lede">Hiring, deployment, attendance, payroll, compliance and billing in one place, under your own brand.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/contact/">Get in touch</a>
-        <a class="btn btn-secondary" href="#whats-inside">See what's inside</a>
+      <div class="hero-grid">
+        <div class="hero-copy hero-enter">
+          <span class="hero-mark" aria-hidden="true"></span>
+          <h1>Run your whole staffing business from one login.</h1>
+          <p class="hero-lede">Hiring, deployment, attendance, payroll, compliance and billing in one place, under your own brand.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/contact/">Get in touch</a>
+            <a class="btn btn-secondary" href="#whats-inside">See what’s inside</a>
+          </div>
+        </div>
+        <ThreadStrip />
       </div>
-      <ThreadStrip />
     </div>
   </section>
+
+  <ThreadTicker />
 
   <section id="whats-inside" class="section">
     <div class="container">
@@ -32,11 +40,13 @@ import { site } from '../data/site';
 
   <section id="different" class="section">
     <div class="container">
-      <SectionHeader heading="Why it's different." />
+      <SectionHeader heading="Why it’s different." />
       <ul class="differentiators" role="list" aria-label="What sets this platform apart">
         {
-          differentiators.map((item) => (
-            <li>{item}</li>
+          differentiators.map((item, index) => (
+            <li data-reveal style={`--i: ${index}`}>
+              {item}
+            </li>
           ))
         }
       </ul>
@@ -45,12 +55,12 @@ import { site } from '../data/site';
 
   <section id="whats-new" class="section">
     <div class="container">
-      <SectionHeader heading="What's new." />
+      <SectionHeader heading="What’s new." />
       <WhatsNewList />
     </div>
   </section>
 
-  <section id="rules" class="section">
+  <section id="rules" class="section rules-band">
     <div class="container">
       <SectionHeader heading="The rules we never break." />
       <RulesList />
@@ -61,53 +71,36 @@ import { site } from '../data/site';
 </BaseLayout>
 
 <style>
-  .hero {
-    padding-top: clamp(40px, 6vw, 72px);
-    padding-bottom: clamp(48px, 7vw, 88px);
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
   }
 
-  .hero h1 {
-    margin: 0;
-    max-width: 24ch;
-    font-size: var(--text-hero);
-    font-weight: 600;
-    line-height: 1.05;
-    color: var(--ink);
-    overflow-wrap: break-word;
-  }
-
-  .hero-lede {
-    margin: 24px 0 0;
-    max-width: 60ch;
-    font-size: var(--text-lg);
-    line-height: 1.55;
-    color: var(--muted);
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 16px;
-    margin-top: 32px;
+  .hero-copy {
+    min-width: 0;
   }
 
   .differentiators {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px 36px;
-    margin: clamp(28px, 4vw, 40px) 0 0;
-    padding: 0;
+    gap: 16px;
+    margin: 0;
+    padding-block: 20px;
     list-style: none;
+    border-block: 1px solid var(--border);
   }
 
   .differentiators li {
     display: flex;
     align-items: baseline;
     gap: 12px;
-    font-size: var(--text-base);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.3;
     color: var(--ink);
+    overflow-wrap: break-word;
   }
 
   .differentiators li::before {
@@ -119,9 +112,15 @@ import { site } from '../data/site';
     background: var(--accent);
   }
 
-  @media (min-width: 720px) {
-    .differentiators {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  .rules-band {
+    background: var(--mist);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(32px, 4.5vw, 64px);
+      align-items: center;
     }
   }
 </style>

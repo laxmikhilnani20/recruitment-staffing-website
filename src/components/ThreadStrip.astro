@@ -5,8 +5,8 @@ import { threadFacts, threadStages } from '../data/home';
 <div class="thread-strip">
   <ol class="thread-stages" role="list" aria-label="The thread, from requirement to margin">
     {
-      threadStages.map((stage) => (
-        <li class="thread-stage">
+      threadStages.map((stage, index) => (
+        <li class="thread-stage" style={`--i: ${index}`}>
           <span class="thread-dot" aria-hidden="true"></span>
           <span class="thread-label">{stage}</span>
         </li>
@@ -25,11 +25,11 @@ import { threadFacts, threadStages } from '../data/home';
 
 <style>
   .thread-strip {
-    margin-top: clamp(32px, 5vw, 56px);
-    padding: clamp(24px, 4vw, 40px);
+    padding: clamp(24px, 3.6vw, 36px);
     border-radius: var(--radius-md);
     background: var(--ink);
     color: var(--paper);
+    box-shadow: var(--shadow);
   }
 
   .thread-stages {
@@ -42,22 +42,22 @@ import { threadFacts, threadStages } from '../data/home';
     list-style: none;
   }
 
-  /* Vertical thread on narrow screens. */
   .thread-stages::before {
     content: '';
     position: absolute;
-    top: 16px;
-    bottom: 16px;
+    top: 20px;
+    bottom: 20px;
     left: 7px;
     width: 2px;
     background: var(--teal);
+    transform-origin: top;
   }
 
   .thread-stage {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     padding-block: 8px;
   }
 
@@ -73,17 +73,19 @@ import { threadFacts, threadStages } from '../data/home';
   }
 
   .thread-label {
-    font-size: var(--text-base);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
     font-weight: 500;
-    line-height: 1.3;
+    line-height: 1.25;
     color: var(--paper);
+    overflow-wrap: break-word;
   }
 
   .thread-facts {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px 32px;
-    margin: clamp(24px, 4vw, 32px) 0 0;
+    gap: 8px 24px;
+    margin: 24px 0 0;
     padding: 20px 0 0;
     border-top: 1px solid var(--teal);
     list-style: none;
@@ -95,7 +97,7 @@ import { threadFacts, threadStages } from '../data/home';
   .thread-facts li {
     display: flex;
     align-items: baseline;
-    gap: 10px;
+    gap: 12px;
   }
 
   .thread-facts li::before {
@@ -107,37 +109,50 @@ import { threadFacts, threadStages } from '../data/home';
     background: var(--accent);
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 420px) {
     .thread-facts {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  /* Horizontal thread once 8 labels fit side by side. */
-  @media (min-width: 1024px) {
-    .thread-stages {
-      grid-template-columns: repeat(8, minmax(0, 1fr));
+  /* One orchestrated settle: the card rises, the thread draws, the dots arrive in order. */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes draw-thread {
+      from {
+        transform: scaleY(0);
+      }
+
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    @keyframes dot-in {
+      from {
+        opacity: 0;
+        transform: scale(0.4);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .thread-strip {
+      animation: rise 0.7s var(--ease) 160ms both;
     }
 
     .thread-stages::before {
-      top: 7px;
-      bottom: auto;
-      left: calc(100% / 16);
-      right: calc(100% / 16);
-      width: auto;
-      height: 2px;
+      animation: draw-thread 900ms var(--ease) 260ms both;
     }
 
-    .thread-stage {
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding-block: 0;
-      text-align: center;
+    .thread-dot {
+      animation: dot-in 400ms var(--ease) calc(260ms + var(--i, 0) * 80ms) both;
     }
 
-    .thread-label {
-      font-size: var(--text-sm);
+    .thread-facts {
+      animation: rise 0.6s var(--ease) 700ms both;
     }
   }
 </style>

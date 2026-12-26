@@ -4,28 +4,54 @@ import { modules } from '../data/home';
 
 <ul class="module-list" role="list">
   {
-    modules.map((name) => (
-      <li>{name}</li>
+    modules.map((name, index) => (
+      <li data-reveal style={`--i: ${index}`}>
+        {name}
+      </li>
     ))
   }
 </ul>
 
 <style>
   .module-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 48px;
     margin: 0;
     padding: 0;
     list-style: none;
+    border-block: 1px solid var(--border);
   }
 
   .module-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-block: 16px;
     font-family: var(--font-display);
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.2;
     color: var(--ink);
     overflow-wrap: break-word;
+  }
+
+  .module-list li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .module-list li::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  @media (min-width: 720px) {
+    .module-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>

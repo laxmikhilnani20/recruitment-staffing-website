@@ -96,7 +96,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
   </aside>
 </div>
 
-<script define:vars={{ contactEmail: site.contact.email }}>
+<script define:vars={{ contactEmail: site.contact.email }} data-astro-rerun>
   const form = document.getElementById('contact-form');
 
   if (form instanceof HTMLFormElement) {
@@ -216,7 +216,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
   .field {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     min-width: 0;
   }
 
@@ -232,7 +232,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
   .field textarea {
     width: 100%;
     min-height: 48px;
-    padding: 11px 14px;
+    padding: 12px 16px;
     border: 1px solid var(--muted);
     border-radius: var(--radius-sm);
     background: var(--surface);
@@ -250,12 +250,6 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
   .field input:hover,
   .field select:hover,
   .field textarea:hover {
-    border-color: var(--ink);
-  }
-
-  .field input:focus-visible,
-  .field select:focus-visible,
-  .field textarea:focus-visible {
     border-color: var(--ink);
   }
 
@@ -287,9 +281,8 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
 
   .form-success {
     margin: 0;
-    padding: 16px 18px;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--success);
+    padding: 16px 20px;
+    border: 1px solid var(--success);
     border-radius: var(--radius-sm);
     background: var(--surface);
     color: var(--ink);
@@ -299,6 +292,12 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
 
   .form-success:empty {
     display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .form-success:not(:empty) {
+      animation: rise 0.4s var(--ease);
+    }
   }
 
   .contact-details {
@@ -316,6 +315,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
   .contact-details h2 {
     margin: 0 0 24px;
     font-size: var(--text-xl);
+    text-wrap: balance;
     font-weight: 600;
     line-height: 1.2;
     color: var(--paper);

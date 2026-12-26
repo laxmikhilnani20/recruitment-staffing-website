@@ -69,7 +69,7 @@ These values are used by the footer (`src/components/Footer.astro`), the contact
 All copy lives in `src/data/`:
 
 - `src/data/site.ts` — product name, description, navigation items and contact details.
-- `src/data/home.ts` — Home page: thread stages and facts, module names, differentiators, what's new, rules.
+- `src/data/home.ts` — Home page: thread stages and facts, module names, differentiators, what's new, rules and the journey steps in the ticker.
 - `src/data/about.ts` — About Us page: pillars, principles, roadmap, never list.
 - `src/data/contact.ts` — Contact page: topics and FAQs.
 
@@ -121,4 +121,5 @@ For GitHub Pages, this only works as a user/organization site (`<user>.github.io
 
 - The contact form is a demo: `src/components/ContactForm.astro` validates the fields in the browser and shows a success message. It does not send anything and makes no network request.
 - With JavaScript disabled, all content and the FAQ (native `<details>`) still render; only the form falls back to the browser's native validation.
-- Git ignores `node_modules/`, `dist/`, `.astro/` and `.DS_Store` (see `.gitignore`), so the build output is never committed.
+- Motion is progressive enhancement: the hero entrance, scroll thread, scroll reveals and the pauseable journey ticker all respect `prefers-reduced-motion`, and all content stays visible with JavaScript disabled (see `src/styles/global.css` and `src/components/ThreadTicker.astro`).
+- Git ignores `node_modules/`, `dist/`, `.astro/`, `.DS_Store` and `.hallmark/` (see `.gitignore`), so the build output and design-tool scratch files are never committed.

@@ -17,7 +17,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
 
     <nav class="footer-col" aria-label="Footer">
       <h2 class="footer-heading">Pages</h2>
-      <ul class="footer-list">
+      <ul class="footer-list" role="list">
         {
           site.nav.map((item) => (
             <li>
@@ -30,7 +30,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
 
     <div class="footer-col">
       <h2 class="footer-heading">Contact</h2>
-      <ul class="footer-list">
+      <ul class="footer-list" role="list">
         <li>
           <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
         </li>
@@ -51,6 +51,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
 
 <style>
   .site-footer {
+    border-top: 3px solid var(--accent);
     background: var(--ink-deep);
     color: var(--paper);
     padding-top: clamp(48px, 7vw, 80px);
@@ -71,7 +72,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
   }
 
   .footer-product {
-    margin: 14px 0 0;
+    margin: 16px 0 0;
     max-width: 20ch;
     font-family: var(--font-display);
     font-size: var(--text-xl);
@@ -81,7 +82,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
   }
 
   .footer-heading {
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     font-size: var(--text-lg);
     font-weight: 500;
     color: var(--paper);
@@ -115,7 +116,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
 
   .footer-base {
     padding-block: 20px 24px;
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--teal);
   }
 
   .footer-copy {

@@ -13,7 +13,7 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
     </a>
 
     <nav class="site-nav" aria-label="Main">
-      <ul class="nav-list">
+      <ul class="nav-list" role="list">
         {
           site.nav.map((item) => {
             const isCurrent = currentPath === withTrailingSlash(item.href);
@@ -38,7 +38,9 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--paper);
+    background: var(--paper-translucent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
 
@@ -53,9 +55,17 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 6px;
-    margin-left: -6px;
+    padding: 8px;
+    margin-left: -8px;
     border-radius: var(--radius-sm);
+  }
+
+  .header-brand :global(.logo-mark) {
+    transition: transform var(--dur-long) var(--ease);
+  }
+
+  .header-brand:hover :global(.logo-mark) {
+    transform: rotate(-8deg);
   }
 
   .site-nav {
@@ -65,7 +75,7 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
   .nav-list {
     display: flex;
     align-items: center;
-    gap: clamp(12px, 2.2vw, 32px);
+    gap: clamp(16px, 2.2vw, 32px);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -93,7 +103,7 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
     background: var(--accent);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform var(--dur) var(--ease);
+    transition: transform var(--dur-long) var(--ease);
   }
 
   .nav-list a:hover {

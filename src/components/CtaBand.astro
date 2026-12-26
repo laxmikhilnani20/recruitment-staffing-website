@@ -13,7 +13,8 @@ const {
 ---
 
 <section class="cta-band">
-  <div class="container cta-inner">
+  <div class="container cta-inner" data-reveal>
+    <span class="cta-mark" aria-hidden="true"></span>
     <h2>{heading}</h2>
     <a class="btn btn-primary cta-action" href={href}>{actionLabel}</a>
   </div>
@@ -31,6 +32,14 @@ const {
     flex-direction: column;
     align-items: flex-start;
     gap: 24px;
+  }
+
+  .cta-mark {
+    display: block;
+    width: 40px;
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
   }
 
   .cta-band h2 {
@@ -53,9 +62,14 @@ const {
   @media (min-width: 720px) {
     .cta-inner {
       flex-direction: row;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 40px;
+      gap: 24px 40px;
+    }
+
+    .cta-mark {
+      flex-basis: 100%;
     }
   }
 </style>

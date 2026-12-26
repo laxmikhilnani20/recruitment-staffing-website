@@ -54,4 +54,23 @@ export const rules = [
   { figure: '7 days', label: 'no show or abscond → the position reopens' },
   { figure: 'No payroll', label: 'without HQ-approved attendance' },
   { figure: 'No salary', label: 'before the client pays' },
+  { figure: 'No submission', label: 'without the checklist' },
+];
+
+export const journey = [
+  'Recruit',
+  'Check',
+  'Submit',
+  'Interview',
+  'Offer',
+  'Join',
+  'Document',
+  'Deploy',
+  'Attend',
+  'Close attendance',
+  'Payroll',
+  'Client pays',
+  'Pay worker',
+  'Exit',
+  'Settle in 2 days',
 ];
