@@ -89,6 +89,10 @@ Fraunces (display) and Public Sans (body) are loaded from Google Fonts by the `<
 
 The site is served as a GitHub Pages project site at <https://laxmikhilnani20.github.io/recruitment-staffing-website/>, so `astro.config.mjs` sets `site: 'https://laxmikhilnani20.github.io'` and `base: '/recruitment-staffing-website'`. Every internal link and asset path goes through `withBase()` in `src/data/site.ts`, which prefixes `import.meta.env.BASE_URL`. To serve the site from a domain root (for example a custom domain), remove `base` from `astro.config.mjs` — `withBase()` then returns `/…` paths unchanged.
 
+## Product documents
+
+The BRD, founder's guide, FRD, user stories, business flows, app module design and questionnaire are in [`docs/product/`](docs/product/README.md).
+
 ## Deploy
 
 The site is fully static. Run `npm run build` and deploy the contents of `dist/` to any static host.
