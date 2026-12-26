@@ -226,6 +226,11 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
     font-weight: 600;
     line-height: 1.4;
     color: var(--ink);
+    transition: color var(--dur) var(--ease);
+  }
+
+  .field:focus-within label {
+    color: var(--teal);
   }
 
   .field input,

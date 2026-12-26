@@ -50,11 +50,11 @@
   --radius-pill: 999px;
 
   /* Motion */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-micro: 120ms;
   --dur-short: 220ms;
   --dur-long: 420ms;
-  --dur: 0.5s;
+  --dur: 0.24s;
 }
 
 /* ==========================================================================
@@ -353,7 +353,7 @@ textarea {
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .btn:disabled,

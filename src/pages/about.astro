@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
 import { pillars, principles, roadmap, neverList } from '../data/about';
 ---
 
@@ -51,7 +52,8 @@ import { pillars, principles, roadmap, neverList } from '../data/about';
         {
           principles.map((principle, index) => (
             <li data-reveal style={`--i: ${index}`}>
-              {principle}
+              <Icon name={principle.icon} size={22} />
+              <span>{principle.text}</span>
             </li>
           ))
         }
@@ -170,7 +172,7 @@ import { pillars, principles, roadmap, neverList } from '../data/about';
 
   .principles li {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 12px;
     padding-block: 16px;
     border-top: 1px solid var(--border);
@@ -181,13 +183,8 @@ import { pillars, principles, roadmap, neverList } from '../data/about';
     overflow-wrap: break-word;
   }
 
-  .principles li::before {
-    content: '';
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
+  .principles li :global(.icon) {
+    color: var(--teal);
   }
 
   /* The road: phases 0–6, matching the product's phase numbering */

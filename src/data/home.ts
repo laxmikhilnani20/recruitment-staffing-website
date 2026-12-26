@@ -17,16 +17,16 @@ export const threadFacts = [
 ];
 
 export const modules = [
-  'Clients & requirements',
-  'Recruitment (ATS)',
-  'Placements & fees',
-  'Contract staffing',
-  'Workforce HRMS',
-  'Payroll & compliance',
-  'Billing & receivables',
-  'Portals',
-  'Analytics & MIS',
-  'White-label & admin',
+  { name: 'Clients & requirements', icon: 'briefcase' },
+  { name: 'Recruitment (ATS)', icon: 'users' },
+  { name: 'Placements & fees', icon: 'badge-check' },
+  { name: 'Contract staffing', icon: 'clipboard-clock' },
+  { name: 'Workforce HRMS', icon: 'id-card' },
+  { name: 'Payroll & compliance', icon: 'receipt' },
+  { name: 'Billing & receivables', icon: 'invoice' },
+  { name: 'Portals', icon: 'smartphone' },
+  { name: 'Analytics & MIS', icon: 'chart' },
+  { name: 'White-label & admin', icon: 'sliders' },
 ];
 
 export const differentiators = [

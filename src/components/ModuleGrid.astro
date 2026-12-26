@@ -1,12 +1,16 @@
 ---
 import { modules } from '../data/home';
+import Icon from './Icon.astro';
 ---
 
 <ul class="module-list" role="list">
   {
-    modules.map((name, index) => (
+    modules.map((module, index) => (
       <li data-reveal style={`--i: ${index}`}>
-        {name}
+        <span class="module-icon" aria-hidden="true">
+          <Icon name={module.icon} size={26} />
+        </span>
+        <span class="module-name">{module.name}</span>
       </li>
     ))
   }
@@ -16,18 +20,21 @@ import { modules } from '../data/home';
   .module-list {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0 48px;
+    gap: 12px;
     margin: 0;
     padding: 0;
     list-style: none;
-    border-block: 1px solid var(--border);
   }
 
   .module-list li {
     display: flex;
-    align-items: baseline;
-    gap: 12px;
-    padding-block: 16px;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
     font-family: var(--font-display);
     font-size: var(--text-xl);
     font-weight: 600;
@@ -36,30 +43,43 @@ import { modules } from '../data/home';
     overflow-wrap: break-word;
   }
 
-  .module-list li + li {
-    border-top: 1px solid var(--border);
-  }
-
-  .module-list li::before {
-    content: '';
+  .module-icon {
+    display: inline-flex;
     flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
   }
 
-  @media (min-width: 720px) {
+  .module-name {
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
     .module-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
 
-    .module-list li + li {
-      border-top: 0;
+  @media (min-width: 1024px) {
+    .module-list {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
-    .module-list li:nth-child(n + 3) {
-      border-top: 1px solid var(--border);
+    .module-list li {
+      grid-column: span 2;
+    }
+
+    .module-list li:nth-child(1),
+    .module-list li:nth-child(2),
+    .module-list li:nth-child(6),
+    .module-list li:nth-child(7) {
+      grid-column: span 3;
+    }
+
+    .module-list li:nth-child(1),
+    .module-list li:nth-child(2) {
+      font-size: var(--text-2xl);
     }
   }
 </style>

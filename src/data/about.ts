@@ -6,10 +6,10 @@ export const pillars = [
 ];
 
 export const principles = [
-  'Gates, not warnings.',
-  'Duplicate-proof by design.',
-  'Mobile-first for the deployed worker.',
-  'Audit everything that moves money or attendance.',
+  { text: 'Gates, not warnings.', icon: 'shield-check' },
+  { text: 'Duplicate-proof by design.', icon: 'copy' },
+  { text: 'Mobile-first for the deployed worker.', icon: 'smartphone' },
+  { text: 'Audit everything that moves money or attendance.', icon: 'history' },
 ];
 
 export const roadmap = [
