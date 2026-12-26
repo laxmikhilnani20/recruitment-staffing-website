@@ -4,7 +4,7 @@ import { journey } from '../data/home';
 
 <section class="thread-ticker" aria-label="The thread, from recruit to settlement">
   <div class="ticker-track">
-    <ol class="ticker-list" role="list">
+    <ol class="ticker-list" id="ticker-list" role="list">
       {
         journey.map((step) => (
           <li>{step}</li>
@@ -13,11 +13,13 @@ import { journey } from '../data/home';
     </ol>
   </div>
   <div class="container ticker-controls" hidden>
-    <button type="button" class="ticker-toggle">Pause</button>
+    <button type="button" class="ticker-toggle" aria-controls="ticker-list" aria-label="Pause the thread ticker">Pause</button>
   </div>
 </section>
 
 <script>
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   const initTicker = () => {
     const ticker = document.querySelector<HTMLElement>('.thread-ticker');
     if (!ticker) return;
@@ -27,7 +29,12 @@ import { journey } from '../data/home';
     const controls = ticker.querySelector<HTMLElement>('.ticker-controls');
     if (!track || !list || !controls) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (motionQuery.matches) {
+      track.querySelectorAll('.ticker-list[aria-hidden="true"]').forEach((clone) => clone.remove());
+      ticker.classList.remove('is-ticking', 'is-paused');
+      controls.hidden = true;
+      return;
+    }
 
     if (track.children.length === 1) {
       const clone = list.cloneNode(true) as HTMLElement;
@@ -38,6 +45,8 @@ import { journey } from '../data/home';
     ticker.classList.add('is-ticking');
     controls.hidden = false;
   };
+
+  motionQuery.addEventListener('change', initTicker);
 
   document.addEventListener('astro:page-load', initTicker);
   if (document.readyState === 'loading') {
@@ -56,6 +65,7 @@ import { journey } from '../data/home';
 
     const paused = ticker.classList.toggle('is-paused');
     button.textContent = paused ? 'Play' : 'Pause';
+    button.setAttribute('aria-label', paused ? 'Play the thread ticker' : 'Pause the thread ticker');
   });
 </script>
 
