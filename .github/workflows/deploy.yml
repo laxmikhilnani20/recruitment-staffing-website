@@ -16,25 +16,47 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      FTP_PROTOCOL: ${{ secrets.FTP_PROTOCOL || 'ftp' }}
+      FTP_DIRECTORY: ${{ secrets.FTP_DIRECTORY || 'public_html/' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build and deploy with Astro SFTP
-        uses: fjavifabre/astro-sftp-deploy@v2.0.2
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          # Astro 7 needs Node 22.23.4 or newer.
+          node-version: 24
+          cache: npm
+
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy over FTP or FTPS
+        if: env.FTP_PROTOCOL != 'sftp'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          # Remote path, relative to the FTP root. Must end with a trailing slash.
-          directory: ${{ secrets.FTP_DIRECTORY || 'public_html/' }}
-          # ftp, ftps, ftps-legacy or sftp
-          protocol: ${{ secrets.FTP_PROTOCOL || 'ftp' }}
+          protocol: ${{ env.FTP_PROTOCOL }}
           port: ${{ secrets.FTP_PORT || '21' }}
-          # The Astro project is the repository root.
-          path: .
-          # Astro 7 needs Node 22.23.4 or newer; the action's default is 18.
-          node-version: 24
-          package-manager: npm
-          resolve-dep-from-path: true
+          server-dir: ${{ env.FTP_DIRECTORY }}
+          local-dir: ./dist/
           dry-run: false
+
+      - name: Deploy over SFTP
+        if: env.FTP_PROTOCOL == 'sftp'
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT || '22' }}
+          local_path: ./dist/
+          remote_path: ${{ env.FTP_DIRECTORY }}
+          sftp_only: true
+          delete_remote_files: false

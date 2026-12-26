@@ -119,20 +119,24 @@ For GitHub Pages, this only works as a user/organization site (`<user>.github.io
 
 ## Deploy from GitHub Actions (FTP / SFTP)
 
-`.github/workflows/deploy.yml` builds the site and uploads `dist/` to a server with [`fjavifabre/astro-sftp-deploy@v2.0.2`](https://github.com/fjavifabre/astro-sftp-deploy) on every push to `three-page-website`, or manually from the Actions tab.
+`.github/workflows/deploy.yml` builds the site (`npm ci && npm run build`) and uploads `dist/` to your server on every push to `three-page-website`, or manually from the Actions tab:
+- `FTP_PROTOCOL` other than `sftp` (`ftp`, `ftps`, `ftps-legacy`): uses [`SamKirkland/FTP-Deploy-Action@v4.3.6`](https://github.com/SamKirkland/FTP-Deploy-Action).
+- `FTP_PROTOCOL=sftp`: uses [`wlixcc/SFTP-Deploy-Action@v1.2.6`](https://github.com/wlixcc/SFTP-Deploy-Action) with `local_path: ./dist/`.
+
+(The `fjavifabre/astro-sftp-deploy@v2.0.2` wrapper uses the same two actions, but its SFTP branch passes `local-path` instead of `local_path`, so it would upload the whole repository instead of `dist/`. The workflow calls the actions directly.)
 
 Add these repository secrets (Settings → Secrets and variables → Actions):
 
 | Secret | Required | Meaning |
 |---|---|---|
-| `FTP_SERVER` | yes | FTP/SFTP server hostname |
+| `FTP_SERVER` | yes | FTP/SFTP server hostname or IP |
 | `FTP_USERNAME` | yes | FTP/SFTP username |
 | `FTP_PASSWORD` | yes | FTP/SFTP password |
 | `FTP_DIRECTORY` | no | Remote path relative to the FTP root, ending with `/` (default `public_html/`) |
 | `FTP_PROTOCOL` | no | `ftp` (default), `ftps`, `ftps-legacy` or `sftp` |
-| `FTP_PORT` | no | Remote port (default `21`) |
+| `FTP_PORT` | no | Remote port (default `21` for FTP, `22` for SFTP) |
 
-The workflow sets `node-version: 24` because Astro 7 needs Node 22.23.4 or newer (the action's default is Node 18).
+The workflow uses Node 24 because Astro 7 needs Node 22.23.4 or newer.
 
 ## Notes
 
