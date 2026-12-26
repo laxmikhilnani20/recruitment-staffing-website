@@ -1,37 +1,72 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import ThreadStrip from '../components/ThreadStrip.astro';
-import ThreadTicker from '../components/ThreadTicker.astro';
-import ModuleGrid from '../components/ModuleGrid.astro';
+import ThreadDiagram from '../components/ThreadDiagram.astro';
+import ModuleGroups from '../components/ModuleGroups.astro';
+import GateFlow from '../components/GateFlow.astro';
+import RoleGrid from '../components/RoleGrid.astro';
+import Walkthrough from '../components/Walkthrough.astro';
 import WhatsNewList from '../components/WhatsNewList.astro';
-import RulesList from '../components/RulesList.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { differentiators } from '../data/home';
+import Icon from '../components/Icon.astro';
+import { differentiators, easyPoints } from '../data/home';
 import { site, withBase } from '../data/site';
 ---
 
 <BaseLayout title={site.productName} description={site.description}>
   <section class="section hero">
     <div class="container">
-      <div class="intro-grid">
-        <div class="intro hero-enter">
-          <h1>Run your whole staffing business from one login.</h1>
-          <p class="hero-lede">Hiring, deployment, attendance, payroll, compliance and billing in one place, under your own brand.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href={withBase('/contact/')}>Get in touch</a>
-            <a class="btn btn-secondary" href="#whats-inside">See what’s inside</a>
-          </div>
+      <div class="intro hero-enter">
+        <h1>Run your whole staffing business from one login.</h1>
+        <p class="hero-lede">Hiring, deployment, attendance, payroll, compliance and billing in one place, under your own brand.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={withBase('/contact/')}>Get in touch</a>
+          <a class="btn btn-secondary" href="#whats-inside">See what’s inside</a>
         </div>
-        <ThreadStrip />
       </div>
     </div>
   </section>
 
-  <section id="whats-inside" class="section">
+  <section id="what-is-it" class="section">
     <div class="container">
-      <SectionHeader heading="From requirement to margin." />
-      <ModuleGrid />
+      <SectionHeader heading="What is it?" />
+      <p class="what-is-it">
+        One platform that runs a recruitment and staffing agency end to end — from the client’s requirement to the margin on the invoice.
+        Recruitment, deployment, attendance, payroll, compliance, billing and reporting, under your own brand.
+      </p>
+      <ThreadDiagram />
+    </div>
+  </section>
+
+  <section id="whats-inside" class="section section-mist">
+    <div class="container">
+      <SectionHeader heading="What’s inside." lede="Ten modules, one login. Open any module to see what it does." />
+      <ModuleGroups />
+    </div>
+  </section>
+
+  <section id="rules" class="section">
+    <div class="container">
+      <SectionHeader heading="The rules we never break." lede="Three gates the system enforces, not advises." />
+      <GateFlow />
+    </div>
+  </section>
+
+  <section id="easy" class="section section-sand">
+    <div class="container">
+      <SectionHeader heading="Built to be easy." />
+      <ul class="easy-list" role="list">
+        {
+          easyPoints.map((point) => (
+            <li>
+              <span class="easy-check" aria-hidden="true">
+                <Icon name="check" size={18} />
+              </span>
+              <span>{point}</span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -50,34 +85,68 @@ import { site, withBase } from '../data/site';
     </div>
   </section>
 
+  <section id="who" class="section">
+    <div class="container">
+      <SectionHeader heading="Who uses it." />
+      <RoleGrid />
+    </div>
+  </section>
+
+  <section id="walkthrough" class="section section-mist">
+    <div class="container">
+      <SectionHeader heading="Follow one candidate." lede="From a client requirement to the margin on the invoice, in eight steps." />
+      <Walkthrough />
+    </div>
+  </section>
+
   <section id="whats-new" class="section">
     <div class="container">
-      <SectionHeader heading="New in this version." />
+      <SectionHeader heading="New in this version." lede="Eight additions from the next version. Open any note for the detail." />
       <WhatsNewList />
     </div>
   </section>
-
-  <section id="rules" class="section rules-band">
-    <div class="container">
-      <SectionHeader heading="The rules we never break." />
-      <RulesList />
-    </div>
-  </section>
-
-  <ThreadTicker />
 
   <CtaBand />
 </BaseLayout>
 
 <style>
-  .intro-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-
   .intro {
     min-width: 0;
+  }
+
+  .what-is-it {
+    margin: 0;
+    max-width: 64ch;
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .easy-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px 36px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .easy-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: var(--text-base);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .easy-check {
+    display: inline-flex;
+    flex: none;
+    margin-top: 2px;
+    color: var(--teal);
   }
 
   .differentiators {
@@ -112,21 +181,13 @@ import { site, withBase } from '../data/site';
     background: var(--accent);
   }
 
-  .rules-band {
-    background: var(--mist);
-  }
-
   @media (min-width: 720px) {
+    .easy-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .differentiators {
       column-count: 2;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .intro-grid {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: clamp(32px, 4.5vw, 64px);
-      align-items: center;
     }
   }
 </style>

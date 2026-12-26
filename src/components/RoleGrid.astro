@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import { roles } from '../data/home';
+---
+
+<ul class="role-grid" role="list">
+  {
+    roles.map((role) => (
+      <li class="role">
+        <span class="role-icon" aria-hidden="true">
+          <Icon name={role.icon} size={20} />
+        </span>
+        <h3 class="role-name">{role.name}</h3>
+        <p class="role-detail">{role.detail}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .role-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .role {
+    min-width: 0;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .role-icon {
+    display: inline-flex;
+    color: var(--teal);
+  }
+
+  .role-name {
+    margin: 10px 0 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .role-detail {
+    margin: 6px 0 0;
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 640px) {
+    .role-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .role-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

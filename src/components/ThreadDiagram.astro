@@ -1,0 +1,255 @@
+---
+import { thread } from '../data/home';
+---
+
+<div class="thread" data-thread>
+  <ol class="thread-rail" role="list" aria-label="The thread, from requirement to margin">
+    {
+      thread.map((step, index) => (
+        <li class="thread-step">
+          <button
+            type="button"
+            class="thread-node"
+            data-thread-node={index}
+            data-stage={step.stage}
+            data-detail={step.detail}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+          >
+            <span class="thread-dot" aria-hidden="true"></span>
+            <span class="thread-label">{step.stage}</span>
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="thread-panel" data-thread-panel aria-live="polite">
+    <p class="thread-panel-stage" data-thread-stage>{thread[0].stage}</p>
+    <p class="thread-panel-text" data-thread-text>{thread[0].detail}</p>
+  </div>
+
+  <ol class="thread-notes" role="list">
+    {
+      thread.map((step) => (
+        <li>
+          <span class="thread-note-stage">{step.stage}</span>
+          <span class="thread-note-text">{step.detail}</span>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  const initThread = () => {
+    document.querySelectorAll<HTMLElement>('[data-thread]').forEach((root) => {
+      if (root.dataset.ready === 'true') return;
+
+      const nodes = [...root.querySelectorAll<HTMLButtonElement>('[data-thread-node]')];
+      const stage = root.querySelector<HTMLElement>('[data-thread-stage]');
+      const text = root.querySelector<HTMLElement>('[data-thread-text]');
+      if (!nodes.length || !stage || !text) return;
+
+      root.dataset.ready = 'true';
+
+      const select = (index: number) => {
+        const node = nodes[index];
+        if (!node) return;
+
+        nodes.forEach((n, i) => n.setAttribute('aria-pressed', String(i === index)));
+        stage.textContent = node.dataset.stage ?? '';
+        text.textContent = node.dataset.detail ?? '';
+        text.classList.remove('is-updating');
+        void text.offsetWidth;
+        text.classList.add('is-updating');
+      };
+
+      nodes.forEach((node, index) => {
+        node.addEventListener('click', () => select(index));
+        node.addEventListener('mouseenter', () => select(index));
+        node.addEventListener('focus', () => select(index));
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initThread);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initThread);
+  } else {
+    initThread();
+  }
+</script>
+
+<style>
+  .thread {
+    margin-top: clamp(24px, 3vw, 32px);
+  }
+
+  .thread-rail {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .thread-rail::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 6px;
+    width: 2px;
+    background: var(--teal-soft);
+  }
+
+  .thread-step {
+    position: relative;
+    min-width: 0;
+  }
+
+  .thread-node {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .thread-dot {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid var(--teal);
+    background: var(--paper);
+    transition:
+      background-color var(--dur-short) var(--ease),
+      border-color var(--dur-short) var(--ease),
+      transform var(--dur-short) var(--ease);
+  }
+
+  .thread-node[aria-pressed='true'] .thread-dot {
+    background: var(--accent);
+    border-color: var(--ink);
+    transform: scale(1.15);
+  }
+
+  .thread-node:hover .thread-label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  .thread-label {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  /* With JS on, the selected step's detail shows in the panel; without JS, all notes show. */
+  .thread-panel {
+    display: none;
+    margin-top: 20px;
+    padding: 20px 24px;
+    min-height: 96px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  :global(html.js) .thread-panel {
+    display: block;
+  }
+
+  .thread-panel-stage {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .thread-panel-text {
+    margin: 6px 0 0;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .thread-panel-text.is-updating {
+      animation: rise 0.25s var(--ease);
+    }
+  }
+
+  .thread-notes {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :global(html.js) .thread-notes {
+    display: none;
+  }
+
+  .thread-notes li {
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .thread-note-stage {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .thread-note-text {
+    display: block;
+    margin-top: 2px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  @media (min-width: 900px) {
+    .thread-rail {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .thread-rail::before {
+      top: 22px;
+      bottom: auto;
+      left: 0;
+      right: 0;
+      width: auto;
+      height: 2px;
+    }
+
+    .thread-node {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 8px 4px 0;
+      font-size: var(--text-base);
+    }
+  }
+</style>

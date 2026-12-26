@@ -1,0 +1,118 @@
+---
+import Icon from './Icon.astro';
+import { gateFacts, gates } from '../data/home';
+---
+
+<ol class="gate-flow" role="list">
+  {
+    gates.map((gate) => (
+      <li class="gate">
+        <span class="gate-badge" aria-hidden="true">
+          <Icon name="lock" size={20} />
+        </span>
+        <div class="gate-body">
+          <h3 class="gate-title">{gate.title}</h3>
+          <p class="gate-detail">{gate.detail}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<ul class="gate-facts" role="list">
+  {gateFacts.map((fact) => <li>{fact}</li>)}
+</ul>
+
+<style>
+  .gate-flow {
+    position: relative;
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gate {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .gate:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 44px;
+    bottom: 0;
+    left: 21px;
+    width: 2px;
+    background: var(--teal-soft);
+  }
+
+  .gate:last-child {
+    padding-bottom: 0;
+  }
+
+  .gate-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--accent);
+  }
+
+  .gate-body {
+    min-width: 0;
+    padding-top: 4px;
+  }
+
+  .gate-title {
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .gate-detail {
+    margin: 6px 0 0;
+    color: var(--text);
+    line-height: 1.55;
+    overflow-wrap: break-word;
+  }
+
+  .gate-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin: 28px 0 0;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--border);
+    list-style: none;
+  }
+
+  .gate-facts li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .gate-facts li::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+</style>
