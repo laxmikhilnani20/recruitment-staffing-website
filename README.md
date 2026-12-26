@@ -117,6 +117,23 @@ Links use directory-style URLs with trailing slashes (`/about/`, `/contact/`) be
 Upload the contents of `dist/` to the web root, keeping the `about/` and `contact/` directories as they are (for example an S3 bucket + CloudFront, or nginx).
 For GitHub Pages, this only works as a user/organization site (`<user>.github.io`) or with a custom domain, served at the domain root; a GitHub Pages project site is served from `/<repo>/`, where the root-relative `/about/` and `/contact/` links would break unless the site's `base` and the links are changed accordingly.
 
+## Deploy from GitHub Actions (FTP / SFTP)
+
+`.github/workflows/deploy.yml` builds the site and uploads `dist/` to a server with [`fjavifabre/astro-sftp-deploy@v2.0.2`](https://github.com/fjavifabre/astro-sftp-deploy) on every push to `three-page-website`, or manually from the Actions tab.
+
+Add these repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Required | Meaning |
+|---|---|---|
+| `FTP_SERVER` | yes | FTP/SFTP server hostname |
+| `FTP_USERNAME` | yes | FTP/SFTP username |
+| `FTP_PASSWORD` | yes | FTP/SFTP password |
+| `FTP_DIRECTORY` | no | Remote path relative to the FTP root, ending with `/` (default `public_html/`) |
+| `FTP_PROTOCOL` | no | `ftp` (default), `ftps`, `ftps-legacy` or `sftp` |
+| `FTP_PORT` | no | Remote port (default `21`) |
+
+The workflow sets `node-version: 24` because Astro 7 needs Node 22.23.4 or newer (the action's default is Node 18).
+
 ## Notes
 
 - The contact form is a demo: `src/components/ContactForm.astro` validates the fields in the browser and shows a success message. It does not send anything and makes no network request.

@@ -1,0 +1,40 @@
+name: Deploy website
+
+on:
+  push:
+    branches:
+      - three-page-website
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build and deploy with Astro SFTP
+        uses: fjavifabre/astro-sftp-deploy@v2.0.2
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Remote path, relative to the FTP root. Must end with a trailing slash.
+          directory: ${{ secrets.FTP_DIRECTORY || 'public_html/' }}
+          # ftp, ftps, ftps-legacy or sftp
+          protocol: ${{ secrets.FTP_PROTOCOL || 'ftp' }}
+          port: ${{ secrets.FTP_PORT || '21' }}
+          # The Astro project is the repository root.
+          path: .
+          # Astro 7 needs Node 22.23.4 or newer; the action's default is 18.
+          node-version: 24
+          package-manager: npm
+          resolve-dep-from-path: true
+          dry-run: false
