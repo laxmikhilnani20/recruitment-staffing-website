@@ -44,6 +44,12 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
     border-bottom: 1px solid var(--border);
   }
 
+  @supports not ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+    .site-header {
+      background: var(--paper);
+    }
+  }
+
   .header-inner {
     display: flex;
     align-items: center;

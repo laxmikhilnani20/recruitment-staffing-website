@@ -8,7 +8,8 @@ import { threadFacts, threadStages } from '../data/home';
       threadStages.map((stage, index) => (
         <li class="thread-stage" style={`--i: ${index}`}>
           <span class="thread-dot" aria-hidden="true"></span>
-          <span class="thread-label">{stage}</span>
+          <span class="thread-name">{stage}</span>
+          <span class="thread-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
         </li>
       ))
     }
@@ -72,13 +73,23 @@ import { threadFacts, threadStages } from '../data/home';
     box-shadow: 0 0 0 4px var(--ink);
   }
 
-  .thread-label {
+  .thread-name {
     font-family: var(--font-display);
     font-size: var(--text-lg);
     font-weight: 500;
     line-height: 1.25;
     color: var(--paper);
     overflow-wrap: break-word;
+  }
+
+  .thread-index {
+    margin-left: auto;
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent-soft);
+    font-variant-numeric: tabular-nums;
   }
 
   .thread-facts {

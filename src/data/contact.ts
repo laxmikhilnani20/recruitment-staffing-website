@@ -7,7 +7,7 @@ export const faqs = [
   },
   {
     q: 'Can we use our own brand?',
-    a: 'Yes. Your logo, your colours and your domain — clients and candidates see your brand, not ours.',
+    a: 'Yes. Your logo, your colours and your domain. Clients and candidates see your brand, not ours.',
   },
   {
     q: 'Is our data separate from other agencies?',

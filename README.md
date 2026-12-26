@@ -8,7 +8,7 @@ The static marketing website for the Recruitment & Staffing Platform, built with
 | About Us | `/about/` | `src/pages/about.astro` |
 | Contact | `/contact/` | `src/pages/contact.astro` |
 
-The brand name is intentionally blank for now: the header's brand slot shows only the abstract logo mark (`src/components/LogoMark.astro`) alongside the navigation and CTA, and page titles end with "Recruitment & Staffing Platform" (Home's title is exactly "Recruitment & Staffing Platform"; About Us and Contact read "About Us — Recruitment & Staffing Platform" and "Contact — Recruitment & Staffing Platform").
+The brand name is intentionally blank for now: the header's brand slot shows only the abstract logo mark (`src/components/LogoMark.astro`) alongside the navigation and CTA, and page titles end with "Recruitment & Staffing Platform" (Home's title is exactly "Recruitment & Staffing Platform"; About Us and Contact read "About Us | Recruitment & Staffing Platform" and "Contact | Recruitment & Staffing Platform").
 
 ## Requirements
 
@@ -48,7 +48,7 @@ Then open <http://localhost:4321/>.
 
 ### Brand name
 
-`src/data/site.ts` → `site.brandName` (currently `''`). Nothing renders a wordmark yet; when the name is chosen, set it there and add it to the places it should appear (for example `src/components/Header.astro` and `src/components/Footer.astro`). Page titles are built from `site.productName` in `src/layouts/BaseLayout.astro`: pages pass their own title and it is prefixed to the product name ("Page — Recruitment & Staffing Platform"), while Home passes `site.productName` directly so its title is exactly "Recruitment & Staffing Platform".
+`src/data/site.ts` → `site.brandName` (currently `''`). Nothing renders a wordmark yet; when the name is chosen, set it there and add it to the places it should appear (for example `src/components/Header.astro` and `src/components/Footer.astro`). Page titles are built from `site.productName` in `src/layouts/BaseLayout.astro`: pages pass their own title and it is prefixed to the product name ("Page | Recruitment & Staffing Platform"), while Home passes `site.productName` directly so its title is exactly "Recruitment & Staffing Platform".
 
 ### Contact details
 
@@ -79,7 +79,7 @@ The pages render those files through the shared components in `src/components/` 
 
 ### Design tokens
 
-`src/styles/global.css` — the `:root` block at the top of the file holds every colour, font, type size, layout and motion token used across the site. Components reference them with `var(--…)`; add or adjust a token there rather than writing literal values in component styles. Colours, fonts, type sizes and motion are fully tokenised; component styles may still contain literal spacing and size values (padding, gaps, widths, breakpoints).
+`src/styles/global.css` — the `:root` block at the top of the file holds every colour, font, type size, layout and motion token used across the site. Components reference them with `var(--…)`; add or adjust a token there rather than writing literal values in component styles. Colours, fonts and type sizes are fully tokenised and the shared motion tokens live in `:root` too; component styles may still contain literal spacing, duration and size values (padding, gaps, widths, breakpoints).
 
 ### Fonts
 

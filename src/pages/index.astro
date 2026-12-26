@@ -14,9 +14,8 @@ import { site } from '../data/site';
 <BaseLayout title={site.productName} description={site.description}>
   <section class="section hero">
     <div class="container">
-      <div class="hero-grid">
-        <div class="hero-copy hero-enter">
-          <span class="hero-mark" aria-hidden="true"></span>
+      <div class="intro-grid">
+        <div class="intro enter">
           <h1>Run your whole staffing business from one login.</h1>
           <p class="hero-lede">Hiring, deployment, attendance, payroll, compliance and billing in one place, under your own brand.</p>
           <div class="hero-actions">
@@ -29,18 +28,16 @@ import { site } from '../data/site';
     </div>
   </section>
 
-  <ThreadTicker />
-
   <section id="whats-inside" class="section">
     <div class="container">
-      <SectionHeader heading="One platform." />
+      <SectionHeader heading="From requirement to margin." />
       <ModuleGrid />
     </div>
   </section>
 
   <section id="different" class="section">
     <div class="container">
-      <SectionHeader heading="Why it’s different." />
+      <SectionHeader heading="Why one login is enough." />
       <ul class="differentiators" role="list" aria-label="What sets this platform apart">
         {
           differentiators.map((item, index) => (
@@ -55,7 +52,7 @@ import { site } from '../data/site';
 
   <section id="whats-new" class="section">
     <div class="container">
-      <SectionHeader heading="What’s new." />
+      <SectionHeader heading="New in this version." />
       <WhatsNewList />
     </div>
   </section>
@@ -67,26 +64,27 @@ import { site } from '../data/site';
     </div>
   </section>
 
+  <ThreadTicker />
+
   <CtaBand />
 </BaseLayout>
 
 <style>
-  .hero-grid {
+  .intro-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 
-  .hero-copy {
+  .intro {
     min-width: 0;
   }
 
   .differentiators {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    column-count: 1;
+    column-gap: 48px;
     margin: 0;
-    padding-block: 20px;
+    padding: 20px 0;
     list-style: none;
     border-block: 1px solid var(--border);
   }
@@ -95,6 +93,8 @@ import { site } from '../data/site';
     display: flex;
     align-items: baseline;
     gap: 12px;
+    margin-block: 16px;
+    break-inside: avoid;
     font-family: var(--font-display);
     font-size: var(--text-xl);
     font-weight: 500;
@@ -116,8 +116,14 @@ import { site } from '../data/site';
     background: var(--mist);
   }
 
+  @media (min-width: 720px) {
+    .differentiators {
+      column-count: 2;
+    }
+  }
+
   @media (min-width: 1024px) {
-    .hero-grid {
+    .intro-grid {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       gap: clamp(32px, 4.5vw, 64px);
       align-items: center;

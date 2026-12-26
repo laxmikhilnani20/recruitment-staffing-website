@@ -12,8 +12,8 @@ import { journey } from '../data/home';
       }
     </ol>
   </div>
-  <div class="container ticker-controls">
-    <button type="button" class="ticker-toggle" hidden>Pause</button>
+  <div class="container ticker-controls" hidden>
+    <button type="button" class="ticker-toggle">Pause</button>
   </div>
 </section>
 
@@ -24,8 +24,8 @@ import { journey } from '../data/home';
 
     const track = ticker.querySelector<HTMLElement>('.ticker-track');
     const list = track?.querySelector<HTMLElement>('.ticker-list');
-    const toggle = ticker.querySelector<HTMLButtonElement>('.ticker-toggle');
-    if (!track || !list || !toggle) return;
+    const controls = ticker.querySelector<HTMLElement>('.ticker-controls');
+    if (!track || !list || !controls) return;
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -36,7 +36,7 @@ import { journey } from '../data/home';
     }
 
     ticker.classList.add('is-ticking');
-    toggle.hidden = false;
+    controls.hidden = false;
   };
 
   document.addEventListener('astro:page-load', initTicker);
@@ -102,24 +102,38 @@ import { journey } from '../data/home';
     background: var(--accent);
   }
 
-  /* With JavaScript off (or reduced motion), the thread is a static wrapped list. */
+  /* With JavaScript off (or reduced motion), the thread is a static wrapped list at the container edge. */
   .thread-ticker:not(.is-ticking) .ticker-track {
-    width: auto;
+    width: min(100% - 2 * var(--gutter), var(--container));
+    margin-inline: auto;
   }
 
   .thread-ticker:not(.is-ticking) .ticker-list {
     flex-wrap: wrap;
-    padding-inline: var(--gutter);
+  }
+
+  .thread-ticker:not(.is-ticking) .ticker-list li {
+    padding-block: 12px;
+    font-size: var(--text-base);
+    white-space: normal;
+  }
+
+  .thread-ticker:not(.is-ticking) .ticker-list li::after {
+    margin-inline: 12px;
+  }
+
+  .thread-ticker:not(.is-ticking) .ticker-list li:last-child::after {
+    content: none;
   }
 
   .ticker-controls {
     display: flex;
     justify-content: flex-end;
-    padding-bottom: 8px;
   }
 
   .ticker-toggle {
-    padding: 4px 8px;
+    min-height: 44px;
+    padding: 8px 12px;
     border: 0;
     background: none;
     font-family: var(--font-body);
@@ -150,8 +164,7 @@ import { journey } from '../data/home';
       animation: ticker 52s linear infinite;
     }
 
-    .thread-ticker.is-ticking:hover .ticker-track,
-    .thread-ticker.is-ticking:focus-within .ticker-track,
+    .thread-ticker.is-ticking .ticker-track:hover,
     .thread-ticker.is-ticking.is-paused .ticker-track {
       animation-play-state: paused;
     }

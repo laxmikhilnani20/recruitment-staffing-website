@@ -23,7 +23,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
           required
           aria-describedby="name-error"
         />
-        <p id="name-error" class="field-error"></p>
+        <p id="name-error" class="field-error" aria-live="polite"></p>
       </div>
 
       <div class="field">
@@ -34,10 +34,11 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
           type="email"
           autocomplete="email"
           inputmode="email"
+          spellcheck="false"
           required
           aria-describedby="email-error"
         />
-        <p id="email-error" class="field-error"></p>
+        <p id="email-error" class="field-error" aria-live="polite"></p>
       </div>
     </div>
 
@@ -63,7 +64,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
     <div class="field">
       <label for="message">Message</label>
       <textarea id="message" name="message" rows="6" required aria-describedby="message-error"></textarea>
-      <p id="message-error" class="field-error"></p>
+      <p id="message-error" class="field-error" aria-live="polite"></p>
     </div>
 
     <div class="form-actions">
@@ -288,6 +289,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
     color: var(--ink);
     font-weight: 500;
     line-height: 1.5;
+    overflow-wrap: break-word;
   }
 
   .form-success:empty {
@@ -306,10 +308,6 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
     border-radius: var(--radius-md);
     background: var(--ink);
     color: var(--paper);
-  }
-
-  .contact-details :focus-visible {
-    outline-color: var(--accent);
   }
 
   .contact-details h2 {

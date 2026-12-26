@@ -2,7 +2,7 @@ export const site = {
   brandName: '', // intentionally blank for now
   productName: 'Recruitment & Staffing Platform',
   description:
-    'One platform for recruitment, deployment, attendance, payroll, compliance and billing — built for Indian staffing agencies.',
+    'One platform for recruitment, deployment, attendance, payroll, compliance and billing. Built for Indian staffing agencies.',
   nav: [
     { label: 'Home', href: '/' },
     { label: 'About Us', href: '/about/' },

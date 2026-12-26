@@ -1,7 +1,6 @@
 ---
-// Headings are static strings written in source, never user input. `set:html` keeps
-// punctuation such as the apostrophe in "What's new." literal in the built
-// HTML (Astro's normal interpolation escapes it to an HTML entity).
+// Headings are static strings written in source, never user input. They use
+// typographic apostrophes (’) so normal interpolation keeps them literal.
 interface Props {
   heading: string;
   lede?: string;
@@ -11,8 +10,7 @@ const { heading, lede } = Astro.props;
 ---
 
 <div class="section-header" data-reveal>
-  <span class="section-mark" aria-hidden="true"></span>
-  <h2 set:html={heading}></h2>
+  <h2>{heading}</h2>
   {lede && <p class="lede">{lede}</p>}
 </div>
 

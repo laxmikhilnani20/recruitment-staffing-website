@@ -66,9 +66,17 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
 
   .footer-brand-link {
     display: inline-flex;
-    padding: 4px;
-    margin-left: -4px;
+    padding: 8px;
+    margin-left: -8px;
     border-radius: var(--radius-sm);
+  }
+
+  .footer-brand-link :global(.logo-mark) {
+    transition: transform var(--dur-long) var(--ease);
+  }
+
+  .footer-brand-link:hover :global(.logo-mark) {
+    transform: rotate(-8deg);
   }
 
   .footer-product {
@@ -100,7 +108,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
   .footer-list span {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    min-height: 44px;
     color: var(--paper);
     font-size: var(--text-base);
     text-decoration: none;
