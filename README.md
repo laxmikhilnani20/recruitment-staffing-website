@@ -68,12 +68,12 @@ These values are used by the footer (`src/components/Footer.astro`), the contact
 
 All copy lives in `src/data/`:
 
-- `src/data/site.ts` — product name, description, navigation items and contact details.
-- `src/data/home.ts` — Home page: thread stages and facts, module names, differentiators, what's new, rules and the journey steps in the ticker.
+- `src/data/site.ts` — product name, description, navigation items, contact details and `withBase()`, which prefixes internal links with the site's base path.
+- `src/data/home.ts` — Home page: the thread stages and their explanations, the four module families and their modules, the gates and gate facts, the "Built to be easy" points, the roles, the "Follow one candidate" walkthrough steps, the "New in this version" notes and the differentiators.
 - `src/data/about.ts` — About Us page: pillars, principles, roadmap, never list.
 - `src/data/contact.ts` — Contact page: topics and FAQs.
 
-The Home and About pages are intentionally minimal (very little copy); edit the data files in `src/data/` to change the text. The About Us page is close to its word budget (about 200 visible words), so trim as you add.
+The Home page is diagram-led. The thread diagram, the module details, the walkthrough and the "New in this version" notes are interactive. Module details, FAQs and "New in this version" use native `<details>`, so they work with JavaScript disabled; the thread diagram and walkthrough fall back to plain lists when JavaScript is disabled (see `src/components/ThreadDiagram.astro` and `src/components/Walkthrough.astro`).
 
 The pages render those files through the shared components in `src/components/` and the shared layout in `src/layouts/BaseLayout.astro`.
 
@@ -126,6 +126,6 @@ The build is configured for the project site path `/recruitment-staffing-website
 ## Notes
 
 - The contact form is a demo: `src/components/ContactForm.astro` validates the fields in the browser and shows a success message. It does not send anything and makes no network request.
-- With JavaScript disabled, all content and the FAQ (native `<details>`) still render; only the form falls back to the browser's native validation.
-- Motion is progressive enhancement: the hero entrance, scroll thread, scroll reveals and the pauseable journey ticker all respect `prefers-reduced-motion`, and all content stays visible with JavaScript disabled (see `src/styles/global.css` and `src/components/ThreadTicker.astro`).
+- With JavaScript disabled, all content, the FAQ and the module details (native `<details>`) still render, and the thread diagram and walkthrough fall back to plain lists; only the form falls back to the browser's native validation.
+- Motion is progressive enhancement: the hero entrance, scroll thread, scroll reveals, the thread detail panel and the walkthrough steps all respect `prefers-reduced-motion`, and all content stays visible with JavaScript disabled (see `src/styles/global.css`, `src/components/ThreadDiagram.astro` and `src/components/Walkthrough.astro`).
 - Git ignores `node_modules/`, `dist/`, `.astro/`, `.DS_Store` and `.hallmark/` (see `.gitignore`), so the build output and design-tool scratch files are never committed.
