@@ -1,6 +1,6 @@
 ---
 import LogoMark from './LogoMark.astro';
-import { site } from '../data/site';
+import { site, withBase } from '../data/site';
 
 const withTrailingSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
 const currentPath = withTrailingSlash(Astro.url.pathname);
@@ -8,7 +8,7 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="header-brand" href="/" aria-label="Home">
+    <a class="header-brand" href={withBase('/')} aria-label="Home">
       <LogoMark />
     </a>
 
@@ -29,7 +29,7 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
       </ul>
     </nav>
 
-    <a class="btn btn-primary header-cta" href="/contact/">Contact us</a>
+    <a class="btn btn-primary header-cta" href={withBase('/contact/')}>Contact us</a>
   </div>
 </header>
 

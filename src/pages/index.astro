@@ -8,7 +8,7 @@ import WhatsNewList from '../components/WhatsNewList.astro';
 import RulesList from '../components/RulesList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { differentiators } from '../data/home';
-import { site } from '../data/site';
+import { site, withBase } from '../data/site';
 ---
 
 <BaseLayout title={site.productName} description={site.description}>
@@ -19,7 +19,7 @@ import { site } from '../data/site';
           <h1>Run your whole staffing business from one login.</h1>
           <p class="hero-lede">Hiring, deployment, attendance, payroll, compliance and billing in one place, under your own brand.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="/contact/">Get in touch</a>
+            <a class="btn btn-primary" href={withBase('/contact/')}>Get in touch</a>
             <a class="btn btn-secondary" href="#whats-inside">See what’s inside</a>
           </div>
         </div>

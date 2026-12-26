@@ -85,15 +85,21 @@ The pages render those files through the shared components in `src/components/` 
 
 Fraunces (display) and Public Sans (body) are loaded from Google Fonts by the `<link>` in `src/layouts/BaseLayout.astro`; the fallback font stacks are defined in `src/styles/global.css` (`--font-display`, `--font-body`), so the site stays readable if Google Fonts is unavailable.
 
-### Site URL
+### Site URL and base path
 
-`astro.config.mjs` → `site` is the placeholder `https://example.com`. Replace it with the real domain before deploying so canonical URLs are correct.
+The site is served as a GitHub Pages project site at <https://laxmikhilnani20.github.io/recruitment-staffing-website/>, so `astro.config.mjs` sets `site: 'https://laxmikhilnani20.github.io'` and `base: '/recruitment-staffing-website'`. Every internal link and asset path goes through `withBase()` in `src/data/site.ts`, which prefixes `import.meta.env.BASE_URL`. To serve the site from a domain root (for example a custom domain), remove `base` from `astro.config.mjs` — `withBase()` then returns `/…` paths unchanged.
 
 ## Deploy
 
 The site is fully static. Run `npm run build` and deploy the contents of `dist/` to any static host.
 
-Links use directory-style URLs with trailing slashes (`/about/`, `/contact/`) because `build.format: 'directory'` is set in `astro.config.mjs`. Serve `dist/` from the root of a domain so the root-relative links resolve.
+Links use directory-style URLs with trailing slashes (`/about/`, `/contact/`, prefixed by the base path) because `build.format: 'directory'` is set in `astro.config.mjs`.
+
+### GitHub Pages (configured)
+
+`.github/workflows/deploy.yml` builds the site with `withastro/action@v6` and deploys it with `actions/deploy-pages@v5` on every push to `three-page-website` (or manually from the Actions tab). The repository's Settings → Pages → Source must be **GitHub Actions**.
+
+Live URL: <https://laxmikhilnani20.github.io/recruitment-staffing-website/>
 
 ### Vercel
 
@@ -115,7 +121,7 @@ Links use directory-style URLs with trailing slashes (`/about/`, `/contact/`) be
 ### Any other static host
 
 Upload the contents of `dist/` to the web root, keeping the `about/` and `contact/` directories as they are (for example an S3 bucket + CloudFront, or nginx).
-For GitHub Pages, this only works as a user/organization site (`<user>.github.io`) or with a custom domain, served at the domain root; a GitHub Pages project site is served from `/<repo>/`, where the root-relative `/about/` and `/contact/` links would break unless the site's `base` and the links are changed accordingly.
+The build is configured for the project site path `/recruitment-staffing-website/`; to serve it at a domain root instead (for example an S3 bucket, or a GitHub Pages user site), remove `base` from `astro.config.mjs` and rebuild.
 
 ## Notes
 

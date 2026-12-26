@@ -1,6 +1,6 @@
 ---
 import LogoMark from './LogoMark.astro';
-import { site } from '../data/site';
+import { site, withBase } from '../data/site';
 
 const year = new Date().getFullYear();
 const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
@@ -9,7 +9,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a class="footer-brand-link" href="/" aria-label="Home">
+      <a class="footer-brand-link" href={withBase('/')} aria-label="Home">
         <LogoMark tone="paper" />
       </a>
       <p class="footer-product">{site.productName}</p>

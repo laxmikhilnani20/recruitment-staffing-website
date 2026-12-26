@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../data/site';
+
 interface Props {
   heading?: string;
   actionLabel?: string;
@@ -8,7 +10,7 @@ interface Props {
 const {
   heading = 'See what it would do for your agency.',
   actionLabel = 'Get in touch',
-  href = '/contact/',
+  href = withBase('/contact/'),
 } = Astro.props;
 ---
 
