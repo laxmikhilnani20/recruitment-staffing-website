@@ -47,10 +47,12 @@ const { items } = Astro.props;
     transition: color var(--dur-short) var(--ease);
   }
 
-  .breadcrumbs a:hover {
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
+  @media (hover: hover) and (pointer: fine) {
+    .breadcrumbs a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
   }
 </style>
