@@ -87,7 +87,7 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
     }
   }
 
-  @media (max-width: 639px) {
+  @media (max-width: 767px) {
     .brand-name {
       display: none;
     }
@@ -100,7 +100,7 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
   .nav-list {
     display: flex;
     align-items: center;
-    gap: clamp(16px, 2.2vw, 32px);
+    gap: clamp(12px, 2.2vw, 32px);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -115,7 +115,8 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
     font-size: var(--text-base);
     font-weight: 500;
     text-decoration: none;
-    transition: color var(--dur) var(--ease);
+    white-space: nowrap;
+    transition: color var(--dur-short) var(--ease);
   }
 
   .nav-list a::after {
@@ -151,7 +152,7 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
     flex: none;
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     .header-inner {
       min-height: 80px;
       gap: 24px;
@@ -159,6 +160,25 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
 
     .header-cta {
       display: inline-flex;
+    }
+  }
+
+  @media (max-width: 399px) {
+    .header-brand {
+      padding: 4px;
+      margin-left: -4px;
+    }
+
+    .header-inner {
+      gap: 8px;
+    }
+
+    .nav-list {
+      gap: 8px;
+    }
+
+    .nav-list a {
+      font-size: var(--text-sm);
     }
   }
 </style>
