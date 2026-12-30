@@ -1,6 +1,6 @@
-# Recruitment & Staffing Platform — website
+# OneHRDesk — website
 
-The static marketing website for the Recruitment & Staffing Platform, built with [Astro](https://astro.build) (v7). It has exactly three pages:
+The static marketing website for **OneHRDesk**, the Recruitment & Staffing Platform, built with [Astro](https://astro.build) (v7). It has exactly three pages:
 
 | Page | URL | Source |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ The static marketing website for the Recruitment & Staffing Platform, built with
 | About Us | `/about/` | `src/pages/about.astro` |
 | Contact | `/contact/` | `src/pages/contact.astro` |
 
-The brand name is intentionally blank for now: the header's brand slot shows only the abstract logo mark (`src/components/LogoMark.astro`) alongside the navigation and CTA, and page titles end with "Recruitment & Staffing Platform" (Home's title is exactly "Recruitment & Staffing Platform"; About Us and Contact read "About Us | Recruitment & Staffing Platform" and "Contact | Recruitment & Staffing Platform").
+The brand is **OneHRDesk** (`site.brandName` in `src/data/site.ts`): the header shows the logo mark (`src/components/LogoMark.astro`) plus the "OneHRDesk" wordmark alongside the navigation and CTA, and the footer shows "OneHRDesk" above "Recruitment & Staffing Platform". Page titles are `OneHRDesk | Recruitment & Staffing Platform` (Home), `About Us | OneHRDesk` and `Contact | OneHRDesk`.
 
 ## Requirements
 
@@ -48,16 +48,18 @@ Then open <http://localhost:4321/>.
 
 ### Brand name
 
-`src/data/site.ts` → `site.brandName` (currently `''`). Nothing renders a wordmark yet; when the name is chosen, set it there and add it to the places it should appear (for example `src/components/Header.astro` and `src/components/Footer.astro`). Page titles are built from `site.productName` in `src/layouts/BaseLayout.astro`: pages pass their own title and it is prefixed to the product name ("Page | Recruitment & Staffing Platform"), while Home passes `site.productName` directly so its title is exactly "Recruitment & Staffing Platform".
+`src/data/site.ts` → `site.brandName` (`OneHRDesk`). The header (`src/components/Header.astro`) shows `LogoMark` plus the "OneHRDesk" wordmark (the wordmark is hidden below 768px so the four nav links fit at 360px), and the footer (`src/components/Footer.astro`) shows "OneHRDesk" above "Recruitment & Staffing Platform". Page titles are built from `site.brandName` and `site.productName` in `src/layouts/BaseLayout.astro`: Home is `OneHRDesk | Recruitment & Staffing Platform`, About Us is `About Us | OneHRDesk` and Contact is `Contact | OneHRDesk`.
+
+The planned domain is `onehrdesk.com`, and the contact email is the placeholder `hello@onehrdesk.com` until that domain is live. Until then the site runs on GitHub Pages under the `/recruitment-staffing-website/` base path (see "Site URL and base path").
 
 ### Contact details
 
-`src/data/site.ts` → `site.contact`. Currently placeholders:
+`src/data/site.ts` → `site.contact`:
 
 ```ts
 contact: {
-  email: 'hello@example.com',
-  phone: '+91 00000 00000',
+  email: 'hello@onehrdesk.com', // placeholder until onehrdesk.com is live
+  phone: '+91 00000 00000',     // placeholder
   location: 'India',
 },
 ```
@@ -68,18 +70,21 @@ These values are used by the footer (`src/components/Footer.astro`), the contact
 
 All copy lives in `src/data/`:
 
-- `src/data/site.ts` — product name, description, navigation items, contact details and `withBase()`, which prefixes internal links with the site's base path.
-- `src/data/home.ts` — Home page: the thread stages and their explanations, the four module families and their modules, the gates and gate facts, the "Built to be easy" points, the roles, the "Follow one candidate" walkthrough steps, the "New in this version" notes and the differentiators.
+- `src/data/site.ts` — brand name, product name, description, navigation items (Home, About Us, Pricing → `/#pricing`, Contact), contact details, social links (Facebook, LinkedIn, Instagram, X) and `withBase()`, which prefixes internal links with the site's base path.
+- `src/data/pricing.ts` — the Pricing section on Home: the flat plan (₹10,000 per month for up to 50 employees on payroll), the per-employee plan (₹900 per employee per month), and the notes (prices exclude 18% GST, 14-day free trial, annual billing at a discount). Rendered by `src/components/PricingCards.astro` in the `#pricing` section of `src/pages/index.astro` and linked from the "Pricing" nav item.
+- `src/data/home.ts` — Home page: the thread stages and their explanations, the four module families and their twelve modules (including Attrition data and Manpower budget in "Run & grow"), the gates and gate facts, the "Built to be easy" points, the roles, the "Follow one candidate" walkthrough steps, the "New in this version" notes and the differentiators.
 - `src/data/about.ts` — About Us page: pillars, principles, roadmap, never list.
 - `src/data/contact.ts` — Contact page: topics and FAQs.
 
-The Home page is diagram-led. The thread diagram, the module details, the walkthrough and the "New in this version" notes are interactive. Module details, FAQs and "New in this version" use native `<details>`, so they work with JavaScript disabled; the thread diagram and walkthrough fall back to plain lists when JavaScript is disabled (see `src/components/ThreadDiagram.astro` and `src/components/Walkthrough.astro`).
+The Home page is diagram-led and has twelve modules plus a `#pricing` section. The thread diagram, the module details, the walkthrough and the "New in this version" notes are interactive. Module details, FAQs and "New in this version" use native `<details>`, so they work with JavaScript disabled; the thread diagram and walkthrough fall back to plain lists when JavaScript is disabled (see `src/components/ThreadDiagram.astro` and `src/components/Walkthrough.astro`).
 
 The pages render those files through the shared components in `src/components/` and the shared layout in `src/layouts/BaseLayout.astro`.
 
 ### Design tokens
 
-`src/styles/global.css` — the `:root` block at the top of the file holds every colour, font, type size, layout and motion token used across the site. Components reference them with `var(--…)`; add or adjust a token there rather than writing literal values in component styles. Colours, fonts and type sizes are fully tokenised and the shared motion tokens live in `:root` too; component styles may still contain literal spacing, duration and size values (padding, gaps, widths, breakpoints).
+`src/styles/global.css` — the `:root` block at the top of the file holds every colour, font, type size, layout and motion token used across the site. Components reference them with `var(--…)`; add or adjust a token there rather than writing literal values in component styles. Colours, fonts and type sizes are fully tokenised and the shared motion tokens live in `:root` too; component styles may still contain literal spacing and size values (padding, gaps, widths, breakpoints), but no animation or transition duration is hardcoded.
+
+Motion tokens: `--ease` (`cubic-bezier(0.23, 1, 0.32, 1)`), `--ease-in-out` (`cubic-bezier(0.77, 0, 0.175, 1)`), `--dur-micro` (120ms), `--dur-short` (200ms), `--dur-long` (280ms) and `--dur-reveal` (700ms). `@keyframes rise` (18px travel) is used for the hero entrance and scroll reveals; `@keyframes rise-sm` (8px travel) is the small text swap used by module details, FAQ answers, "New in this version" details, walkthrough steps, the contact form success message and the thread detail panel. Hover transform effects only run inside `@media (hover: hover) and (pointer: fine)`. All animations respect `prefers-reduced-motion`.
 
 ### Fonts
 
@@ -87,7 +92,7 @@ Fraunces (display) and Public Sans (body) are loaded from Google Fonts by the `<
 
 ### Site URL and base path
 
-The site is served as a GitHub Pages project site at <https://laxmikhilnani20.github.io/recruitment-staffing-website/>, so `astro.config.mjs` sets `site: 'https://laxmikhilnani20.github.io'` and `base: '/recruitment-staffing-website'`. Every internal link and asset path goes through `withBase()` in `src/data/site.ts`, which prefixes `import.meta.env.BASE_URL`. To serve the site from a domain root (for example a custom domain), remove `base` from `astro.config.mjs` — `withBase()` then returns `/…` paths unchanged.
+The site is served as a GitHub Pages project site at <https://laxmikhilnani20.github.io/recruitment-staffing-website/>, so `astro.config.mjs` sets `site: 'https://laxmikhilnani20.github.io'` and `base: '/recruitment-staffing-website'`. Every internal link and asset path goes through `withBase()` in `src/data/site.ts`, which prefixes `import.meta.env.BASE_URL`. The planned custom domain is `onehrdesk.com`; to serve the site from that domain root later, remove `base` from `astro.config.mjs` — `withBase()` then returns `/…` paths unchanged. `astro.config.mjs` has not been changed yet.
 
 ## Product documents
 
@@ -131,5 +136,5 @@ The build is configured for the project site path `/recruitment-staffing-website
 
 - The contact form is a demo: `src/components/ContactForm.astro` validates the fields in the browser and shows a success message. It does not send anything and makes no network request.
 - With JavaScript disabled, all content, the FAQ and the module details (native `<details>`) still render, and the thread diagram and walkthrough fall back to plain lists; only the form falls back to the browser's native validation.
-- Motion is progressive enhancement: the hero entrance, scroll thread, scroll reveals, the thread detail panel and the walkthrough steps all respect `prefers-reduced-motion`, and all content stays visible with JavaScript disabled (see `src/styles/global.css`, `src/components/ThreadDiagram.astro` and `src/components/Walkthrough.astro`).
+- Motion is progressive enhancement: the hero entrance, scroll thread, scroll reveals, the thread detail panel, the module details, FAQs, "New in this version" notes, walkthrough steps and the contact form success message all use the motion tokens in `src/styles/global.css` and respect `prefers-reduced-motion`, and all content stays visible with JavaScript disabled (see `src/styles/global.css`, `src/components/ThreadDiagram.astro` and `src/components/Walkthrough.astro`).
 - Git ignores `node_modules/`, `dist/`, `.astro/`, `.DS_Store` and `.hallmark/` (see `.gitignore`), so the build output and design-tool scratch files are never committed.

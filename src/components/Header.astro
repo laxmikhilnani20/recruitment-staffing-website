@@ -136,7 +136,12 @@ const currentPath = withTrailingSlash(Astro.url.pathname);
     color: var(--ink);
   }
 
-  .nav-list a:hover::after,
+  @media (hover: hover) and (pointer: fine) {
+    .nav-list a:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
   .nav-list a:focus-visible::after,
   .nav-list a[aria-current='page']::after {
     transform: scaleX(1);

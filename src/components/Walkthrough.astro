@@ -144,8 +144,8 @@ import { walkthrough } from '../data/home';
     font-weight: 600;
     cursor: pointer;
     transition:
-      background-color var(--dur) var(--ease),
-      color var(--dur) var(--ease);
+      background-color var(--dur-short) var(--ease),
+      color var(--dur-short) var(--ease);
   }
 
   .walkthrough-btn:hover:not(:disabled) {
@@ -184,7 +184,7 @@ import { walkthrough } from '../data/home';
 
   @media (prefers-reduced-motion: no-preference) {
     :global(html.js) .walkthrough-step[data-active='true'] {
-      animation: rise 0.3s var(--ease);
+      animation: rise-sm var(--dur-long) var(--ease);
     }
   }
 
@@ -246,8 +246,8 @@ import { walkthrough } from '../data/home';
     cursor: pointer;
     font-variant-numeric: tabular-nums;
     transition:
-      background-color var(--dur) var(--ease),
-      border-color var(--dur) var(--ease);
+      background-color var(--dur-short) var(--ease),
+      border-color var(--dur-short) var(--ease);
   }
 
   .walkthrough-dot:hover:not([aria-current='step']) {

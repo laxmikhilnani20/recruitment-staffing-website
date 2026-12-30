@@ -123,7 +123,7 @@ export const moduleGroups = [
         name: 'Manpower budget',
         icon: 'calculator',
         detail:
-          "The year's people plan by month, client and site: approved headcount, planned hires and exits, salary and statutory cost, expected revenue and true margin, with actual payroll and billing beside the budget.",
+          'The year’s people plan by month, client and site: approved headcount, planned hires and exits, salary and statutory cost, expected revenue and true margin, with actual payroll and billing beside the budget.',
       },
       {
         name: 'White-label & admin',

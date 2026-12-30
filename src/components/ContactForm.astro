@@ -226,7 +226,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
     font-weight: 600;
     line-height: 1.4;
     color: var(--ink);
-    transition: color var(--dur) var(--ease);
+    transition: color var(--dur-short) var(--ease);
   }
 
   .field:focus-within label {
@@ -245,7 +245,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
     color: var(--text);
     font-size: var(--text-base);
     line-height: 1.5;
-    transition: border-color var(--dur) var(--ease);
+    transition: border-color var(--dur-short) var(--ease);
   }
 
   .field textarea {
@@ -303,7 +303,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
 
   @media (prefers-reduced-motion: no-preference) {
     .form-success:not(:empty) {
-      animation: rise 0.4s var(--ease);
+      animation: rise-sm var(--dur-long) var(--ease);
     }
   }
 
@@ -355,7 +355,7 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
     border-radius: var(--radius-sm);
     color: var(--paper);
     text-decoration-color: var(--accent);
-    transition: color var(--dur) var(--ease);
+    transition: color var(--dur-short) var(--ease);
   }
 
   .contact-item a:hover {

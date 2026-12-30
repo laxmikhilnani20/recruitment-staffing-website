@@ -66,7 +66,6 @@ import { thread } from '../data/home';
 
       nodes.forEach((node, index) => {
         node.addEventListener('click', () => select(index));
-        node.addEventListener('mouseenter', () => select(index));
         node.addEventListener('focus', () => select(index));
       });
     });
@@ -192,7 +191,7 @@ import { thread } from '../data/home';
 
   @media (prefers-reduced-motion: no-preference) {
     .thread-panel-text.is-updating {
-      animation: rise 0.25s var(--ease);
+      animation: rise-sm var(--dur-long) var(--ease);
     }
   }
 
