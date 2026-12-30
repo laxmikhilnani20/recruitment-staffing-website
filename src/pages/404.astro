@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../data/site';
+---
+
+<BaseLayout title="Page not found" description="The page could not be found.">
+  <section class="section hero">
+    <div class="container hero-enter">
+      <h1>This thread ends here.</h1>
+      <p class="hero-lede">The page you are looking for is not on this site.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={withBase('/')}>Home</a>
+        <a class="btn btn-secondary" href={withBase('/contact/')}>Get in touch</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

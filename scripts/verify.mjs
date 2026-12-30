@@ -1,0 +1,126 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+const ROOT = resolve(import.meta.dirname, '..');
+const DIST = join(ROOT, 'dist');
+const SRC = join(ROOT, 'src');
+const BASE = '/recruitment-staffing-website/';
+const SITE = 'https://laxmikhilnani20.github.io';
+
+// Every page gets an entry here as it is built. Titles are the raw HTML text
+// inside <title>, so & is written as &amp;.
+const EXPECTED_PAGES = [
+  { path: '/', file: 'index.html', title: 'OneHRDesk | Recruitment &amp; Staffing Platform' },
+  { path: '/about/', file: 'about/index.html', title: 'About Us | OneHRDesk' },
+  { path: '/contact/', file: 'contact/index.html', title: 'Contact | OneHRDesk' },
+];
+
+const failures = [];
+
+function check(name, fn) {
+  try {
+    fn();
+    console.log(`ok   ${name}`);
+  } catch (error) {
+    failures.push(`${name}: ${error.message}`);
+    console.log(`FAIL ${name}: ${error.message}`);
+  }
+}
+
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+const readDist = (file) => readFileSync(join(DIST, file), 'utf8');
+
+const listFiles = (dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory() ? listFiles(join(dir, entry.name)) : [join(dir, entry.name)],
+  );
+
+for (const page of EXPECTED_PAGES) {
+  check(`page ${page.path} exists with its title`, () => {
+    assert(existsSync(join(DIST, page.file)), `missing dist/${page.file}`);
+    assert(readDist(page.file).includes(`<title>${page.title}</title>`), `title mismatch in dist/${page.file}`);
+  });
+
+  check(`page ${page.path} has Open Graph tags`, () => {
+    const html = readDist(page.file);
+    assert(html.includes('property="og:title"'), 'og:title missing');
+    assert(html.includes('property="og:description"'), 'og:description missing');
+    assert(html.includes('name="twitter:card"'), 'twitter:card missing');
+  });
+}
+
+check('sitemap.xml lists every expected page under the base path', () => {
+  const sitemap = readDist('sitemap.xml');
+  for (const page of EXPECTED_PAGES) {
+    const loc = `<loc>${SITE}${BASE}${page.path.replace(/^\//, '')}</loc>`;
+    assert(sitemap.includes(loc), `missing ${loc}`);
+  }
+});
+
+const KNOWN_ROUTES = new Set([
+  '/',
+  '/platform/',
+  '/platform/recruit/',
+  '/platform/deploy/',
+  '/platform/pay-and-comply/',
+  '/platform/run-and-grow/',
+  '/how-it-works/',
+  '/solutions/staffing-agencies/',
+  '/solutions/companies/',
+  '/pricing/',
+  '/about/',
+  '/contact/',
+  '/updates/',
+]);
+
+check('404 page exists, has its title and links to the home page', () => {
+  assert(existsSync(join(DIST, '404.html')), 'missing dist/404.html');
+  const html = readDist('404.html');
+  assert(html.includes('<title>Page not found | OneHRDesk</title>'), '404 title missing');
+  assert(html.includes(`href="${BASE}"`), '404 page has no link to the base root');
+});
+
+check('every internal href and src points at a known route or an existing file under the base path', () => {
+  for (const file of listFiles(DIST).filter((file) => file.endsWith('.html'))) {
+    const html = readFileSync(file, 'utf8');
+    for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const url = match[1];
+      if (/^(https?:|mailto:|tel:|#)/.test(url)) continue;
+      assert(url.startsWith(BASE), `${file}: ${url} is outside ${BASE}`);
+      const rest = url.slice(BASE.length).split(/[?#]/)[0];
+      if (rest === '' || rest.endsWith('/')) {
+        const route = `/${rest}`;
+        assert(KNOWN_ROUTES.has(route), `${file}: ${url} is not a known route`);
+        const page = EXPECTED_PAGES.find((item) => item.path === route);
+        if (page) assert(existsSync(join(DIST, page.file)), `${file}: ${url} points to missing dist/${page.file}`);
+      } else {
+        assert(existsSync(join(DIST, rest)), `${file}: ${url} points to missing dist/${rest}`);
+      }
+    }
+  }
+});
+
+check('source guards: motion tokens, no literal colours, no gradients', () => {
+  for (const file of listFiles(SRC)) {
+    const text = readFileSync(file, 'utf8');
+    assert(!text.includes('transition: all'), `transition: all in ${file}`);
+    assert(!text.includes('var(--dur)'), `var(--dur) in ${file}`);
+    assert(!/animation:\s*rise\s+\d/.test(text), `hardcoded rise duration in ${file}`);
+    assert(!text.includes('gradient('), `gradient in ${file}`);
+    if (file.endsWith('.css') || file.endsWith('.astro')) {
+      if (file.endsWith('/global.css')) continue;
+      const withoutThemeColor = text.replace(/<meta name="theme-color" content="#F7F4EC"\s*\/?>/, '');
+      assert(!/#[0-9a-fA-F]{3,8}\b/.test(withoutThemeColor), `literal hex colour in ${file}`);
+    }
+  }
+});
+
+if (failures.length) {
+  console.error(`\nverify: ${failures.length} check(s) failed`);
+  process.exit(1);
+}
+
+console.log('\nverify: all checks passed');
