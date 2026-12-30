@@ -1613,7 +1613,7 @@ git commit -m "add the Pay and comply family page"
 
 Add to `EXPECTED_PAGES`:
 ```js
-  { path: '/platform/run-and-grow/', file: 'platform/run-and-grow/index.html', title: 'Run & grow | OneHRDesk' },
+  { path: '/platform/run-and-grow/', file: 'platform/run-and-grow/index.html', title: 'Run &amp; grow | OneHRDesk' },
 ```
 
 Add:
