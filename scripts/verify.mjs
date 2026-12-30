@@ -13,6 +13,7 @@ const EXPECTED_PAGES = [
   { path: '/', file: 'index.html', title: 'OneHRDesk | Recruitment &amp; Staffing Platform' },
   { path: '/about/', file: 'about/index.html', title: 'About Us | OneHRDesk' },
   { path: '/contact/', file: 'contact/index.html', title: 'Contact | OneHRDesk' },
+  { path: '/platform/', file: 'platform/index.html', title: 'Platform | OneHRDesk' },
 ];
 
 const failures = [];
@@ -188,6 +189,17 @@ check('home page has the pitch content', () => {
 check('thread story has no hover selection', () => {
   const source = readFileSync(join(SRC, 'components/ThreadStory.astro'), 'utf8');
   assert(!source.includes('mouseenter'), 'thread story selects on mouseenter');
+});
+
+check('platform hub lists the thread map, four families and differentiators', () => {
+  const html = readDist('platform/index.html');
+  for (const family of ['Recruit', 'Deploy', 'Pay &amp; comply', 'Run &amp; grow']) {
+    assert(html.includes(family), `platform hub missing family ${family}`);
+  }
+  assert(html.includes('Why one login is enough.'), 'differentiators heading missing');
+  assert(html.includes('One database, not five tools.'), 'differentiator copy missing');
+  assert(html.includes('class="thread-map"'), 'thread map missing');
+  assert((html.match(/data-thread-map-stage=/g) ?? []).length === 8, 'thread map should have 8 stages');
 });
 
 if (failures.length) {

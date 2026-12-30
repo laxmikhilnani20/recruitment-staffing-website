@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import ThreadMap from '../../components/ThreadMap.astro';
+import FamilyRows from '../../components/FamilyRows.astro';
+import NextUp from '../../components/NextUp.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { differentiators, gates } from '../../data/home';
+import { site, withBase } from '../../data/site';
+---
+
+<BaseLayout
+  title="Platform"
+  description="The OneHRDesk platform: Recruit, Deploy, Pay & comply and Run & grow. Twelve modules, one login."
+>
+  <PageHero
+    title="Twelve modules, one login."
+    lede={site.description}
+    breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'Platform' }]}
+  />
+
+  <section id="thread-map" class="section">
+    <div class="container">
+      <SectionHeader heading="One record, from requirement to margin." />
+      <ThreadMap />
+    </div>
+  </section>
+
+  <section id="families" class="section">
+    <div class="container">
+      <SectionHeader heading="Four families." lede="Open any family to see what it does." />
+      <FamilyRows />
+    </div>
+  </section>
+
+  <section id="different" class="section">
+    <div class="container">
+      <SectionHeader heading="Why one login is enough." />
+      <ul class="differentiators" role="list" aria-label="What sets this platform apart">
+        {
+          differentiators.map((item, index) => (
+            <li data-reveal style={`--i: ${index}`}>
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="gates" class="section section-mist">
+    <div class="container">
+      <ul class="gate-titles" role="list">
+        {
+          gates.map((gate, index) => (
+            <li data-reveal style={`--i: ${index}`}>
+              {gate.title}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="gates-actions">
+        <a class="btn btn-secondary" href={withBase('/how-it-works/#gates')}>See how the gates work</a>
+      </div>
+    </div>
+  </section>
+
+  <NextUp
+    links={[
+      { label: 'Recruit', href: withBase('/platform/recruit/'), note: 'Find the role, the people and the fee.' },
+      { label: 'How it works', href: withBase('/how-it-works/'), note: 'Follow one candidate in eight steps.' },
+      { label: 'Pricing', href: withBase('/pricing/'), note: 'Two ways to pay.' },
+    ]}
+  />
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  /* Why one login is enough: the ruled list from the old home page */
+  .differentiators {
+    column-count: 1;
+    column-gap: 48px;
+    margin: 0;
+    padding: 20px 0;
+    list-style: none;
+    border-block: 1px solid var(--border);
+  }
+
+  .differentiators li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-block: 24px;
+    break-inside: avoid;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .differentiators li::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Gates teaser */
+  .gate-titles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .gate-titles li {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .gates-actions {
+    margin-top: 28px;
+  }
+
+  @media (min-width: 720px) {
+    .differentiators {
+      column-count: 2;
+    }
+  }
+</style>
