@@ -1528,7 +1528,7 @@ git commit -m "add the Deploy family page and the 22 to 21 cycle dial"
 
 Add to `EXPECTED_PAGES`:
 ```js
-  { path: '/platform/pay-and-comply/', file: 'platform/pay-and-comply/index.html', title: 'Pay & comply | OneHRDesk' },
+  { path: '/platform/pay-and-comply/', file: 'platform/pay-and-comply/index.html', title: 'Pay &amp; comply | OneHRDesk' },
 ```
 
 Add:
