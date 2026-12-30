@@ -120,7 +120,7 @@ Rules:
 4. The 22 to 21 attendance and payroll cycle: daily punches, cycle 22nd to 21st, agency submits, HQ HR verifies and approves, paysheet, client payment, salary release, invoice, margin.
 5. Contract deployment sequence: client requirement → CV shortlist → salary negotiation → Head approval → offer release → onboarding confirmation → HRMS ID → attendance and leave → exit/LWD → attendance finalization → paysheet → salary after client payment.
 6. Candidate pipeline: sourced → screening → interview → selected → salary negotiation → offer approval → offer released → accepted → documents and KYC → onboarded.
-7. Exit and F&F: exit record, checklist, F&F statement, 2-day SLA, escalation.
+7. Exit and F&F: exit record, checklist, F&F statement, 2-day SLA, escalation. Visualised in the Workforce HRMS module block on `/platform/deploy/` and as a step in the Companies lifecycle.
 
 ## 7. Site architecture
 
@@ -268,7 +268,7 @@ As in section 8.
 - **H1:** "Twelve modules, one login."
 - **Lede:** the existing site description or "Everything from the first client requirement to the margin on the invoice."
 - **Sections:**
-  1. The thread map: 8 stages, each tagged with its family and linking to that family's page.
+  1. The thread map: 8 stages, each tagged with its family (mapping in §9.3) and linking to that family's page.
   2. Four family rows (number, name, line, module list, link).
   3. "Why one login is enough": the 5 `differentiators` as a ruled list.
   4. A short gates teaser: the 3 gate titles, linking to `/how-it-works/#gates`.
@@ -317,9 +317,18 @@ Sections, in order:
 **Family signature visuals:**
 
 - **Recruit:** three linked records (Requirement → Candidate → Placement), with a condensed pipeline strip and the submission-gate checklist.
-- **Deploy:** the deployment record (employee, client, site, shift) with the onboarding document checklist and KYC/BGV/police chips, and the 22 to 21 cycle.
+- **Deploy:** the deployment record (employee, client, site, shift) with the onboarding document checklist and KYC/BGV/police chips, the 22 to 21 cycle, and the exit and F&F flow (exit record → exit checklist → F&F statement → 2-day SLA → escalation) inside the Workforce HRMS block.
 - **Pay & comply:** the 22 to 21 cycle: daily check-in and check-out, agency submits, HQ HR verifies and approves, paysheet, client pays, salary released, GST invoice, margin. A quiet statutory row: PF, ESIC, Professional tax, TDS, Gratuity, Insurance, Minimum wages, 18% GST.
 - **Run & grow:** a tabbed "command view" with five panels matching its five modules: Portals (phone mockup), Analytics & MIS (dashboard tabs), Attrition data (attrition panel), Manpower budget (month plan panel), White-label & admin (brand and access panel).
+
+**Family mapping for the 8 thread stages (builder call, settled):**
+
+| Family | Thread stages owned | Note |
+|---|---|---|
+| Recruit | 1 Requirement, 2 Candidate | |
+| Deploy | 3 Employee, 4 Deployed, 5 Attendance | Workforce HRMS owns attendance, leave, shifts and the employee master |
+| Pay & comply | 6 Payslip, 7 Invoice, 8 Margin | Billing & receivables owns margin reporting |
+| Run & grow | None | Cross-cutting: the family wraps the whole thread (portals, MIS, attrition, manpower budget, white-label and admin). Its hero shows the full thread as a wrapping layer, labelled as such, not an empty segment. |
 
 **Content per family** (from `src/data/home.ts` and the product docs):
 
@@ -348,7 +357,7 @@ Sections, in order:
   2. **The monthly cycle:** the 22 to 21 story as a visual, from daily punches to HQ approval, paysheet, client payment, salary, invoice and margin.
   3. **Built for your team:** Recruitment Team, Agency HR, HR – Head Office, Operations Team, Finance Team, Management / CHRO, each with its one-line job from `roles`.
   4. **What your clients and candidates see:** client portal (shortlists, feedback, schedule), candidate portal (status, interview, offer), employee self-service, under your own brand.
-  5. **Why it is different:** the 5 differentiators and the 3 gates.
+  5. **Why it is different and what you control:** the 5 differentiators, the 3 gates, and a short Controls list: records scoped to your organisation, role-based access, an immutable audit log, duplicate-proof candidate and employee records (sources: `src/data/contact.ts`, `src/data/home.ts`, FR-PLT-03, FR-PLT-04).
   6. **Price and next step:** pricing teaser, "Get in touch" CTA, cross-link to "For companies".
 
 ### 9.6 `/solutions/companies/` For companies
@@ -360,9 +369,9 @@ Equal depth and the same section count as the agencies page.
 - **Sections:**
   1. **What you run here:** the same four families, with company benefit lines (Recruit: one candidate database, approvals and a standard feedback form. Deploy: onboard every employee once, verify documents and run attendance, leave, shifts and rosters across sites. Pay & comply: payroll from approved attendance, PF, ESIC, professional tax, TDS, gratuity, insurance, GST invoices and true margin. Run & grow: employee self-service, daily and month-end MIS, attrition, manpower budget, white-label).
   2. **The employee lifecycle:** Hire → Offer → Onboard and verify → Deploy (client/department, site, shift) → Attendance 22 → 21 → Payroll and payslip → Reports → Exit and F&F.
-  3. **Built for your team:** HR – Head Office, Recruitment Team, Operations Team, Finance Team, Management / CHRO, Deployed Employee (and the Admin role), each with its one-line job.
+  3. **Built for your team:** HR – Head Office, Recruitment Team, Operations Team, Finance Team, Management / CHRO, Deployed Employee, each with its one-line job from the 8 `roles` (no separate Admin role: the 8-role list is fixed, and the tenant administrator duties sit with HR – Head Office and Management / CHRO in the product docs' role model).
   4. **What your employees see:** the mobile-first employee portal (web app, no download): check-in and check-out, leave, payslips, attendance history, personal details.
-  5. **Why it is different:** the 5 differentiators and the 3 gates.
+  5. **Why it is different and what you control:** the 5 differentiators, the 3 gates, and the same Controls list as the agencies page (records scoped to your organisation, role-based access, immutable audit log, duplicate-proof records).
   6. **Price and next step:** pricing teaser, "Get in touch" CTA, cross-link to "For staffing agencies".
 
 ### 9.7 `/pricing/` Pricing
@@ -383,6 +392,7 @@ Equal depth and the same section count as the agencies page.
   5. "From prototype to scale." The 7 roadmap steps as a numbered timeline.
   6. "What it will never be." The 6 never items as a ruled list.
   7. CTA band.
+- **Trust content on About** stays inside the existing pillars and principles ("White-label", "India-first", "Audit everything that moves money or attendance", "Duplicate-proof by design"), with the same facts as the Controls list on the two Solutions pages. No new About section.
 
 ### 9.9 `/contact/` Contact
 
@@ -619,14 +629,21 @@ src/pages/sitemap.xml.ts
 
 Exact pixel values for spacing and sizes not named above, component internal markup, CSS class names, and small copy joins are the builder's calls, as long as they respect the tokens, the accessibility rules and the content-truth rules in section 6.
 
-## 17. Approval checklist
+## 17. Calls made after the builder check (for the owner to check while reading)
+
+1. **No separate Admin role.** The role list stays the 8 `roles` in `src/data/home.ts`. The Companies page highlights 6 of them (HR – Head Office, Recruitment Team, Operations Team, Finance Team, Management / CHRO, Deployed Employee); the Agencies page highlights 6 (the same list with Agency HR in place of Deployed Employee).
+2. **Trust content** lives in the "Why it is different and what you control" section of both Solutions pages (records scoped to your organisation, role-based access, immutable audit log, duplicate-proof records) and in the existing About pillars and principles. No new Trust page and no new About section.
+3. **Family mapping of the 8 thread stages:** Recruit owns stages 1 to 2, Deploy owns 3 to 5, Pay & comply owns 6 to 8, Run & grow is cross-cutting and owns none (§9.3).
+4. **Exit and F&F** is visualised inside the Workforce HRMS module block on `/platform/deploy/` and appears as a lifecycle step on the Companies page.
+
+## 18. Approval checklist
 
 1. Home headline **"Run your whole workforce from one login."** (confirmed by the owner).
 2. The 13-page sitemap plus 404 (confirmed by the owner).
-3. Proposed copy tweaks, to confirm or decline:
+3. Proposed copy tweaks (owner's decision; defaults if no answer: apply the first four as written and keep "For staffing agencies." as the agencies page H1 with the original line as the opening statement of its first section):
    - Home lede: add "onboarding" ("Hiring, onboarding, deployment, attendance, payroll, compliance and billing in one place, under your own brand.").
    - CTA band heading: "See what it would do for your business." instead of "See what it would do for your agency."
    - Contact FAQ: "your agency" becomes "your organisation".
    - Updates intro: "New in OneHRDesk." instead of "Eight additions from the next version."
-   - Agents page hero uses the original line "Run your whole staffing business from one login." as its section theme.
+   - Agencies page hero: keep the original line "Run your whole staffing business from one login." as the opening statement (not as an eyebrow label).
 4. After the owner's approval: write the implementation plan, then build in the order of section 15.8.
