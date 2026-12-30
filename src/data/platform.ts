@@ -92,9 +92,39 @@ export const moduleExtras: Record<string, ModuleExtra> = {
       status: 'Cycle 22 → 21',
     },
   },
+  'payroll-compliance': {
+    inside: [
+      'Payroll from HQ-approved attendance: salary structure, payable days, overtime and arrears, deductions.',
+      'Paysheets and payslips; version-controlled re-issue on correction.',
+      'PF (EPFO, UAN), ESIC, professional tax, TDS and gratuity; insurance (GPA, GMC with eligible dependants, WC) and state-wise minimum wages.',
+      'Compliance calendar with reminders, challans and ECR tracking, and payroll MIS: headcount, gross and net, employer cost, pending approvals.',
+    ],
+    roles: ['Finance Team', 'HR – Head Office', 'Deployed Employee'],
+    rule: 'No payroll without HQ-approved attendance. No salary before the client pays.',
+    mockup: {
+      title: 'Payslip',
+      fields: ['Gross', 'PF', 'ESIC', 'Professional tax', 'TDS', 'Gratuity', 'Net'],
+      status: 'Payroll reads only the closed cycle',
+    },
+  },
+  'billing-receivables': {
+    inside: [
+      'GST invoices (18%, GSTIN, SAC, place of supply) from the placement fee or finalized attendance.',
+      'Invoice timing per agreement, credit-period tracking, payment recording including TDS under Section 194J.',
+      'Receivable ageing, and F&F billed as a separate settlement.',
+      'Margin reporting per deployment: billing, payroll cost and statutory cost.',
+    ],
+    roles: ['Finance Team', 'Management / CHRO', 'Client'],
+    mockup: {
+      title: 'Invoice',
+      fields: ['GSTIN', 'SAC', 'Place of supply', 'GST 18%', 'Due date', 'Payment status', 'TDS'],
+      status: 'Receivables tracked to payment',
+    },
+  },
 };
 
 export const familyMeta: Record<string, FamilyMeta> = {
   recruit: { slug: 'recruit', stages: [0, 1], next: 'deploy' },
   deploy: { slug: 'deploy', stages: [2, 3, 4], next: 'pay-and-comply' },
+  'pay-and-comply': { slug: 'pay-and-comply', stages: [5, 6, 7], next: 'run-and-grow' },
 };

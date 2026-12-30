@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import NextUp from '../../components/NextUp.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PayComplyVisual from '../../components/PayComplyVisual.astro';
+import ModuleBlock from '../../components/ModuleBlock.astro';
+import ThreadSegment from '../../components/ThreadSegment.astro';
+import { moduleGroups } from '../../data/home';
+import { familyMeta, moduleExtras } from '../../data/platform';
+import { withBase } from '../../data/site';
+
+const payAndComply = moduleGroups.find((group) => group.slug === 'pay-and-comply')!;
+---
+
+<BaseLayout
+  title="Pay & comply"
+  description="Pay & comply: payroll, statutory compliance, billing and receivables in OneHRDesk."
+>
+  <PageHero
+    title="Pay & comply."
+    lede="Payroll, statutory and the invoice."
+    breadcrumbs={[
+      { label: 'Home', href: withBase('/') },
+      { label: 'Platform', href: withBase('/platform/') },
+      { label: 'Pay & comply' },
+    ]}
+  />
+
+  <div class="container">
+    <ThreadSegment stages={familyMeta['pay-and-comply'].stages} />
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <PayComplyVisual />
+      {
+        payAndComply.modules.map((module) => (
+          <ModuleBlock
+            name={module.name}
+            anchor={module.anchor}
+            icon={module.icon}
+            detail={module.detail}
+            extra={moduleExtras[module.anchor]}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <NextUp
+    links={[
+      { label: 'Run & grow', href: withBase('/platform/run-and-grow/'), note: 'Portals, MIS and manpower.' },
+      { label: 'How it works', href: withBase('/how-it-works/'), note: 'Follow one candidate in eight steps.' },
+      { label: 'Platform overview', href: withBase('/platform/'), note: 'All four families.' },
+    ]}
+  />
+
+  <CtaBand />
+</BaseLayout>

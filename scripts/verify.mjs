@@ -16,6 +16,7 @@ const EXPECTED_PAGES = [
   { path: '/platform/', file: 'platform/index.html', title: 'Platform | OneHRDesk' },
   { path: '/platform/recruit/', file: 'platform/recruit/index.html', title: 'Recruit | OneHRDesk' },
   { path: '/platform/deploy/', file: 'platform/deploy/index.html', title: 'Deploy | OneHRDesk' },
+  { path: '/platform/pay-and-comply/', file: 'platform/pay-and-comply/index.html', title: 'Pay &amp; comply | OneHRDesk' },
 ];
 
 const failures = [];
@@ -225,6 +226,19 @@ check('deploy page has 2 module blocks, the 22 → 21 cycle and exit/F&F', () =>
   assert(html.includes('22 → 21'), '22 → 21 cycle missing');
   assert(html.includes('Exit record') && html.includes('Escalation'), 'exit and F&F flow missing');
   assert((html.match(/Illustrative interface/g) ?? []).length >= 2, 'deploy mockups need the caption');
+});
+
+check('pay and comply page has 2 module blocks, statutory items and both gates', () => {
+  const html = readDist('platform/pay-and-comply/index.html');
+  assert((html.match(/data-module=/g) ?? []).length === 2, 'pay-and-comply should have 2 modules');
+  assert(html.includes('id="payroll-compliance"'), 'missing payroll-compliance anchor');
+  assert(html.includes('id="billing-receivables"'), 'missing billing-receivables anchor');
+  for (const label of ['PF', 'ESIC', 'Professional tax', 'TDS', 'Gratuity', 'Insurance', 'Minimum wages', '18% GST']) {
+    assert(html.includes(label), `missing statutory item ${label}`);
+  }
+  assert(html.includes('No payroll without HQ-approved attendance'), 'payroll gate missing');
+  assert(html.includes('No salary before the client pays'), 'disbursement gate missing');
+  assert((html.match(/Illustrative interface/g) ?? []).length >= 2, 'pay and comply mockups need the caption');
 });
 
 if (failures.length) {
