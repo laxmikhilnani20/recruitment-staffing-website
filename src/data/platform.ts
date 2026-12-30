@@ -62,8 +62,39 @@ export const moduleExtras: Record<string, ModuleExtra> = {
       status: 'Guarantee period active',
     },
   },
+  'contract-staffing': {
+    inside: [
+      'Deployment record: employee, client, position, site, start date, salary structure, bill rate and status.',
+      'The sequence: client requirement → CV shortlist → salary negotiation → Head approval → offer release → onboarding confirmation.',
+      'HRMS ID on onboarding; the employee record is created from the placement with no re-entry.',
+      'Cost model and true margin before and after statutory load, plus the deployment dashboard for manpower strength and location-wise deployment.',
+    ],
+    roles: ['Operations Team', 'HR – Head Office', 'Agency HR', 'Finance Team'],
+    rule: 'Release follows approval of the salary and commercial terms.',
+    mockup: {
+      title: 'Deployment record',
+      fields: ['Employee', 'Client', 'Position', 'Site', 'Shift', 'Salary structure', 'Bill rate'],
+      status: 'True margin after statutory cost and insurance',
+    },
+  },
+  'workforce-hrms': {
+    inside: [
+      'Onboarding checklist and document vault: CV, PAN, Aadhaar, bank details, insurance details, education, previous employment, UAN, previous payslips.',
+      'KYC, BGV and police verification; employee master with unique identifiers and duplicate blocking.',
+      'Mobile check-in and check-out, leave policies and balances, shifts and rosters, attendance history and regularization.',
+      'Attendance cycle 22nd to 21st, agency submit and HQ approval, exits, 7-day no-show and F&F with a 2-day SLA.',
+    ],
+    roles: ['Agency HR', 'HR – Head Office', 'Operations Team', 'Deployed Employee'],
+    rule: 'Onboarding is not complete until the required documents are in. The attendance cycle runs from the 22nd to the 21st. F&F in 2 days after the last working day.',
+    mockup: {
+      title: 'Employee master',
+      fields: ['HRMS ID', 'PAN', 'Aadhaar', 'Bank details', 'UAN', 'Documents', 'KYC', 'BGV', 'Police verification'],
+      status: 'Cycle 22 → 21',
+    },
+  },
 };
 
 export const familyMeta: Record<string, FamilyMeta> = {
   recruit: { slug: 'recruit', stages: [0, 1], next: 'deploy' },
+  deploy: { slug: 'deploy', stages: [2, 3, 4], next: 'pay-and-comply' },
 };

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import NextUp from '../../components/NextUp.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import DeployVisual from '../../components/DeployVisual.astro';
+import ModuleBlock from '../../components/ModuleBlock.astro';
+import ThreadSegment from '../../components/ThreadSegment.astro';
+import { moduleGroups } from '../../data/home';
+import { familyMeta, moduleExtras } from '../../data/platform';
+import { withBase } from '../../data/site';
+
+const deploy = moduleGroups.find((group) => group.slug === 'deploy')!;
+---
+
+<BaseLayout
+  title="Deploy"
+  description="Deploy: contract staffing and workforce HRMS in OneHRDesk, from onboarding to attendance."
+>
+  <PageHero
+    title="Deploy."
+    lede="Put the right person on the right site."
+    breadcrumbs={[
+      { label: 'Home', href: withBase('/') },
+      { label: 'Platform', href: withBase('/platform/') },
+      { label: 'Deploy' },
+    ]}
+  />
+
+  <div class="container">
+    <ThreadSegment stages={familyMeta.deploy.stages} />
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <DeployVisual />
+      {
+        deploy.modules.map((module) => (
+          <ModuleBlock
+            name={module.name}
+            anchor={module.anchor}
+            icon={module.icon}
+            detail={module.detail}
+            extra={moduleExtras[module.anchor]}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <NextUp
+    links={[
+      { label: 'Pay & comply', href: withBase('/platform/pay-and-comply/'), note: 'Payroll, statutory and the invoice.' },
+      { label: 'Run & grow', href: withBase('/platform/run-and-grow/'), note: 'Portals, MIS and manpower.' },
+      { label: 'Platform overview', href: withBase('/platform/'), note: 'All four families.' },
+    ]}
+  />
+
+  <CtaBand />
+</BaseLayout>

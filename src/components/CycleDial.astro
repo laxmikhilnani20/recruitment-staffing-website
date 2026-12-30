@@ -1,0 +1,149 @@
+---
+const steps = [
+  'Check-in and check-out on the phone',
+  'Cycle 22nd to 21st: the agency submits',
+  'HQ HR verifies and approves',
+  'Paysheet from the closed cycle',
+  'Client pays, then salary is released',
+  'GST invoice, then margin',
+];
+---
+
+<div class="cycle-dial">
+  <svg class="cycle-ring" viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="cycle-ring-track" cx="60" cy="60" r="52" />
+    <circle class="cycle-ring-dash" cx="60" cy="60" r="52" />
+  </svg>
+  <p class="cycle-dial-title">The 22 → 21 cycle</p>
+  <ol class="cycle-dial-steps" role="list">
+    {
+      steps.map((step, index) => (
+        <li class="cycle-dial-step">
+          <span class="cycle-dial-step-number" aria-hidden="true">
+            {index + 1}
+          </span>
+          <span class="cycle-dial-step-text">{step}</span>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .cycle-dial {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 16px;
+    padding: clamp(16px, 2.5vw, 24px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .cycle-ring {
+    display: block;
+    width: 60px;
+    height: 60px;
+    transform-origin: center;
+  }
+
+  .cycle-ring-track {
+    fill: none;
+    stroke: var(--teal-soft);
+    stroke-width: 2;
+  }
+
+  .cycle-ring-dash {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 82 245;
+  }
+
+  .cycle-dial-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .cycle-dial-steps {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 8px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cycle-dial-step {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 8px;
+    align-items: baseline;
+    font-size: var(--text-sm);
+    color: var(--text);
+  }
+
+  .cycle-dial-step-number {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--teal);
+  }
+
+  .cycle-dial-step-text {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 720px) {
+    .cycle-dial {
+      column-gap: clamp(16px, 3vw, 28px);
+      align-items: start;
+    }
+
+    .cycle-ring {
+      grid-row: 1 / span 2;
+      width: 88px;
+      height: 88px;
+    }
+
+    .cycle-dial-title {
+      align-self: center;
+      font-size: var(--text-2xl);
+    }
+
+    .cycle-dial-steps {
+      grid-column: 2;
+      margin-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @keyframes cycle-ring-turn {
+        from {
+          transform: rotate(-120deg);
+        }
+
+        to {
+          transform: rotate(0deg);
+        }
+      }
+
+      .cycle-ring {
+        animation-name: cycle-ring-turn;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+    }
+  }
+</style>

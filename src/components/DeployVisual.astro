@@ -1,0 +1,176 @@
+---
+import CycleDial from './CycleDial.astro';
+
+const documents = [
+  'CV',
+  'PAN',
+  'Aadhaar',
+  'Bank details',
+  'Insurance details',
+  'Education',
+  'UAN',
+  'Previous payslips',
+];
+
+const verification = ['KYC', 'BGV', 'Police verification'];
+
+const exitFlow = ['Exit record', 'Exit checklist', 'F&F statement', '2-day SLA', 'Escalation'];
+---
+
+<figure class="deploy-visual">
+  <div class="deploy-panel">
+    <p class="deploy-label">Deployment record</p>
+    <p class="deploy-record-row">Employee → Client · Site · Shift</p>
+  </div>
+
+  <div class="deploy-checks">
+    <div class="deploy-panel">
+      <p class="deploy-label">Onboarding documents</p>
+      <ul class="deploy-chip-list" role="list">
+        {documents.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    <div class="deploy-panel">
+      <p class="deploy-label">Verification</p>
+      <ul class="deploy-chip-list deploy-verify-list" role="list">
+        {verification.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <CycleDial />
+
+  <div class="deploy-panel">
+    <p class="deploy-label">Exit and F&amp;F</p>
+    <ol class="deploy-exit-flow" role="list">
+      {
+        exitFlow.map((step, index) => (
+          <li class="deploy-exit-step">
+            <span class="deploy-exit-number" aria-hidden="true">
+              {index + 1}
+            </span>
+            <span class="deploy-exit-name">{step}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <figcaption class="deploy-caption">Illustrative interface</figcaption>
+</figure>
+
+<style>
+  .deploy-visual {
+    display: grid;
+    gap: 16px;
+    margin: 0 0 clamp(8px, 2vw, 16px);
+    padding-top: clamp(20px, 3vw, 28px);
+    border-top: 1px solid var(--border);
+  }
+
+  .deploy-panel {
+    min-width: 0;
+    padding: clamp(16px, 2.5vw, 24px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .deploy-label {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  .deploy-record-row {
+    margin: 8px 0 0;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .deploy-checks {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .deploy-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .deploy-chip-list li {
+    min-width: 0;
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--paper);
+    font-size: var(--text-sm);
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  .deploy-verify-list li {
+    border-color: var(--teal-soft);
+    background: var(--teal-soft);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .deploy-exit-flow {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .deploy-exit-step {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 8px;
+    align-items: baseline;
+    font-size: var(--text-sm);
+    color: var(--text);
+  }
+
+  .deploy-exit-number {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--teal);
+  }
+
+  .deploy-exit-name {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .deploy-caption {
+    margin: -8px 0 0;
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  @media (min-width: 720px) {
+    .deploy-checks {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .deploy-exit-flow {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px 20px;
+    }
+  }
+</style>

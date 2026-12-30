@@ -15,6 +15,7 @@ const EXPECTED_PAGES = [
   { path: '/contact/', file: 'contact/index.html', title: 'Contact | OneHRDesk' },
   { path: '/platform/', file: 'platform/index.html', title: 'Platform | OneHRDesk' },
   { path: '/platform/recruit/', file: 'platform/recruit/index.html', title: 'Recruit | OneHRDesk' },
+  { path: '/platform/deploy/', file: 'platform/deploy/index.html', title: 'Deploy | OneHRDesk' },
 ];
 
 const failures = [];
@@ -214,6 +215,16 @@ check('recruit page has 3 module blocks and its anchors', () => {
   }
   assert(html.includes('Illustrative interface'), 'mockup caption missing');
   assert((html.match(/Illustrative interface/g) ?? []).length >= 3, 'every recruit mockup needs the caption');
+});
+
+check('deploy page has 2 module blocks, the 22 → 21 cycle and exit/F&F', () => {
+  const html = readDist('platform/deploy/index.html');
+  assert((html.match(/data-module=/g) ?? []).length === 2, 'deploy should have 2 modules');
+  assert(html.includes('id="contract-staffing"'), 'missing contract-staffing anchor');
+  assert(html.includes('id="workforce-hrms"'), 'missing workforce-hrms anchor');
+  assert(html.includes('22 → 21'), '22 → 21 cycle missing');
+  assert(html.includes('Exit record') && html.includes('Escalation'), 'exit and F&F flow missing');
+  assert((html.match(/Illustrative interface/g) ?? []).length >= 2, 'deploy mockups need the caption');
 });
 
 if (failures.length) {
