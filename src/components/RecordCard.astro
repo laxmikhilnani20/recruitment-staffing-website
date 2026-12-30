@@ -35,7 +35,7 @@ const { fields } = Astro.props;
     list-style: none;
   }
 
-  .record-card-fields li {
+  .record-card-fields :global(li) {
     padding-block: 8px;
     border-top: 1px solid var(--border);
     font-size: var(--text-sm);
