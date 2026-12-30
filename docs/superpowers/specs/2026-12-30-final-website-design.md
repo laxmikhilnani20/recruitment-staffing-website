@@ -1,7 +1,7 @@
 # OneHRDesk final website: design direction
 
 **Date:** 2026-12-30
-**Status:** Draft for approval (direction agreed in conversation; refinements folded in)
+**Status:** Approved by the owner on 2026-12-30, including the five copy tweaks in section 18. Implementation plan: `docs/superpowers/plans/2026-12-30-final-website.md`.
 **Repo:** `/Users/laxmikhilnani/Documents/Nikita/website`
 **Live site:** <https://laxmikhilnani20.github.io/recruitment-staffing-website/>
 
