@@ -100,7 +100,7 @@ export const moduleGroups = [
   {
     family: 'Run & grow',
     tone: 'mint',
-    line: 'Portals, insight and your own brand.',
+    line: 'Portals, insight, manpower planning and your own brand.',
     modules: [
       {
         name: 'Portals',
@@ -112,6 +112,18 @@ export const moduleGroups = [
         name: 'Analytics & MIS',
         icon: 'chart',
         detail: 'Daily MIS, the month-end MIS pack, the CHRO dashboard and scheduled email reports.',
+      },
+      {
+        name: 'Attrition data',
+        icon: 'user-minus',
+        detail:
+          'Attrition rate overall and by client, site, agency, role and tenure; voluntary vs involuntary; early attrition in the first 90 days; exit reasons; the cost of every exit; and the guarantee-period replacements it triggers.',
+      },
+      {
+        name: 'Manpower budget',
+        icon: 'calculator',
+        detail:
+          "The year's people plan by month, client and site: approved headcount, planned hires and exits, salary and statutory cost, expected revenue and true margin, with actual payroll and billing beside the budget.",
       },
       {
         name: 'White-label & admin',
