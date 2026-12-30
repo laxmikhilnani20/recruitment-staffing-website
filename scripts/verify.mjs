@@ -164,6 +164,28 @@ check('source guards: motion tokens, no literal colours, no gradients', () => {
   }
 });
 
+check('home page has the pitch content', () => {
+  const html = readDist('index.html');
+  assert(html.includes('Run your whole workforce from one login.'), 'home headline missing');
+  assert(!html.includes('Run your whole staffing business from one login.'), 'old home headline still on home');
+  for (const stage of ['Requirement', 'Candidate', 'Employee', 'Deployed', 'Attendance', 'Payslip', 'Invoice', 'Margin']) {
+    assert(html.includes(stage), `home missing stage ${stage}`);
+  }
+  for (const family of ['Recruit', 'Deploy', 'Pay &amp; comply', 'Run &amp; grow']) {
+    assert(html.includes(family), `home missing family ${family}`);
+  }
+  assert((html.match(/data-thread-node=/g) ?? []).length === 8, 'home should have 8 thread nodes');
+  assert(html.includes('data-thread-story'), 'thread story missing');
+  assert(html.includes('Twelve modules, one login.'), 'twelve modules heading missing');
+  assert(html.includes('₹10,000') && html.includes('₹900'), 'pricing preview missing');
+  assert(html.includes('No submission without the checklist'), 'gate missing');
+});
+
+check('thread story has no hover selection', () => {
+  const source = readFileSync(join(SRC, 'components/ThreadStory.astro'), 'utf8');
+  assert(!source.includes('mouseenter'), 'thread story selects on mouseenter');
+});
+
 if (failures.length) {
   console.error(`\nverify: ${failures.length} check(s) failed`);
   process.exit(1);

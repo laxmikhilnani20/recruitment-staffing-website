@@ -1,0 +1,46 @@
+---
+interface Props {
+  fields: string[];
+}
+
+const { fields } = Astro.props;
+---
+
+<div class="record-card">
+  <p class="record-card-label">Record</p>
+  <ul class="record-card-fields" role="list" data-record-card>
+    {fields.map((field) => <li>{field}</li>)}
+  </ul>
+</div>
+
+<style>
+  .record-card {
+    margin-top: 20px;
+    padding: 16px 20px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .record-card-label {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  .record-card-fields {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .record-card-fields li {
+    padding-block: 8px;
+    border-top: 1px solid var(--border);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+</style>

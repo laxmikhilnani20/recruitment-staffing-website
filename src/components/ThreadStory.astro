@@ -1,0 +1,324 @@
+---
+import RecordCard from './RecordCard.astro';
+import { thread } from '../data/home';
+---
+
+<div class="thread-story" data-thread-story>
+  <div class="thread-story-grid">
+    <div class="thread-story-panel">
+      <ol class="thread-rail" role="list" aria-label="The thread, from requirement to margin">
+        {
+          thread.map((step, index) => (
+            <li class="thread-step">
+              <button
+                type="button"
+                class="thread-node"
+                data-thread-node={index}
+                data-stage={step.stage}
+                data-detail={step.detail}
+                data-fields={step.fields.join('|')}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                <span class="thread-dot" aria-hidden="true"></span>
+                <span class="thread-label">{step.stage}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="thread-panel" aria-live="polite">
+        <p class="thread-panel-stage" data-thread-stage>{thread[0].stage}</p>
+        <p class="thread-panel-text" data-thread-text>{thread[0].detail}</p>
+        <RecordCard fields={thread[0].fields} />
+      </div>
+    </div>
+
+    <div class="thread-triggers">
+      {
+        thread.map((step, index) => (
+          <div class="thread-trigger" data-thread-trigger={index} aria-hidden="true"></div>
+        ))
+      }
+    </div>
+  </div>
+
+  <ol class="thread-notes" role="list">
+    {
+      thread.map((step) => (
+        <li class="thread-note">
+          <span class="thread-note-stage">{step.stage}</span>
+          <span class="thread-note-text">{step.detail}</span>
+          <span class="thread-note-fields">{step.fields.join(', ')}</span>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  let threadObservers: IntersectionObserver[] = [];
+
+  const initThreadStory = () => {
+    const allRoots = [...document.querySelectorAll<HTMLElement>('[data-thread-story]')];
+
+    if (!allRoots.length) {
+      threadObservers.forEach((observer) => observer.disconnect());
+      threadObservers = [];
+      return;
+    }
+
+    const freshRoots = allRoots.filter((root) => root.dataset.ready !== 'true');
+    if (!freshRoots.length) return;
+
+    // Observers from a previous page are stale once a fresh thread story is on screen.
+    threadObservers.forEach((observer) => observer.disconnect());
+    threadObservers = [];
+
+    freshRoots.forEach((root) => {
+      const nodes = [...root.querySelectorAll<HTMLButtonElement>('[data-thread-node]')];
+      const triggers = [...root.querySelectorAll<HTMLElement>('[data-thread-trigger]')];
+      const stage = root.querySelector<HTMLElement>('[data-thread-stage]');
+      const text = root.querySelector<HTMLElement>('[data-thread-text]');
+      const card = root.querySelector<HTMLElement>('[data-record-card]');
+      if (!nodes.length || !triggers.length || !stage || !text || !card) return;
+
+      root.dataset.ready = 'true';
+
+      const select = (index: number) => {
+        const node = nodes[index];
+        if (!node) return;
+
+        nodes.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
+        stage.textContent = node.dataset.stage ?? '';
+        text.textContent = node.dataset.detail ?? '';
+
+        const fields = (node.dataset.fields ?? '').split('|').filter(Boolean);
+        card.replaceChildren(
+          ...fields.map((field) => {
+            const item = document.createElement('li');
+            item.textContent = field;
+            return item;
+          }),
+        );
+
+        text.classList.remove('is-updating');
+        void text.offsetWidth;
+        text.classList.add('is-updating');
+      };
+
+      nodes.forEach((node, index) => {
+        node.addEventListener('click', () => {
+          const trigger = triggers[index];
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          trigger?.scrollIntoView({
+            block: 'center',
+            behavior: reducedMotion ? 'auto' : 'smooth',
+          });
+          select(index);
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              const trigger = entry.target as HTMLElement;
+              select(Number(trigger.dataset.threadTrigger));
+            }
+          },
+          { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
+        );
+
+        triggers.forEach((trigger) => observer.observe(trigger));
+        threadObservers.push(observer);
+      }
+    });
+  };
+
+  document.addEventListener('astro:page-load', initThreadStory);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initThreadStory);
+  } else {
+    initThreadStory();
+  }
+</script>
+
+<style>
+  .thread-story {
+    margin-top: clamp(24px, 3vw, 32px);
+  }
+
+  /* Default (mobile and no JS): the panel and triggers are hidden and the notes list shows every stage. */
+  .thread-story-panel,
+  .thread-triggers {
+    display: none;
+  }
+
+  .thread-notes {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .thread-note {
+    min-width: 0;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .thread-note-stage {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .thread-note-text {
+    display: block;
+    margin-top: 4px;
+    line-height: 1.55;
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  .thread-note-fields {
+    display: block;
+    margin-top: 8px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--muted);
+    overflow-wrap: break-word;
+  }
+
+  /* Stage rail: horizontal, wrapping inside the sticky panel. */
+  .thread-rail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .thread-step {
+    min-width: 0;
+  }
+
+  .thread-node {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .thread-dot {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid var(--teal);
+    background: var(--paper);
+    transition:
+      background-color var(--dur-short) var(--ease),
+      border-color var(--dur-short) var(--ease),
+      transform var(--dur-short) var(--ease);
+  }
+
+  .thread-node[aria-pressed='true'] .thread-dot {
+    background: var(--accent);
+    border-color: var(--ink);
+    transform: scale(1.15);
+  }
+
+  .thread-label {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .thread-node:hover .thread-label {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+  }
+
+  .thread-panel {
+    margin-top: 20px;
+    padding: 20px 24px;
+    min-height: 96px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .thread-panel-stage {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .thread-panel-text {
+    margin: 8px 0 0;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .thread-panel-text.is-updating {
+      animation: rise-sm var(--dur-long) var(--ease);
+    }
+  }
+
+  .thread-trigger {
+    min-height: 60vh;
+  }
+
+  @media (min-width: 900px) {
+    :global(html.js) .thread-story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(32px, 5vw, 72px);
+    }
+
+    :global(html.js) .thread-story-panel {
+      display: block;
+      position: sticky;
+      top: 96px;
+      align-self: start;
+    }
+
+    :global(html.js) .thread-triggers {
+      display: block;
+    }
+
+    :global(html.js) .thread-notes {
+      display: none;
+    }
+  }
+</style>

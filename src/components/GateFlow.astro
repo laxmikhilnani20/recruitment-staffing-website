@@ -5,8 +5,8 @@ import { gateFacts, gates } from '../data/home';
 
 <ol class="gate-flow" role="list">
   {
-    gates.map((gate) => (
-      <li class="gate">
+    gates.map((gate, index) => (
+      <li class="gate" data-reveal style={`--i: ${index}`}>
         <span class="gate-badge" aria-hidden="true">
           <Icon name="lock" size={20} />
         </span>
@@ -25,7 +25,6 @@ import { gateFacts, gates } from '../data/home';
 
 <style>
   .gate-flow {
-    position: relative;
     display: grid;
     gap: 0;
     margin: 0;
@@ -34,32 +33,22 @@ import { gateFacts, gates } from '../data/home';
   }
 
   .gate {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    padding-bottom: 24px;
-  }
-
-  .gate:not(:last-child)::before {
-    content: '';
-    position: absolute;
-    top: 44px;
-    bottom: 0;
-    left: 21px;
-    width: 2px;
-    background: var(--teal-soft);
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 16px 20px;
+    padding-block: clamp(20px, 3vw, 28px);
+    border-top: 1px solid var(--border);
   }
 
   .gate:last-child {
-    padding-bottom: 0;
+    border-bottom: 1px solid var(--border);
   }
 
   .gate-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex: none;
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -69,20 +58,21 @@ import { gateFacts, gates } from '../data/home';
 
   .gate-body {
     min-width: 0;
-    padding-top: 4px;
+    padding-top: 2px;
   }
 
   .gate-title {
     margin: 0;
-    font-size: var(--text-xl);
+    font-size: var(--text-2xl);
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.15;
     color: var(--ink);
     overflow-wrap: break-word;
   }
 
   .gate-detail {
     margin: 8px 0 0;
+    max-width: 60ch;
     color: var(--text);
     line-height: 1.55;
     overflow-wrap: break-word;
@@ -93,8 +83,7 @@ import { gateFacts, gates } from '../data/home';
     flex-wrap: wrap;
     gap: 12px 24px;
     margin: 28px 0 0;
-    padding: 20px 0 0;
-    border-top: 1px solid var(--border);
+    padding: 0;
     list-style: none;
   }
 

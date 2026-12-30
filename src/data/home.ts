@@ -1,58 +1,97 @@
-export const thread = [
+export type ThreadFamily = 'recruit' | 'deploy' | 'pay-and-comply';
+
+export interface ThreadStage {
+  stage: string;
+  detail: string;
+  fields: string[];
+  family: ThreadFamily;
+}
+
+export const thread: ThreadStage[] = [
   {
     stage: 'Requirement',
     detail: 'The client’s need, recorded: position, skills, experience, budget and the fee agreed.',
+    fields: ['Position', 'Skills', 'Experience', 'Budget', 'Fee agreed'],
+    family: 'recruit',
   },
   {
     stage: 'Candidate',
     detail: 'One central candidate database with duplicate protection and clear ownership.',
+    fields: ['One central database', 'Duplicate protection', 'Clear ownership'],
+    family: 'recruit',
   },
   {
     stage: 'Employee',
     detail: 'A joined candidate becomes an employee; the HRMS ID is created once.',
+    fields: ['HRMS ID created once', 'Joining date', 'KYC / BGV / Police verification'],
+    family: 'deploy',
   },
   {
     stage: 'Deployed',
     detail: 'Placed at a client site with a valid location and shift.',
+    fields: ['Client', 'Site', 'Shift', 'Location validated'],
+    family: 'deploy',
   },
   {
     stage: 'Attendance',
     detail: 'Check-in and check-out from the phone. The cycle runs 22nd → 21st and HQ HR approves it.',
+    fields: ['Check-in', 'Check-out', 'Cycle 22 → 21', 'HQ approval'],
+    family: 'deploy',
   },
   {
     stage: 'Payslip',
     detail: 'Payroll from approved attendance — gross, PF, ESIC, professional tax, TDS, gratuity, net.',
+    fields: ['Gross', 'PF', 'ESIC', 'Professional tax', 'TDS', 'Gratuity', 'Net'],
+    family: 'pay-and-comply',
   },
   {
     stage: 'Invoice',
     detail: 'Invoice the client on the placement fee or finalised attendance, GST-ready.',
+    fields: ['Placement fee or finalised attendance', 'GST-ready', 'Payment terms'],
+    family: 'pay-and-comply',
   },
   {
     stage: 'Margin',
     detail: 'True margin after statutory cost and insurance; receivables tracked to payment.',
+    fields: ['True margin after statutory cost', 'Insurance', 'Receivables to payment'],
+    family: 'pay-and-comply',
   },
 ];
 
-export const moduleGroups = [
+export type FamilySlug = 'recruit' | 'deploy' | 'pay-and-comply' | 'run-and-grow';
+
+export interface ModuleGroup {
+  family: string;
+  slug: FamilySlug;
+  tone: 'accent' | 'teal' | 'sand' | 'mint';
+  line: string;
+  modules: { name: string; anchor: string; icon: string; detail: string }[];
+}
+
+export const moduleGroups: ModuleGroup[] = [
   {
     family: 'Recruit',
+    slug: 'recruit',
     tone: 'accent',
     line: 'Find the role, the people and the fee.',
     modules: [
       {
         name: 'Clients & requirements',
+        anchor: 'clients-requirements',
         icon: 'briefcase',
         detail:
           'Clients, contacts, sites and versioned agreements. The fee, payment terms and guarantee in force are frozen onto the placement.',
       },
       {
         name: 'Recruitment (ATS)',
+        anchor: 'recruitment-ats',
         icon: 'users',
         detail:
           'Vacancy approval, one candidate database with duplicate protection, the pipeline, interviews and the standard feedback form.',
       },
       {
         name: 'Placements & fees',
+        anchor: 'placements-fees',
         icon: 'badge-check',
         detail:
           'Offer letters, placement records, the fee from the frozen agreement and guarantee-period tracking.',
@@ -61,17 +100,20 @@ export const moduleGroups = [
   },
   {
     family: 'Deploy',
+    slug: 'deploy',
     tone: 'teal',
     line: 'Put the right person on the right site.',
     modules: [
       {
         name: 'Contract staffing',
+        anchor: 'contract-staffing',
         icon: 'clipboard-clock',
         detail:
           'Deployment to a client site: salary negotiation → Head approval → offer, HRMS ID on onboarding, and true margin after statutory costs.',
       },
       {
         name: 'Workforce HRMS',
+        anchor: 'workforce-hrms',
         icon: 'id-card',
         detail:
           'Onboarding checklist, document vault, KYC / BGV / police verification, employee master, attendance, leave, shifts and rosters.',
@@ -80,17 +122,20 @@ export const moduleGroups = [
   },
   {
     family: 'Pay & comply',
+    slug: 'pay-and-comply',
     tone: 'sand',
     line: 'Payroll, statutory and the invoice.',
     modules: [
       {
         name: 'Payroll & compliance',
+        anchor: 'payroll-compliance',
         icon: 'receipt',
         detail:
           'Payroll from HQ-approved attendance, paysheets and payslips, PF, ESIC, professional tax, TDS, gratuity, insurance, compliance calendar and minimum wages.',
       },
       {
         name: 'Billing & receivables',
+        anchor: 'billing-receivables',
         icon: 'invoice',
         detail:
           'GST invoices from finalised attendance and placement terms, payment tracking, TDS, receivable ageing and margin.',
@@ -99,34 +144,40 @@ export const moduleGroups = [
   },
   {
     family: 'Run & grow',
+    slug: 'run-and-grow',
     tone: 'mint',
     line: 'Portals, insight, manpower planning and your own brand.',
     modules: [
       {
         name: 'Portals',
+        anchor: 'portals',
         icon: 'smartphone',
         detail:
           'Mobile-first self-service for deployed employees, plus candidate, client and agency portals.',
       },
       {
         name: 'Analytics & MIS',
+        anchor: 'analytics-mis',
         icon: 'chart',
         detail: 'Daily MIS, the month-end MIS pack, the CHRO dashboard and scheduled email reports.',
       },
       {
         name: 'Attrition data',
+        anchor: 'attrition-data',
         icon: 'user-minus',
         detail:
           'Attrition rate overall and by client, site, agency, role and tenure; voluntary vs involuntary; early attrition in the first 90 days; exit reasons; the cost of every exit; and the guarantee-period replacements it triggers.',
       },
       {
         name: 'Manpower budget',
+        anchor: 'manpower-budget',
         icon: 'calculator',
         detail:
           'The year’s people plan by month, client and site: approved headcount, planned hires and exits, salary and statutory cost, expected revenue and true margin, with actual payroll and billing beside the budget.',
       },
       {
         name: 'White-label & admin',
+        anchor: 'white-label-admin',
         icon: 'sliders',
         detail:
           'Your own logo, colours and domain; users and roles; masters; audit log; import and export.',

@@ -1,116 +1,109 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import ThreadDiagram from '../components/ThreadDiagram.astro';
-import ModuleGroups from '../components/ModuleGroups.astro';
+import ThreadRule from '../components/ThreadRule.astro';
+import ThreadStory from '../components/ThreadStory.astro';
 import GateFlow from '../components/GateFlow.astro';
-import RoleGrid from '../components/RoleGrid.astro';
-import Walkthrough from '../components/Walkthrough.astro';
-import WhatsNewList from '../components/WhatsNewList.astro';
-import PricingCards from '../components/PricingCards.astro';
+import FamilyRows from '../components/FamilyRows.astro';
 import CtaBand from '../components/CtaBand.astro';
-import Icon from '../components/Icon.astro';
-import { differentiators, easyPoints } from '../data/home';
+import { pricingNotes, pricingPlans } from '../data/pricing';
 import { site, withBase } from '../data/site';
 ---
 
 <BaseLayout title={site.productName} description={site.description}>
-  <section class="section hero">
+  <section class="section hero home-hero">
+    <div class="container hero-enter">
+      <h1>Run your whole workforce from one login.</h1>
+      <p class="hero-lede">Hiring, onboarding, deployment, attendance, payroll, compliance and billing in one place, under your own brand.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={withBase('/contact/')}>Get in touch</a>
+        <a class="btn btn-secondary" href={withBase('/platform/')}>Explore the platform</a>
+      </div>
+      <ThreadRule />
+    </div>
+  </section>
+
+  <section class="section doors" aria-label="Choose your path">
     <div class="container">
-      <div class="intro hero-enter">
-        <h1>Run your whole staffing business from one login.</h1>
-        <p class="hero-lede">Hiring, deployment, attendance, payroll, compliance and billing in one place, under your own brand.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href={withBase('/contact/')}>Get in touch</a>
-          <a class="btn btn-secondary" href="#whats-inside">See what’s inside</a>
-        </div>
+      <div class="doors-grid">
+        <a
+          class="door"
+          href={withBase('/solutions/staffing-agencies/')}
+          data-reveal
+          style="--i: 0"
+        >
+          <span class="door-body">
+            <span class="door-title">Staffing agencies</span>
+            <span class="door-line">Hire, deploy, pay and bill from one thread.</span>
+          </span>
+          <span class="door-arrow" aria-hidden="true">→</span>
+        </a>
+        <a
+          class="door"
+          href={withBase('/solutions/companies/')}
+          data-reveal
+          style="--i: 1"
+        >
+          <span class="door-body">
+            <span class="door-title">Companies</span>
+            <span class="door-line">Onboard, manage and pay your whole workforce.</span>
+          </span>
+          <span class="door-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
 
   <section id="what-is-it" class="section">
     <div class="container">
-      <SectionHeader heading="What is it?" />
-      <p class="what-is-it">
-        One platform that runs a recruitment and staffing agency end to end: from the client’s requirement to the margin on the invoice.
-        Recruitment, deployment, attendance, payroll, compliance, billing and reporting, under your own brand.
-      </p>
-      <ThreadDiagram />
-    </div>
-  </section>
-
-  <section id="whats-inside" class="section section-mist">
-    <div class="container">
-      <SectionHeader heading="What’s inside." lede="Twelve modules, one login. Open any module to see what it does." />
-      <ModuleGroups />
+      <SectionHeader
+        heading="One record, from requirement to margin."
+        lede="One platform that runs a recruitment and staffing agency end to end: from the client’s requirement to the margin on the invoice. Recruitment, deployment, attendance, payroll, compliance, billing and reporting, under your own brand."
+      />
+      <ThreadStory />
     </div>
   </section>
 
   <section id="rules" class="section">
     <div class="container">
-      <SectionHeader heading="The rules we never break." lede="Three gates the system enforces, not advises." />
+      <SectionHeader
+        heading="The rules we never break."
+        lede="Three gates the system enforces, not advises."
+      />
       <GateFlow />
     </div>
   </section>
 
-  <section id="easy" class="section section-sand">
+  <section id="whats-inside" class="section section-mist">
     <div class="container">
-      <SectionHeader heading="Built to be easy." />
-      <ul class="easy-list" role="list">
-        {
-          easyPoints.map((point) => (
-            <li>
-              <span class="easy-check" aria-hidden="true">
-                <Icon name="check" size={18} />
-              </span>
-              <span>{point}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section id="different" class="section">
-    <div class="container">
-      <SectionHeader heading="Why one login is enough." />
-      <ul class="differentiators" role="list" aria-label="What sets this platform apart">
-        {
-          differentiators.map((item, index) => (
-            <li data-reveal style={`--i: ${index}`}>
-              {item}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section id="who" class="section">
-    <div class="container">
-      <SectionHeader heading="Who uses it." />
-      <RoleGrid />
-    </div>
-  </section>
-
-  <section id="walkthrough" class="section section-mist">
-    <div class="container">
-      <SectionHeader heading="Follow one candidate." lede="From a client requirement to the margin on the invoice, in eight steps." />
-      <Walkthrough />
-    </div>
-  </section>
-
-  <section id="whats-new" class="section">
-    <div class="container">
-      <SectionHeader heading="New in this version." lede="Eight additions from the next version. Open any note for the detail." />
-      <WhatsNewList />
+      <SectionHeader
+        heading="Twelve modules, one login."
+        lede="Four families, twelve modules. Open any family to see what it does."
+      />
+      <FamilyRows />
     </div>
   </section>
 
   <section id="pricing" class="section section-sand">
     <div class="container">
       <SectionHeader heading="Pricing." lede="Two ways to pay. Every module included." />
-      <PricingCards />
+      <ul class="price-plans" role="list">
+        {
+          pricingPlans.map((plan, index) => (
+            <li class="price-plan" data-reveal style={`--i: ${index}`}>
+              <p class="price-value">{plan.price}</p>
+              <p class="price-unit">{plan.unit}</p>
+              <p class="price-fit">{plan.fit}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="price-notes" role="list">
+        {pricingNotes.map((note) => <li>{note}</li>)}
+      </ul>
+      <div class="price-actions">
+        <a class="btn btn-secondary" href={withBase('/pricing/')}>See pricing</a>
+      </div>
     </div>
   </section>
 
@@ -118,84 +111,158 @@ import { site, withBase } from '../data/site';
 </BaseLayout>
 
 <style>
-  .intro {
+  /* Two doors */
+  .doors-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .door {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 20px;
+    min-height: 44px;
+    padding-block: clamp(24px, 4vw, 32px);
+    border-top: 1px solid var(--border);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .door:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .door-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
     min-width: 0;
   }
 
-  .what-is-it {
-    margin: 0;
-    max-width: 64ch;
-    font-size: var(--text-lg);
-    line-height: 1.6;
-    color: var(--text);
+  .door-title {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    overflow-wrap: break-word;
   }
 
-  .easy-list {
+  .door-line {
+    font-size: var(--text-base);
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  .door-arrow {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: 1;
+    color: var(--accent-strong);
+    transition: transform var(--dur-short) var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .door:hover .door-title {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.12em;
+    }
+
+    .door:hover .door-arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (min-width: 720px) {
+    .doors-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .door {
+      padding-block: clamp(28px, 4vw, 36px);
+    }
+
+    .door + .door {
+      padding-left: clamp(24px, 4vw, 48px);
+      border-left: 1px solid var(--border);
+    }
+  }
+
+  /* Pricing preview */
+  .price-plans {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px 36px;
     margin: 0;
     padding: 0;
     list-style: none;
+    border-bottom: 1px solid var(--border);
   }
 
-  .easy-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    font-size: var(--text-base);
-    font-weight: 500;
-    line-height: 1.5;
-    color: var(--ink);
-    overflow-wrap: break-word;
+  .price-plan {
+    min-width: 0;
+    padding-block: clamp(20px, 3vw, 28px);
+    border-top: 1px solid var(--border);
   }
 
-  .easy-check {
-    display: inline-flex;
-    flex: none;
-    margin-top: 2px;
-    color: var(--teal);
-  }
-
-  .differentiators {
-    column-count: 1;
-    column-gap: 48px;
+  .price-value {
     margin: 0;
-    padding: 20px 0;
-    list-style: none;
-    border-block: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
   }
 
-  .differentiators li {
+  .price-unit {
+    margin: 8px 0 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .price-fit {
+    margin: 12px 0 0;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .price-notes {
+    display: grid;
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .price-notes li {
     display: flex;
     align-items: baseline;
     gap: 12px;
-    margin-block: 24px;
-    break-inside: avoid;
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--ink);
-    overflow-wrap: break-word;
   }
 
-  .differentiators li::before {
+  .price-notes li::before {
     content: '';
     flex: none;
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--accent);
   }
 
-  @media (min-width: 720px) {
-    .easy-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .price-actions {
+    margin-top: 28px;
+  }
 
-    .differentiators {
-      column-count: 2;
+  @media (min-width: 720px) {
+    .price-plans {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(24px, 4vw, 48px);
     }
   }
 </style>

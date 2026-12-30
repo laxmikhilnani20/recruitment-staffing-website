@@ -1,0 +1,108 @@
+---
+import Icon from './Icon.astro';
+import { moduleGroups } from '../data/home';
+import { withBase } from '../data/site';
+---
+
+<ul class="family-rows" role="list">
+  {
+    moduleGroups.map((group, index) => (
+      <li class="family-row">
+        <a class="family-link" href={withBase(`/platform/${group.slug}/`)}>
+          <span class="family-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <span class="family-body">
+            <span class="family-name">{group.family}</span>
+            <span class="family-line">{group.line}</span>
+            <span class="family-modules">{group.modules.map((module) => module.name).join(', ')}</span>
+          </span>
+          <span class="family-arrow" aria-hidden="true">
+            <Icon name="arrow-right" size={22} />
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .family-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .family-row {
+    min-width: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .family-row:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .family-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 16px 24px;
+    padding-block: clamp(20px, 3vw, 28px);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .family-index {
+    padding-top: 0.45em;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--teal);
+  }
+
+  .family-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .family-name {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .family-line {
+    font-size: var(--text-base);
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  .family-modules {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    overflow-wrap: break-word;
+  }
+
+  .family-arrow {
+    display: inline-flex;
+    align-self: center;
+    color: var(--accent-strong);
+    transition: transform var(--dur-short) var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .family-link:hover .family-name {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.12em;
+    }
+
+    .family-link:hover .family-arrow {
+      transform: translateX(4px);
+    }
+  }
+</style>
