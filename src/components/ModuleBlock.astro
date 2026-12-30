@@ -1,0 +1,118 @@
+---
+import Icon from './Icon.astro';
+import ModuleMockup from './ModuleMockup.astro';
+import type { ModuleExtra } from '../data/platform';
+
+interface Props {
+  name: string;
+  anchor: string;
+  icon: string;
+  detail: string;
+  extra: ModuleExtra;
+}
+
+const { name, anchor, icon, detail, extra } = Astro.props;
+---
+
+<article class="module-block" id={anchor} data-module={anchor}>
+  <header class="module-head">
+    <span class="module-icon" aria-hidden="true"><Icon name={icon} size={22} /></span>
+    <h3>{name}</h3>
+  </header>
+  <p class="module-detail">{detail}</p>
+  <h4 class="module-inside-title">Inside</h4>
+  <ul class="module-inside" role="list">
+    {extra.inside.map((item) => <li>{item}</li>)}
+  </ul>
+  <p class="module-roles"><strong>Who uses it:</strong> {extra.roles.join(', ')}</p>
+  {extra.rule && <p class="module-rule"><strong>Rule:</strong> {extra.rule}</p>}
+  <ModuleMockup title={extra.mockup.title} fields={extra.mockup.fields} status={extra.mockup.status} />
+</article>
+
+<style>
+  .module-block {
+    padding-block: clamp(28px, 4vw, 44px);
+    border-top: 1px solid var(--border);
+    min-width: 0;
+  }
+
+  .module-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .module-icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--teal);
+  }
+
+  .module-head h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .module-detail {
+    margin: 12px 0 0;
+    max-width: 68ch;
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  .module-inside-title {
+    margin: 20px 0 8px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  .module-inside {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .module-inside li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  .module-inside li::before {
+    content: '';
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .module-roles,
+  .module-rule {
+    margin: 16px 0 0;
+    font-size: var(--text-sm);
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  .module-rule {
+    padding-left: 12px;
+    border-left: 2px solid var(--accent);
+  }
+
+  .module-roles strong,
+  .module-rule strong {
+    color: var(--ink);
+  }
+</style>

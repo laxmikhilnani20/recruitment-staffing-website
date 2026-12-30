@@ -1,0 +1,151 @@
+---
+import Icon from './Icon.astro';
+
+const stages = ['Requirement', 'Candidate', 'Placement'];
+const checklist = [
+  'Updated CV',
+  'Agreed salary',
+  'Previous payslips',
+  'KYC',
+  'BGV',
+  'Police verification',
+  'Client eligibility criteria',
+];
+---
+
+<figure class="recruit-visual">
+  <ol class="recruit-flow" role="list">
+    {
+      stages.map((stage) => (
+        <li class="recruit-stage">
+          <span class="recruit-stage-name">{stage}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="recruit-gate">
+    <p class="recruit-gate-title">Submission gate checklist</p>
+    <ul class="recruit-checklist" role="list">
+      {
+        checklist.map((item) => (
+          <li>
+            <span class="recruit-check" aria-hidden="true">
+              <Icon name="check" size={16} />
+            </span>
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <figcaption class="recruit-caption">Illustrative interface</figcaption>
+</figure>
+
+<style>
+  .recruit-visual {
+    margin: 0 0 clamp(8px, 2vw, 16px);
+    padding-top: clamp(20px, 3vw, 28px);
+    border-top: 1px solid var(--border);
+  }
+
+  .recruit-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .recruit-stage {
+    position: relative;
+    min-width: 0;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .recruit-stage + .recruit-stage::before {
+    content: '';
+    position: absolute;
+    top: -24px;
+    left: 24px;
+    width: 2px;
+    height: 24px;
+    background: var(--accent);
+  }
+
+  .recruit-stage-name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .recruit-gate {
+    margin-top: 24px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+  }
+
+  .recruit-gate-title {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  .recruit-checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--text);
+  }
+
+  .recruit-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .recruit-check {
+    display: inline-flex;
+    flex: none;
+    color: var(--teal);
+  }
+
+  .recruit-caption {
+    margin-top: 8px;
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  @media (min-width: 720px) {
+    .recruit-flow {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .recruit-stage + .recruit-stage::before {
+      top: 50%;
+      left: -21px;
+      width: 21px;
+      height: 2px;
+      transform: translateY(-50%);
+    }
+  }
+</style>

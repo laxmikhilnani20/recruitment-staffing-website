@@ -1,0 +1,71 @@
+---
+interface Props {
+  title: string;
+  fields: string[];
+  status?: string;
+}
+
+const { title, fields, status } = Astro.props;
+---
+
+<figure class="module-mockup">
+  <div class="mockup-frame" aria-hidden="true">
+    <p class="mockup-title">{title}</p>
+    <ul class="mockup-fields" role="list">
+      {fields.map((field) => <li>{field}</li>)}
+    </ul>
+    {status && <p class="mockup-status">{status}</p>}
+  </div>
+  <figcaption class="mockup-caption">Illustrative interface</figcaption>
+</figure>
+
+<style>
+  .module-mockup {
+    margin: 24px 0 0;
+  }
+
+  .mockup-frame {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+  }
+
+  .mockup-title {
+    margin: 0;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .mockup-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--text);
+  }
+
+  .mockup-fields li {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .mockup-status {
+    margin: 16px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--teal);
+    overflow-wrap: break-word;
+  }
+
+  .mockup-caption {
+    margin-top: 8px;
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+</style>

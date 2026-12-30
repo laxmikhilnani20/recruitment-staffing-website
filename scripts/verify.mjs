@@ -14,6 +14,7 @@ const EXPECTED_PAGES = [
   { path: '/about/', file: 'about/index.html', title: 'About Us | OneHRDesk' },
   { path: '/contact/', file: 'contact/index.html', title: 'Contact | OneHRDesk' },
   { path: '/platform/', file: 'platform/index.html', title: 'Platform | OneHRDesk' },
+  { path: '/platform/recruit/', file: 'platform/recruit/index.html', title: 'Recruit | OneHRDesk' },
 ];
 
 const failures = [];
@@ -200,6 +201,19 @@ check('platform hub lists the thread map, four families and differentiators', ()
   assert(html.includes('One database, not five tools.'), 'differentiator copy missing');
   assert(html.includes('class="thread-map"'), 'thread map missing');
   assert((html.match(/data-thread-map-stage=/g) ?? []).length === 8, 'thread map should have 8 stages');
+});
+
+check('recruit page has 3 module blocks and its anchors', () => {
+  const html = readDist('platform/recruit/index.html');
+  assert((html.match(/data-module=/g) ?? []).length === 3, 'recruit should have 3 modules');
+  for (const anchor of ['clients-requirements', 'recruitment-ats', 'placements-fees']) {
+    assert(html.includes(`id="${anchor}"`), `missing module anchor ${anchor}`);
+  }
+  for (const name of ['Clients &amp; requirements', 'Recruitment (ATS)', 'Placements &amp; fees']) {
+    assert(html.includes(name), `missing module name ${name}`);
+  }
+  assert(html.includes('Illustrative interface'), 'mockup caption missing');
+  assert((html.match(/Illustrative interface/g) ?? []).length >= 3, 'every recruit mockup needs the caption');
 });
 
 if (failures.length) {
