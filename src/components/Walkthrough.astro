@@ -8,8 +8,8 @@ import { walkthrough } from '../data/home';
       Step <span data-walk-count>1</span> of {walkthrough.length}
     </p>
     <div class="walkthrough-controls">
-      <button type="button" class="walkthrough-btn" data-walk-prev disabled>← Previous</button>
-      <button type="button" class="walkthrough-btn" data-walk-next>Next →</button>
+      <button type="button" class="walkthrough-btn" data-walk-prev disabled>Previous</button>
+      <button type="button" class="walkthrough-btn" data-walk-next>Next</button>
     </div>
   </div>
 
@@ -142,6 +142,7 @@ import { walkthrough } from '../data/home';
     font: inherit;
     font-size: var(--text-sm);
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     transition:
       background-color var(--dur-short) var(--ease),
@@ -205,7 +206,7 @@ import { walkthrough } from '../data/home';
 
   .walkthrough-rule {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     margin: 16px 0 0;
     padding-top: 12px;
     border-top: 1px solid var(--border);
@@ -216,7 +217,7 @@ import { walkthrough } from '../data/home';
 
   .walkthrough-rule-label {
     flex: none;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--teal);
   }
 

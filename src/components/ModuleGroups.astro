@@ -43,8 +43,8 @@ import { moduleGroups } from '../data/home';
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 6px 14px;
-    margin-bottom: 14px;
+    gap: 8px 16px;
+    margin-bottom: 16px;
   }
 
   .family-name {
@@ -53,7 +53,7 @@ import { moduleGroups } from '../data/home';
     border-radius: var(--radius-pill);
     font-family: var(--font-body);
     font-size: var(--text-sm);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.4;
     letter-spacing: 0;
   }
@@ -87,7 +87,7 @@ import { moduleGroups } from '../data/home';
   .module-list {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: 12px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -108,7 +108,7 @@ import { moduleGroups } from '../data/home';
     align-items: center;
     gap: 12px;
     min-height: 52px;
-    padding: 10px 14px;
+    padding: 12px 16px;
     list-style: none;
     cursor: pointer;
     color: var(--ink);
@@ -165,7 +165,7 @@ import { moduleGroups } from '../data/home';
 
   .module-detail {
     margin: 0;
-    padding: 0 14px 16px 46px;
+    padding: 0 16px 16px 48px;
     color: var(--text);
     line-height: 1.55;
     overflow-wrap: break-word;
@@ -183,7 +183,7 @@ import { moduleGroups } from '../data/home';
 
   @media (min-width: 720px) {
     .module-list {
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     }
   }
 </style>
