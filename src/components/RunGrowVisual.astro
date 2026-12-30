@@ -1,0 +1,261 @@
+---
+const views = [
+  {
+    label: 'Portals',
+    items: [
+      'Employee self-service (mobile-first)',
+      'Candidate portal',
+      'Client portal',
+      'Agency / partner portal',
+    ],
+  },
+  {
+    label: 'Analytics & MIS',
+    items: [
+      'Daily MIS',
+      'Month-end MIS',
+      'Attendance & leave MIS',
+      'Compliance MIS',
+      'Finance MIS',
+      'CHRO dashboard',
+    ],
+  },
+  {
+    label: 'Attrition data',
+    items: [
+      'By client, site, agency, role, tenure',
+      'Voluntary vs involuntary',
+      'Early attrition: first 90 days',
+      'Exit reasons and cost',
+      'Guarantee-period replacements',
+    ],
+  },
+  {
+    label: 'Manpower budget',
+    items: [
+      'People plan by month, client, site',
+      'Approved headcount, planned hires and exits',
+      'Salary and statutory cost, expected revenue, true margin',
+      'Actual payroll and billing beside the budget',
+    ],
+  },
+  {
+    label: 'White-label & admin',
+    items: [
+      'Your logo, colours and domain',
+      'Users and roles',
+      'Masters',
+      'Audit log',
+      'Import and export',
+    ],
+  },
+];
+---
+
+<figure class="run-grow-visual">
+  <div class="command-view" data-command-view data-command-view-ready="false">
+    <div class="command-tabs" role="group" aria-label="Run & grow views">
+      {
+        views.map((view, index) => (
+          <button
+            type="button"
+            class="command-tab"
+            data-command-tab={index}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            aria-controls={`command-panel-${index}`}
+          >
+            {view.label}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      views.map((view, index) => (
+        <div
+          class="command-panel"
+          id={`command-panel-${index}`}
+          data-command-panel={index}
+          data-active={index === 0 ? 'true' : undefined}
+        >
+          <p class="command-panel-title">{view.label}</p>
+          <ul class="command-list" role="list">
+            {view.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  <figcaption class="command-caption">Illustrative interface</figcaption>
+</figure>
+
+<script>
+  const initCommandView = () => {
+    document.querySelectorAll<HTMLElement>('[data-command-view]').forEach((root) => {
+      if (root.dataset.ready === 'true') return;
+
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-command-tab]')];
+      const panels = [...root.querySelectorAll<HTMLElement>('[data-command-panel]')];
+      if (!tabs.length || tabs.length !== panels.length) return;
+
+      root.dataset.ready = 'true';
+      root.dataset.commandViewReady = 'true';
+
+      const show = (index: number) => {
+        tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
+        panels.forEach((panel, i) => {
+          if (i === index) panel.setAttribute('data-active', 'true');
+          else panel.removeAttribute('data-active');
+        });
+      };
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => show(index));
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initCommandView);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCommandView);
+  } else {
+    initCommandView();
+  }
+</script>
+
+<style>
+  .run-grow-visual {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 clamp(8px, 2vw, 16px);
+    padding-top: clamp(20px, 3vw, 28px);
+    border-top: 1px solid var(--border);
+  }
+
+  .command-view {
+    display: grid;
+    gap: 16px;
+    padding: clamp(16px, 2.5vw, 24px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  /* No JS: the tabs are hidden and every panel is shown. */
+  .command-tabs {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  :global(html.js) .command-view[data-command-view-ready='true'] .command-tabs {
+    display: flex;
+  }
+
+  .command-tab {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-short) var(--ease),
+      border-color var(--dur-short) var(--ease),
+      color var(--dur-short) var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .command-tab:hover:not([aria-pressed='true']) {
+      border-color: var(--ink);
+    }
+  }
+
+  .command-tab[aria-pressed='true'] {
+    background: var(--accent);
+    border-color: var(--ink);
+    color: var(--ink-deep);
+  }
+
+  .command-panel {
+    min-width: 0;
+    padding: clamp(16px, 2.5vw, 24px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--paper);
+  }
+
+  :global(html.js) .command-view[data-command-view-ready='true'] .command-panel {
+    display: none;
+  }
+
+  :global(html.js) .command-view[data-command-view-ready='true'] .command-panel[data-active='true'] {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .command-view[data-command-view-ready='true'] .command-panel[data-active='true'] {
+      animation: rise-sm var(--dur-long) var(--ease);
+    }
+  }
+
+  .command-panel-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .command-list {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--text);
+  }
+
+  .command-list li {
+    position: relative;
+    min-width: 0;
+    padding-left: 18px;
+    overflow-wrap: break-word;
+  }
+
+  .command-list li::before {
+    content: '';
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .command-caption {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+
+  @media (min-width: 720px) {
+    .command-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 24px;
+    }
+  }
+</style>

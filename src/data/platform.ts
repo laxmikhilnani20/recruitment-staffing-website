@@ -121,10 +121,79 @@ export const moduleExtras: Record<string, ModuleExtra> = {
       status: 'Receivables tracked to payment',
     },
   },
+  portals: {
+    inside: [
+      'Deployed employee self-service (mobile-first): check-in and check-out, leave, payslips, attendance history, regularization requests and personal details.',
+      'Candidate portal: application status, interview schedule, offer accept or decline, document upload and KYC.',
+      'Client portal: shortlists and profiles, interview feedback, schedule, and offer approval where configured.',
+      'Agency or partner portal: submitted attendance, payroll coordination, documents and compliance submissions.',
+    ],
+    roles: ['Deployed Employee', 'Client', 'Recruitment Team', 'Agency HR'],
+    mockup: {
+      title: 'Employee self-service',
+      fields: ['Check-in', 'Check-out', 'Leave', 'Payslips', 'Attendance history', 'Profile'],
+      status: 'Mobile-first web app, no app download',
+    },
+  },
+  'analytics-mis': {
+    inside: [
+      'Daily MIS: open positions, positions closed against requirements, daily recruitment progress, pending positions, interview and selection status.',
+      'Month-end recruitment MIS, attendance and leave MIS (pending approvals, leave exceptions, location-wise manpower).',
+      'Compliance MIS (PF, ESIC, insurance, expiring policies, missing documents) and finance MIS (invoices, payments, ageing, payroll payable, F&F).',
+      'CHRO dashboard and scheduled email reports.',
+    ],
+    roles: ['Management / CHRO', 'HR – Head Office', 'Operations Team', 'Finance Team'],
+    mockup: {
+      title: 'MIS pack',
+      fields: ['Daily MIS', 'Month-end MIS', 'Attendance & leave', 'Compliance', 'Finance', 'CHRO dashboard'],
+      status: 'Scheduled email reports',
+    },
+  },
+  'attrition-data': {
+    inside: [
+      'Attrition overall and by client, site, agency, role and tenure.',
+      'Voluntary vs involuntary; early attrition in the first 90 days; exit reasons.',
+      'The cost of every exit, and the guarantee-period replacements it triggers.',
+    ],
+    roles: ['Management / CHRO', 'HR – Head Office'],
+    mockup: {
+      title: 'Attrition data',
+      fields: ['Overall', 'By client', 'By site', 'By agency', 'By role', 'By tenure', 'First 90 days', 'Exit reasons', 'Cost of exit', 'Guarantee replacements'],
+    },
+  },
+  'manpower-budget': {
+    inside: [
+      'The year’s people plan by month, client and site.',
+      'Approved headcount, planned hires and exits.',
+      'Salary and statutory cost, expected revenue and true margin.',
+      'Actual payroll and billing shown beside the budget.',
+    ],
+    roles: ['Management / CHRO', 'HR – Head Office', 'Finance Team'],
+    mockup: {
+      title: 'Manpower budget',
+      fields: ['Month', 'Client', 'Site', 'Approved headcount', 'Planned hires', 'Planned exits', 'Salary and statutory cost', 'Expected revenue', 'True margin', 'Actual payroll', 'Actual billing'],
+    },
+  },
+  'white-label-admin': {
+    inside: [
+      'Your own logo, colours and domain, with pages and portals under your brand.',
+      'Users and roles with role-based access, plus the agency master.',
+      'Masters: clients, sites, designations, departments, cost centres, document types, leave types, notification templates.',
+      'Immutable audit log, import and export, and tenant settings for cycles, SLAs and statutory parameters.',
+    ],
+    roles: ['Management / CHRO', 'HR – Head Office'],
+    rule: 'Every change is audit-logged.',
+    mockup: {
+      title: 'Tenant settings',
+      fields: ['Logo', 'Colours', 'Domain', 'Users & roles', 'Masters', 'Audit log', 'Import / export'],
+      status: 'Every change audit-logged',
+    },
+  },
 };
 
 export const familyMeta: Record<string, FamilyMeta> = {
   recruit: { slug: 'recruit', stages: [0, 1], next: 'deploy' },
   deploy: { slug: 'deploy', stages: [2, 3, 4], next: 'pay-and-comply' },
   'pay-and-comply': { slug: 'pay-and-comply', stages: [5, 6, 7], next: 'run-and-grow' },
+  'run-and-grow': { slug: 'run-and-grow', stages: [], next: null },
 };

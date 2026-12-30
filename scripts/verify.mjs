@@ -17,6 +17,7 @@ const EXPECTED_PAGES = [
   { path: '/platform/recruit/', file: 'platform/recruit/index.html', title: 'Recruit | OneHRDesk' },
   { path: '/platform/deploy/', file: 'platform/deploy/index.html', title: 'Deploy | OneHRDesk' },
   { path: '/platform/pay-and-comply/', file: 'platform/pay-and-comply/index.html', title: 'Pay &amp; comply | OneHRDesk' },
+  { path: '/platform/run-and-grow/', file: 'platform/run-and-grow/index.html', title: 'Run &amp; grow | OneHRDesk' },
 ];
 
 const failures = [];
@@ -239,6 +240,19 @@ check('pay and comply page has 2 module blocks, statutory items and both gates',
   assert(html.includes('No payroll without HQ-approved attendance'), 'payroll gate missing');
   assert(html.includes('No salary before the client pays'), 'disbursement gate missing');
   assert((html.match(/Illustrative interface/g) ?? []).length >= 2, 'pay and comply mockups need the caption');
+});
+
+check('run and grow page has 5 module blocks and the command view', () => {
+  const html = readDist('platform/run-and-grow/index.html');
+  assert((html.match(/data-module=/g) ?? []).length === 5, 'run-and-grow should have 5 modules');
+  for (const anchor of ['portals', 'analytics-mis', 'attrition-data', 'manpower-budget', 'white-label-admin']) {
+    assert(html.includes(`id="${anchor}"`), `missing module anchor ${anchor}`);
+  }
+  for (const name of ['Portals', 'Analytics &amp; MIS', 'Attrition data', 'Manpower budget', 'White-label &amp; admin']) {
+    assert(html.includes(name), `missing module name ${name}`);
+  }
+  assert(html.includes('command-view'), 'command view missing');
+  assert((html.match(/Illustrative interface/g) ?? []).length >= 5, 'run and grow mockups need the caption');
 });
 
 if (failures.length) {
