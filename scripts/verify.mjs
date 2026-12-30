@@ -20,6 +20,7 @@ const EXPECTED_PAGES = [
   { path: '/platform/run-and-grow/', file: 'platform/run-and-grow/index.html', title: 'Run &amp; grow | OneHRDesk' },
   { path: '/how-it-works/', file: 'how-it-works/index.html', title: 'How it works | OneHRDesk' },
   { path: '/solutions/staffing-agencies/', file: 'solutions/staffing-agencies/index.html', title: 'For staffing agencies | OneHRDesk' },
+  { path: '/solutions/companies/', file: 'solutions/companies/index.html', title: 'For companies | OneHRDesk' },
 ];
 
 const failures = [];
@@ -286,6 +287,21 @@ check('staffing agencies page has the agency pitch at full depth', () => {
   }
   assert(html.includes('Why it is different and what you control.'), 'controls heading missing');
   assert(html.includes(`${BASE}solutions/companies/`), 'cross-link to companies missing');
+});
+
+check('companies page has the company pitch at equal depth', () => {
+  const html = readDist('solutions/companies/index.html');
+  assert(html.includes('For companies.'), 'companies headline missing');
+  for (const step of ['Hire', 'Offer', 'Onboard and verify', 'Deploy:', 'Attendance:', 'Payroll and payslip', 'Reports', 'Exit and F&amp;F']) {
+    assert(html.includes(step), `companies lifecycle missing ${step}`);
+  }
+  for (const role of ['HR – Head Office', 'Recruitment Team', 'Operations Team', 'Finance Team', 'Management / CHRO', 'Deployed Employee']) {
+    assert(html.includes(role), `companies page missing role ${role}`);
+  }
+  assert(html.includes('What your employees see.'), 'employee portal section missing');
+  assert(html.includes('no app download'), 'employee portal note missing');
+  assert(html.includes('Why it is different and what you control.'), 'controls heading missing');
+  assert(html.includes(`${BASE}solutions/staffing-agencies/`), 'cross-link to agencies missing');
 });
 
 if (failures.length) {

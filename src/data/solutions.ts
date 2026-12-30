@@ -66,3 +66,49 @@ export const agencyPage: SolutionPage = {
     note: 'Onboarding and managing your own workforce.',
   },
 };
+
+export const companyPage: SolutionPage = {
+  metaTitle: 'For companies',
+  metaDescription: 'OneHRDesk for companies: hire, onboard, deploy, pay and manage your workforce on one portal.',
+  h1: 'For companies.',
+  lede: 'Hire, onboard, deploy, pay and manage your whole workforce from one login, under your own brand.',
+  familyBenefits: [
+    { slug: 'recruit', benefit: 'Hire from one candidate database with approvals and a standard feedback form.' },
+    { slug: 'deploy', benefit: 'Onboard every employee once, verify documents and run attendance, leave, shifts and rosters across sites.' },
+    { slug: 'pay-and-comply', benefit: 'Payroll from approved attendance, PF, ESIC, professional tax, TDS, gratuity and insurance, GST invoices and true margin.' },
+    { slug: 'run-and-grow', benefit: 'Employee self-service, daily and month-end MIS, attrition, manpower budget and your own brand.' },
+  ],
+  flow: 'lifecycle',
+  flowHeading: 'The employee lifecycle.',
+  flowItems: [
+    'Hire',
+    'Offer',
+    'Onboard and verify',
+    'Deploy: client or department, site, shift',
+    'Attendance: 22 → 21',
+    'Payroll and payslip',
+    'Reports',
+    'Exit and F&F',
+  ],
+  teamHeading: 'Built for your team.',
+  roleNames: ['HR – Head Office', 'Recruitment Team', 'Operations Team', 'Finance Team', 'Management / CHRO', 'Deployed Employee'],
+  portalHeading: 'What your employees see.',
+  portalItems: [
+    'Mobile-first web app: no app download.',
+    'Check-in and check-out from the phone.',
+    'Leave application and tracking.',
+    'Payslips and attendance history.',
+    'Personal details.',
+  ],
+  controls: [
+    'Records scoped to your organisation.',
+    'Role-based access.',
+    'An immutable audit log.',
+    'Duplicate-proof candidate and employee records.',
+  ],
+  crossLink: {
+    label: 'For staffing agencies',
+    href: withBase('/solutions/staffing-agencies/'),
+    note: 'Hiring, deploying, paying and billing from one login.',
+  },
+};
