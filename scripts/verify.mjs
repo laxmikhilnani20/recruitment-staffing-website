@@ -103,6 +103,40 @@ check('every internal href and src points at a known route or an existing file u
   }
 });
 
+check('header has the full navigation, dropdowns, mobile sheet and CTA', () => {
+  const html = readDist('index.html');
+  assert(html.includes('aria-label="Main"'), 'main nav label missing');
+  const hrefs = [
+    '',
+    'platform/',
+    'platform/recruit/',
+    'platform/deploy/',
+    'platform/pay-and-comply/',
+    'platform/run-and-grow/',
+    'solutions/staffing-agencies/',
+    'solutions/companies/',
+    'how-it-works/',
+    'pricing/',
+    'about/',
+    'contact/',
+  ];
+  for (const href of hrefs) {
+    assert(html.includes(`href="${BASE}${href}"`), `missing header link ${BASE}${href}`);
+  }
+  assert(html.includes('class="nav-dropdown"'), 'no nav dropdown');
+  assert(html.includes('class="mobile-nav"'), 'no mobile nav');
+  assert(html.includes('>Get in touch<'), 'header CTA label missing');
+});
+
+check('footer has the three link groups and contact details', () => {
+  const html = readDist('index.html');
+  for (const label of ['Platform', 'Solutions', 'Company']) {
+    assert(html.includes(`>${label}<`), `footer group ${label} missing`);
+  }
+  assert(html.includes('hello@onehrdesk.com'), 'footer email missing');
+  assert(html.includes(`href="${BASE}updates/"`), 'footer Updates link missing');
+});
+
 check('source guards: motion tokens, no literal colours, no gradients', () => {
   for (const file of listFiles(SRC)) {
     const text = readFileSync(file, 'utf8');

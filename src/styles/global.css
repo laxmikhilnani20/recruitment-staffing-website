@@ -73,7 +73,11 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
+}
+
+html.menu-open {
+  overflow: hidden;
 }
 
 body {
