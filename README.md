@@ -106,7 +106,7 @@ Links use directory-style URLs with trailing slashes (`/about/`, `/contact/`, pr
 
 ### GitHub Pages (configured)
 
-`.github/workflows/deploy.yml` builds the site with `withastro/action@v6` and deploys it with `actions/deploy-pages@v5` on every push to `three-page-website` (or manually from the Actions tab). The repository's Settings → Pages → Source must be **GitHub Actions**.
+`.github/workflows/deploy.yml` builds the site with `withastro/action@v6` and deploys it with `actions/deploy-pages@v5` on every push to `main` (or manually from the Actions tab). The repository's Settings → Pages → Source must be **GitHub Actions**.
 
 Live URL: <https://laxmikhilnani20.github.io/recruitment-staffing-website/>
 

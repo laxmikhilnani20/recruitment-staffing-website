@@ -1,10 +1,10 @@
 name: Deploy to GitHub Pages
 
 on:
-  # Trigger the workflow every time you push to the `three-page-website` branch
+  # Trigger the workflow every time you push to the `main` branch
   # (the repository's default branch). A different branch name goes here.
   push:
-    branches: [three-page-website]
+    branches: [main]
   # Allows you to run this workflow manually from the Actions tab on GitHub.
   workflow_dispatch:
 
