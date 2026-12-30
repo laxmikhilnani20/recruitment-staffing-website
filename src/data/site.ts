@@ -20,9 +20,9 @@ export const site = {
     location: 'India',
   },
   social: [
-    { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/onehrdesk' },
-    { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/onehrdesk' },
-    { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/onehrdesk' },
-    { label: 'X', icon: 'x', href: 'https://x.com/onehrdesk' },
+    { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/onehrdesk' }, // placeholder
+    { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/company/onehrdesk' }, // placeholder
+    { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/onehrdesk' }, // placeholder
+    { label: 'X', icon: 'x', href: 'https://x.com/onehrdesk' }, // placeholder
   ],
 };

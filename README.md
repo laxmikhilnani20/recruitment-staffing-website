@@ -22,7 +22,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:4321/>.
+Open <http://localhost:4321/recruitment-staffing-website/>.
 
 ## Build
 
@@ -42,7 +42,7 @@ To check the production build locally:
 npm run preview
 ```
 
-Then open <http://localhost:4321/>.
+Then open <http://localhost:4321/recruitment-staffing-website/>.
 
 ## Where to change things
 
@@ -70,7 +70,7 @@ These values are used by the footer (`src/components/Footer.astro`), the contact
 
 All copy lives in `src/data/`:
 
-- `src/data/site.ts` — brand name, product name, description, navigation items (Home, About Us, Pricing → `/#pricing`, Contact), contact details, social links (Facebook, LinkedIn, Instagram, X) and `withBase()`, which prefixes internal links with the site's base path.
+- `src/data/site.ts` — brand name, product name, description, navigation items (Home, About Us, Pricing → `/#pricing`, Contact), contact details, social links (Facebook, LinkedIn, Instagram, X — placeholder URLs) and `withBase()`, which prefixes internal links with the site's base path.
 - `src/data/pricing.ts` — the Pricing section on Home: the flat plan (₹10,000 per month for up to 50 employees on payroll), the per-employee plan (₹900 per employee per month), and the notes (prices exclude 18% GST, 14-day free trial, annual billing at a discount). Rendered by `src/components/PricingCards.astro` in the `#pricing` section of `src/pages/index.astro` and linked from the "Pricing" nav item.
 - `src/data/home.ts` — Home page: the thread stages and their explanations, the four module families and their twelve modules (including Attrition data and Manpower budget in "Run & grow"), the gates and gate facts, the "Built to be easy" points, the roles, the "Follow one candidate" walkthrough steps, the "New in this version" notes and the differentiators.
 - `src/data/about.ts` — About Us page: pillars, principles, roadmap, never list.
@@ -84,7 +84,7 @@ The pages render those files through the shared components in `src/components/` 
 
 `src/styles/global.css` — the `:root` block at the top of the file holds every colour, font, type size, layout and motion token used across the site. Components reference them with `var(--…)`; add or adjust a token there rather than writing literal values in component styles. Colours, fonts and type sizes are fully tokenised and the shared motion tokens live in `:root` too; component styles may still contain literal spacing and size values (padding, gaps, widths, breakpoints), but no animation or transition duration is hardcoded.
 
-Motion tokens: `--ease` (`cubic-bezier(0.23, 1, 0.32, 1)`), `--ease-in-out` (`cubic-bezier(0.77, 0, 0.175, 1)`), `--dur-micro` (120ms), `--dur-short` (200ms), `--dur-long` (280ms) and `--dur-reveal` (700ms). `@keyframes rise` (18px travel) is used for the hero entrance and scroll reveals; `@keyframes rise-sm` (8px travel) is the small text swap used by module details, FAQ answers, "New in this version" details, walkthrough steps, the contact form success message and the thread detail panel. Hover transform effects only run inside `@media (hover: hover) and (pointer: fine)`. All animations respect `prefers-reduced-motion`.
+Motion tokens: `--ease` (`cubic-bezier(0.23, 1, 0.32, 1)`), `--ease-in-out` (`cubic-bezier(0.77, 0, 0.175, 1)`), `--dur-micro` (120ms), `--dur-short` (200ms), `--dur-long` (280ms) and `--dur-reveal` (700ms). `@keyframes rise` (18px travel) is used for the hero entrance; scroll reveals use the `[data-reveal]` transition (20px travel over `--dur-reveal`); `@keyframes rise-sm` (8px travel) is the small text swap used by module details, FAQ answers, "New in this version" details, walkthrough steps, the contact form success message and the thread detail panel. Hover transform effects only run inside `@media (hover: hover) and (pointer: fine)`. All animations respect `prefers-reduced-motion`.
 
 ### Fonts
 
