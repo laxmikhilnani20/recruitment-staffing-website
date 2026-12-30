@@ -6,6 +6,10 @@ export const faqs = [
     a: 'One place to run a recruitment and staffing business: clients, candidates, placements, attendance, payroll, compliance and billing.',
   },
   {
+    q: 'How is OneHRDesk priced?',
+    a: '₹10,000 a month flat for up to 50 employees on payroll, or ₹900 per employee per month. Prices exclude 18% GST. There is a 14-day free trial, and annual billing comes at a discount.',
+  },
+  {
     q: 'Can we use our own brand?',
     a: 'Yes. Your logo, your colours and your domain. Clients and candidates see your brand, not ours.',
   },

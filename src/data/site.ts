@@ -11,6 +11,7 @@ export const site = {
   nav: [
     { label: 'Home', href: withBase('/') },
     { label: 'About Us', href: withBase('/about/') },
+    { label: 'Pricing', href: withBase('/#pricing') },
     { label: 'Contact', href: withBase('/contact/') },
   ],
   contact: {

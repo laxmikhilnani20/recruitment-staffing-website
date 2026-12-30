@@ -7,6 +7,7 @@ import GateFlow from '../components/GateFlow.astro';
 import RoleGrid from '../components/RoleGrid.astro';
 import Walkthrough from '../components/Walkthrough.astro';
 import WhatsNewList from '../components/WhatsNewList.astro';
+import PricingCards from '../components/PricingCards.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import { differentiators, easyPoints } from '../data/home';
@@ -103,6 +104,13 @@ import { site, withBase } from '../data/site';
     <div class="container">
       <SectionHeader heading="New in this version." lede="Eight additions from the next version. Open any note for the detail." />
       <WhatsNewList />
+    </div>
+  </section>
+
+  <section id="pricing" class="section section-sand">
+    <div class="container">
+      <SectionHeader heading="Pricing." lede="Two ways to pay. Every module included." />
+      <PricingCards />
     </div>
   </section>
 
