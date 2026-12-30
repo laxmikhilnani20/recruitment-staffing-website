@@ -18,6 +18,7 @@ const EXPECTED_PAGES = [
   { path: '/platform/deploy/', file: 'platform/deploy/index.html', title: 'Deploy | OneHRDesk' },
   { path: '/platform/pay-and-comply/', file: 'platform/pay-and-comply/index.html', title: 'Pay &amp; comply | OneHRDesk' },
   { path: '/platform/run-and-grow/', file: 'platform/run-and-grow/index.html', title: 'Run &amp; grow | OneHRDesk' },
+  { path: '/how-it-works/', file: 'how-it-works/index.html', title: 'How it works | OneHRDesk' },
 ];
 
 const failures = [];
@@ -253,6 +254,22 @@ check('run and grow page has 5 module blocks and the command view', () => {
   }
   assert(html.includes('command-view'), 'command view missing');
   assert((html.match(/Illustrative interface/g) ?? []).length >= 5, 'run and grow mockups need the caption');
+});
+
+check('how it works page has the 8 steps, gates, easy points and 8 roles', () => {
+  const html = readDist('how-it-works/index.html');
+  assert(html.includes('Follow one candidate.'), 'how it works headline missing');
+  assert((html.match(/data-walk-step=/g) ?? []).length === 8, 'expected 8 walkthrough steps');
+  assert(html.includes('id="gates"'), 'gates anchor missing');
+  assert(html.includes('No payroll without HQ-approved attendance'), 'gates missing');
+  assert((html.match(/data-role-button=/g) ?? []).length === 8, 'expected 8 roles');
+  for (const point of [
+    'One login for every role.',
+    'Duplicate-proof: one candidate, one employee record.',
+    'Every change is logged: who, when, what changed.',
+  ]) {
+    assert(html.includes(point), `easy point missing: ${point}`);
+  }
 });
 
 if (failures.length) {

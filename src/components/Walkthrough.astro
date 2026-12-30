@@ -101,7 +101,7 @@ import { walkthrough } from '../data/home';
 
 <style>
   .walkthrough {
-    padding: clamp(20px, 3vw, 32px);
+    padding: clamp(16px, 3vw, 32px);
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -109,10 +109,13 @@ import { walkthrough } from '../data/home';
 
   .walkthrough-bar {
     display: none;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 8px 16px;
     margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
   }
 
   :global(html.js) .walkthrough-bar {
@@ -125,14 +128,17 @@ import { walkthrough } from '../data/home';
     font-weight: 600;
     color: var(--teal);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .walkthrough-controls {
     display: flex;
+    flex: none;
     gap: 8px;
   }
 
   .walkthrough-btn {
+    flex: none;
     min-height: 44px;
     padding: 8px 16px;
     border: 1px solid var(--ink);
@@ -149,9 +155,11 @@ import { walkthrough } from '../data/home';
       color var(--dur-short) var(--ease);
   }
 
-  .walkthrough-btn:hover:not(:disabled) {
-    background: var(--ink);
-    color: var(--paper);
+  @media (hover: hover) and (pointer: fine) {
+    .walkthrough-btn:hover:not(:disabled) {
+      background: var(--ink);
+      color: var(--paper);
+    }
   }
 
   .walkthrough-btn:disabled {
@@ -206,6 +214,7 @@ import { walkthrough } from '../data/home';
 
   .walkthrough-rule {
     display: flex;
+    align-items: baseline;
     gap: 12px;
     margin: 16px 0 0;
     padding-top: 12px;
@@ -235,6 +244,7 @@ import { walkthrough } from '../data/home';
   }
 
   .walkthrough-dot {
+    flex: none;
     width: 44px;
     height: 44px;
     border: 1px solid var(--border);
@@ -251,8 +261,10 @@ import { walkthrough } from '../data/home';
       border-color var(--dur-short) var(--ease);
   }
 
-  .walkthrough-dot:hover:not([aria-current='step']) {
-    border-color: var(--ink);
+  @media (hover: hover) and (pointer: fine) {
+    .walkthrough-dot:hover:not([aria-current='step']) {
+      border-color: var(--ink);
+    }
   }
 
   .walkthrough-dot[aria-current='step'] {
