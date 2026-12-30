@@ -107,6 +107,13 @@ for (const page of EXPECTED_PAGES) {
     assert(existsSync(join(DIST, page.file)), `missing dist/${page.file}`);
     assert(readDist(page.file).includes(`<title>${page.title}</title>`), `title mismatch in dist/${page.file}`);
   });
+
+  check(`page ${page.path} has Open Graph tags`, () => {
+    const html = readDist(page.file);
+    assert(html.includes('property="og:title"'), 'og:title missing');
+    assert(html.includes('property="og:description"'), 'og:description missing');
+    assert(html.includes('name="twitter:card"'), 'twitter:card missing');
+  });
 }
 
 check('sitemap.xml lists every expected page under the base path', () => {
@@ -197,7 +204,7 @@ console.log('\nverify: all checks passed');
 - [ ] **Step 3: Run the harness and watch the new checks fail**
 
 Run: `npm run build && npm run verify`
-Expected: `Complete!` from the build, then `FAIL sitemap.xml lists every expected page under the base path`, `FAIL 404 page exists and links to the home page`, and a non-zero exit.
+Expected: `Complete!` from the build, then `FAIL page / has Open Graph tags`, `FAIL page /about/ has Open Graph tags`, `FAIL page /contact/ has Open Graph tags`, `FAIL sitemap.xml lists every expected page under the base path`, `FAIL 404 page exists, has its title and links to the home page`, and a non-zero exit.
 
 - [ ] **Step 4: Add the display type token**
 
@@ -1464,6 +1471,7 @@ Add to `familyMeta`:
 - [ ] **Step 4: Create `src/components/CycleDial.astro`**
 
 - A decorative ring: `<svg class="cycle-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" /></svg>` with stroke `var(--teal-soft)` and a marigold dash via `stroke-dasharray` and `stroke: var(--accent)`. It is decorative only.
+- A visible title: `<p class="cycle-dial-title">The 22 → 21 cycle</p>`.
 - An ordered list with exactly these 6 items:
   1. `Check-in and check-out on the phone`
   2. `Cycle 22nd to 21st: the agency submits`
@@ -2266,7 +2274,7 @@ git commit -m "put the about page on the page hero"
 
 ---
 
-### Task 15: Contact page, FAQ copy and the full hotline/media checks
+### Task 15: Contact page, FAQ copy and contact form checks
 
 **Files:**
 - Modify: `src/pages/contact.astro`
