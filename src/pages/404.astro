@@ -1,15 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import { withBase } from '../data/site';
 ---
 
 <BaseLayout title="Page not found" description="The page could not be found.">
-  <section class="section hero">
-    <div class="container hero-enter">
-      <h1>This thread ends here.</h1>
-      <p class="hero-lede">The page you are looking for is not on this site.</p>
+  <PageHero title="This thread ends here." lede="The page you are looking for is not on this site." />
+  <section class="section">
+    <div class="container">
       <div class="hero-actions">
         <a class="btn btn-primary" href={withBase('/')}>Home</a>
+        <a class="btn btn-secondary" href={withBase('/platform/')}>Explore the platform</a>
         <a class="btn btn-secondary" href={withBase('/contact/')}>Get in touch</a>
       </div>
     </div>

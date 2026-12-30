@@ -190,6 +190,16 @@ textarea {
   }
 }
 
+@keyframes thread-draw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Hero entrance: one settle, from an already visible default. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-enter > * {
@@ -210,6 +220,12 @@ textarea {
 
   .hero-enter > *:nth-child(5) {
     animation-delay: 320ms;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter .thread-rule {
+    animation: thread-draw var(--dur-reveal) var(--ease) both;
   }
 }
 
@@ -328,7 +344,7 @@ textarea {
 
 .hero h1 {
   margin: 0;
-  font-size: var(--text-hero);
+  font-size: var(--text-display);
   font-weight: 600;
   line-height: 1.02;
   color: var(--ink);

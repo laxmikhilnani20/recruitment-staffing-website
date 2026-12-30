@@ -1,0 +1,21 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import ThreadRule from './ThreadRule.astro';
+
+interface Props {
+  title: string;
+  lede?: string;
+  breadcrumbs?: { label: string; href?: string }[];
+}
+
+const { title, lede, breadcrumbs } = Astro.props;
+---
+
+<section class="section hero page-hero">
+  <div class="container hero-enter">
+    {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+    <h1>{title}</h1>
+    {lede && <p class="hero-lede">{lede}</p>}
+    <ThreadRule />
+  </div>
+</section>

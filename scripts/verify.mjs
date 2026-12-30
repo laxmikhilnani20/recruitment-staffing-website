@@ -83,6 +83,18 @@ check('404 page exists, has its title and links to the home page', () => {
   assert(html.includes(`href="${BASE}"`), '404 page has no link to the base root');
 });
 
+check('404 page uses the page hero and thread rule', () => {
+  const html = readDist('404.html');
+  assert(html.includes('page-hero'), '404 does not use PageHero');
+  assert(html.includes('thread-rule'), '404 has no thread rule');
+});
+
+check('CTA band uses the two-audience heading', () => {
+  const html = readDist('index.html');
+  assert(html.includes('See what it would do for your business.'), 'new CTA heading missing');
+  assert(!html.includes('See what it would do for your agency.'), 'old CTA heading still present');
+});
+
 check('every internal href and src points at a known route or an existing file under the base path', () => {
   for (const file of listFiles(DIST).filter((file) => file.endsWith('.html'))) {
     const html = readFileSync(file, 'utf8');
