@@ -19,6 +19,7 @@ const EXPECTED_PAGES = [
   { path: '/platform/pay-and-comply/', file: 'platform/pay-and-comply/index.html', title: 'Pay &amp; comply | OneHRDesk' },
   { path: '/platform/run-and-grow/', file: 'platform/run-and-grow/index.html', title: 'Run &amp; grow | OneHRDesk' },
   { path: '/how-it-works/', file: 'how-it-works/index.html', title: 'How it works | OneHRDesk' },
+  { path: '/solutions/staffing-agencies/', file: 'solutions/staffing-agencies/index.html', title: 'For staffing agencies | OneHRDesk' },
 ];
 
 const failures = [];
@@ -270,6 +271,21 @@ check('how it works page has the 8 steps, gates, easy points and 8 roles', () =>
   ]) {
     assert(html.includes(point), `easy point missing: ${point}`);
   }
+});
+
+check('staffing agencies page has the agency pitch at full depth', () => {
+  const html = readDist('solutions/staffing-agencies/index.html');
+  assert(html.includes('For staffing agencies.'), 'agencies headline missing');
+  assert(html.includes('Run your whole staffing business from one login.'), 'original agency line missing');
+  for (const family of ['Recruit', 'Deploy', 'Pay &amp; comply', 'Run &amp; grow']) {
+    assert(html.includes(family), `agencies page missing family ${family}`);
+  }
+  assert(html.includes('22 → 21'), 'monthly cycle missing');
+  for (const role of ['Recruitment Team', 'Agency HR', 'HR – Head Office', 'Operations Team', 'Finance Team', 'Management / CHRO']) {
+    assert(html.includes(role), `agencies page missing role ${role}`);
+  }
+  assert(html.includes('Why it is different and what you control.'), 'controls heading missing');
+  assert(html.includes(`${BASE}solutions/companies/`), 'cross-link to companies missing');
 });
 
 if (failures.length) {

@@ -1,0 +1,580 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import CycleDial from './CycleDial.astro';
+import Icon from './Icon.astro';
+import { differentiators, gates, moduleGroups, roles } from '../data/home';
+import { pricingPlans } from '../data/pricing';
+import { withBase } from '../data/site';
+import type { SolutionPage } from '../data/solutions';
+
+interface Props {
+  page: SolutionPage;
+}
+
+const { page } = Astro.props;
+
+// Families always render in platform order, with the name taken from moduleGroups.
+const families = moduleGroups.map((group) => ({
+  name: group.family,
+  benefit: page.familyBenefits.find((item) => item.slug === group.slug)?.benefit ?? '',
+  href: withBase(`/platform/${group.slug}/`),
+}));
+
+const team = page.roleNames
+  .map((name) => roles.find((role) => role.name === name))
+  .filter((role): role is (typeof roles)[number] => Boolean(role));
+---
+
+<section id="what-you-run" class="section">
+  <div class="container">
+    {page.openingLine && <p class="solution-opening">{page.openingLine}</p>}
+    <SectionHeader heading="What you run here." />
+    <ul class="family-list" role="list">
+      {
+        families.map((family, index) => (
+          <li data-reveal style={`--i: ${index}`}>
+            <a class="family-link" href={family.href}>
+              <span class="family-body">
+                <span class="family-name">{family.name}</span>
+                <span class="family-benefit">{family.benefit}</span>
+              </span>
+              <span class="family-arrow" aria-hidden="true">
+                <Icon name="arrow-right" size={22} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section id="flow" class="section section-mist">
+  <div class="container">
+    <SectionHeader heading={page.flowHeading} />
+    {
+      page.flow === 'cycle' ? (
+        <CycleDial />
+      ) : (
+        <ol class="solution-flow" role="list">
+          {page.flowItems.map((item, index) => (
+            <li data-reveal style={`--i: ${index}`}>
+              <span class="solution-flow-number" aria-hidden="true">
+                {index + 1}
+              </span>
+              <span class="solution-flow-text">{item}</span>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </div>
+</section>
+
+<section id="team" class="section">
+  <div class="container">
+    <SectionHeader heading={page.teamHeading} />
+    <ul class="team-list" role="list">
+      {
+        team.map((role, index) => (
+          <li class="team-item" data-reveal style={`--i: ${index}`}>
+            <span class="team-icon" aria-hidden="true">
+              <Icon name={role.icon} size={22} />
+            </span>
+            <div class="team-body">
+              <h3 class="team-name">{role.name}</h3>
+              <p class="team-detail">{role.detail}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section id="portal" class="section">
+  <div class="container">
+    <SectionHeader heading={page.portalHeading} />
+    <ul class="portal-list" role="list">
+      {
+        page.portalItems.map((item, index) => (
+          <li data-reveal style={`--i: ${index}`}>
+            <span class="portal-check" aria-hidden="true">
+              <Icon name="check" size={18} />
+            </span>
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section id="difference" class="section section-mist">
+  <div class="container">
+    <SectionHeader heading="Why it is different and what you control." />
+
+    <ul class="difference-list" role="list" aria-label="What sets OneHRDesk apart">
+      {
+        differentiators.map((item, index) => (
+          <li data-reveal style={`--i: ${index}`}>
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="gate-list" role="list" aria-label="The gates">
+      {
+        gates.map((gate, index) => (
+          <li data-reveal style={`--i: ${index}`}>
+            <span class="gate-badge" aria-hidden="true">
+              <Icon name="lock" size={18} />
+            </span>
+            <span>{gate.title}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="controls-list" role="list" aria-label="What you control">
+      {
+        page.controls.map((item, index) => (
+          <li data-reveal style={`--i: ${index}`}>
+            <span class="controls-check" aria-hidden="true">
+              <Icon name="shield-check" size={18} />
+            </span>
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section id="pricing" class="section section-sand">
+  <div class="container">
+    <SectionHeader heading="Pricing and next step." />
+
+    <ul class="price-plans" role="list">
+      {
+        pricingPlans.map((plan, index) => (
+          <li class="price-plan" data-reveal style={`--i: ${index}`}>
+            <p class="price-name">{plan.name}</p>
+            <p class="price-value">{plan.price}</p>
+            <p class="price-unit">{plan.unit}</p>
+            <p class="price-fit">{plan.fit}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="solution-actions">
+      <a class="btn btn-primary" href={withBase('/contact/')}>Get in touch</a>
+    </div>
+
+    <a class="cross-link" href={page.crossLink.href}>
+      <span class="cross-body">
+        <span class="cross-label">{page.crossLink.label}</span>
+        <span class="cross-note">{page.crossLink.note}</span>
+      </span>
+      <span class="cross-arrow" aria-hidden="true">
+        <Icon name="arrow-right" size={22} />
+      </span>
+    </a>
+  </div>
+</section>
+
+<style>
+  /* 1. What you run here */
+  .solution-opening {
+    margin: 0 0 clamp(24px, 3vw, 36px);
+    max-width: 48ch;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .family-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .family-list li {
+    min-width: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .family-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 20px;
+    min-height: 44px;
+    padding-block: clamp(18px, 2.5vw, 24px);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .family-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .family-name {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .family-benefit {
+    font-size: var(--text-base);
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  .family-arrow {
+    display: inline-flex;
+    color: var(--accent-strong);
+    transition: transform var(--dur-short) var(--ease);
+  }
+
+  /* 2. Flow */
+  .solution-flow {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: clamp(16px, 2.5vw, 24px);
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .solution-flow li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    font-size: var(--text-base);
+    color: var(--text);
+  }
+
+  .solution-flow-number {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--teal);
+  }
+
+  .solution-flow-text {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  /* 3. Team */
+  .team-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .team-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding-block: clamp(18px, 2.5vw, 24px);
+    border-top: 1px solid var(--border);
+  }
+
+  .team-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--teal-soft);
+    color: var(--ink);
+  }
+
+  .team-body {
+    min-width: 0;
+    padding-top: 2px;
+  }
+
+  .team-name {
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .team-detail {
+    margin: 6px 0 0;
+    color: var(--text);
+    line-height: 1.55;
+    overflow-wrap: break-word;
+  }
+
+  /* 4. Portal */
+  .portal-list {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portal-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .portal-check {
+    display: inline-flex;
+    flex: none;
+    margin-top: 3px;
+    color: var(--teal);
+  }
+
+  /* 5. Why it is different and what you control */
+  .difference-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .difference-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    min-width: 0;
+    padding-block: 12px;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .difference-list li::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .gate-list {
+    margin: clamp(20px, 3vw, 28px) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .gate-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .gate-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--accent);
+  }
+
+  .controls-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: clamp(20px, 3vw, 28px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .controls-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    font-weight: 500;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .controls-check {
+    display: inline-flex;
+    flex: none;
+    margin-top: 2px;
+    color: var(--teal);
+  }
+
+  /* 6. Pricing and next step */
+  .price-plans {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .price-plan {
+    min-width: 0;
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .price-name {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  .price-value {
+    margin: 8px 0 0;
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .price-unit {
+    margin: 6px 0 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .price-fit {
+    margin: 12px 0 0;
+    font-weight: 600;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .solution-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: clamp(24px, 3vw, 32px);
+  }
+
+  .cross-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 20px;
+    min-height: 44px;
+    margin-top: clamp(24px, 3vw, 32px);
+    padding: clamp(18px, 2.5vw, 24px) clamp(20px, 2.5vw, 28px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cross-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .cross-label {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .cross-note {
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  .cross-arrow {
+    display: inline-flex;
+    color: var(--accent-strong);
+    transition: transform var(--dur-short) var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .family-link:hover .family-name,
+    .cross-link:hover .cross-label {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.12em;
+    }
+
+    .family-link:hover .family-arrow,
+    .cross-link:hover .cross-arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (min-width: 720px) {
+    .difference-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 40px;
+    }
+
+    .price-plans {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

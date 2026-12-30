@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SolutionSections from '../../components/SolutionSections.astro';
+import NextUp from '../../components/NextUp.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { agencyPage } from '../../data/solutions';
+import { withBase } from '../../data/site';
+---
+
+<BaseLayout title={agencyPage.metaTitle} description={agencyPage.metaDescription}>
+  <PageHero
+    title={agencyPage.h1}
+    lede={agencyPage.lede}
+    breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'For staffing agencies' }]}
+  />
+  <SolutionSections page={agencyPage} />
+  <NextUp
+    links={[
+      { label: 'For companies', href: withBase('/solutions/companies/'), note: 'Onboard and manage your workforce.' },
+      { label: 'How it works', href: withBase('/how-it-works/'), note: 'Follow one candidate in eight steps.' },
+      { label: 'Pricing', href: withBase('/pricing/'), note: 'Two ways to pay.' },
+    ]}
+  />
+  <CtaBand />
+</BaseLayout>
