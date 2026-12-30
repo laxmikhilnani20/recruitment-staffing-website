@@ -61,6 +61,9 @@ import { site, withBase } from '../data/site';
         lede="One platform that runs a recruitment and staffing agency end to end: from the client’s requirement to the margin on the invoice. Recruitment, deployment, attendance, payroll, compliance, billing and reporting, under your own brand."
       />
       <ThreadStory />
+      <div class="thread-actions">
+        <a class="btn btn-secondary" href={withBase('/how-it-works/')}>See the whole journey</a>
+      </div>
     </div>
   </section>
 
@@ -255,6 +258,7 @@ import { site, withBase } from '../data/site';
     background: var(--accent);
   }
 
+  .thread-actions,
   .price-actions {
     margin-top: 28px;
   }

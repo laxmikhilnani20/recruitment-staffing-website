@@ -179,6 +179,10 @@ check('home page has the pitch content', () => {
   assert(html.includes('Twelve modules, one login.'), 'twelve modules heading missing');
   assert(html.includes('₹10,000') && html.includes('₹900'), 'pricing preview missing');
   assert(html.includes('No submission without the checklist'), 'gate missing');
+  assert(
+    html.includes('See the whole journey') && html.includes(`href="${BASE}how-it-works/"`),
+    'see the whole journey link missing',
+  );
 });
 
 check('thread story has no hover selection', () => {
