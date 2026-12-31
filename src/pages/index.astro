@@ -263,6 +263,15 @@ import { site, withBase } from '../data/site';
     margin-top: 28px;
   }
 
+  /* Tinted bands use --text, not --muted, for secondary copy (spec 12.1). */
+  #whats-inside :global(.section-header .lede),
+  #whats-inside :global(.family-modules),
+  #pricing :global(.section-header .lede),
+  #pricing .price-unit,
+  #pricing .price-notes {
+    color: var(--text);
+  }
+
   @media (min-width: 720px) {
     .price-plans {
       grid-template-columns: repeat(2, minmax(0, 1fr));
