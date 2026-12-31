@@ -85,9 +85,15 @@ import { thread } from '../data/home';
 
       root.dataset.ready = 'true';
 
+      let currentIndex = 0;
+      let suppressObserver = false;
+      let pendingIndex: number | null = null;
+      let releaseTimer: number | undefined;
+
       const select = (index: number) => {
         const node = nodes[index];
-        if (!node) return;
+        if (!node || index === currentIndex) return;
+        currentIndex = index;
 
         nodes.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
         stage.textContent = node.dataset.stage ?? '';
@@ -107,21 +113,46 @@ import { thread } from '../data/home';
         text.classList.add('is-updating');
       };
 
+      const releaseClickScroll = () => {
+        if (!suppressObserver) return;
+        suppressObserver = false;
+        window.removeEventListener('scrollend', releaseClickScroll);
+        if (releaseTimer !== undefined) {
+          window.clearTimeout(releaseTimer);
+          releaseTimer = undefined;
+        }
+        const index = pendingIndex;
+        pendingIndex = null;
+        if (index !== null) select(index);
+      };
+
       nodes.forEach((node, index) => {
         node.addEventListener('click', () => {
           const trigger = triggers[index];
           const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          trigger?.scrollIntoView({
-            block: 'center',
-            behavior: reducedMotion ? 'auto' : 'smooth',
-          });
-          select(index);
+
+          if (!trigger || reducedMotion) {
+            trigger?.scrollIntoView({ block: 'center', behavior: 'auto' });
+            select(index);
+            return;
+          }
+
+          // Ignore the observer while the smooth scroll passes other triggers,
+          // then select the clicked stage once the scroll settles.
+          suppressObserver = true;
+          pendingIndex = index;
+          window.addEventListener('scrollend', releaseClickScroll);
+          if (releaseTimer !== undefined) window.clearTimeout(releaseTimer);
+          releaseTimer = window.setTimeout(releaseClickScroll, 900);
+
+          trigger.scrollIntoView({ block: 'center', behavior: 'smooth' });
         });
       });
 
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
           (entries) => {
+            if (suppressObserver) return;
             for (const entry of entries) {
               if (!entry.isIntersecting) continue;
               const trigger = entry.target as HTMLElement;
@@ -201,7 +232,7 @@ import { thread } from '../data/home';
   /* Stage rail: horizontal, wrapping inside the sticky panel. */
   .thread-rail {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
     gap: 0 12px;
     margin: 0;
     padding: 0;
@@ -311,6 +342,10 @@ import { thread } from '../data/home';
       position: sticky;
       top: 96px;
       align-self: start;
+      max-height: calc(100vh - 112px);
+      max-height: calc(100dvh - 112px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     :global(html.js) .thread-triggers {
