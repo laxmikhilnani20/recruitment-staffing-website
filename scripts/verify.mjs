@@ -321,6 +321,23 @@ check('pricing page has both plans, the notes and the pricing FAQ', () => {
   assert(html.includes(`${BASE}contact/#faq`), 'link to the contact FAQ missing');
 });
 
+check('about page keeps its content and uses the page chrome', () => {
+  const html = readDist('about/index.html');
+  assert(html.includes('class="breadcrumbs"'), 'about breadcrumbs missing');
+  assert(html.includes('The operating system for recruitment &amp; staffing agencies.'), 'about headline missing');
+  for (const text of [
+    'One thread, no re-entry.',
+    'White-label: your logo, your colours, your domain.',
+    'Audit everything that moves money or attendance.',
+    'Prototype',
+    'Scale',
+    'Not a job board.',
+    'Not biometric hardware.',
+  ]) {
+    assert(html.includes(text), `about page missing: ${text}`);
+  }
+});
+
 if (failures.length) {
   console.error(`\nverify: ${failures.length} check(s) failed`);
   process.exit(1);

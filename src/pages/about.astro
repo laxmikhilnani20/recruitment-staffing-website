@@ -1,21 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
+import NextUp from '../components/NextUp.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import { pillars, principles, roadmap, neverList } from '../data/about';
+import { withBase } from '../data/site';
 ---
 
 <BaseLayout
   title="About Us"
   description="Why we’re building the operating system for recruitment and staffing agencies."
 >
-  <section class="section hero">
-    <div class="container hero-enter">
-      <h1>The operating system for recruitment & staffing agencies.</h1>
-      <p class="hero-lede">One login, one database, one bill.</p>
-    </div>
-  </section>
+  <PageHero
+    title="The operating system for recruitment & staffing agencies."
+    lede="One login, one database, one bill."
+    breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'About Us' }]}
+  />
 
   <section class="section quote-band">
     <div class="container">
@@ -92,6 +94,8 @@ import { pillars, principles, roadmap, neverList } from '../data/about';
       </ul>
     </div>
   </section>
+
+  <NextUp links={[{ label: 'Platform overview', href: withBase('/platform/'), note: 'Twelve modules, one login.' }, { label: 'Updates', href: withBase('/updates/'), note: 'New in OneHRDesk.' }, { label: 'Contact', href: withBase('/contact/'), note: 'Questions, a demo or a partnership.' }]} />
 
   <CtaBand />
 </BaseLayout>
