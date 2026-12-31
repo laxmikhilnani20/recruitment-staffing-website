@@ -187,7 +187,7 @@ check('home page has the pitch content', () => {
   assert((html.match(/data-thread-node=/g) ?? []).length === 8, 'home should have 8 thread nodes');
   assert(html.includes('data-thread-story'), 'thread story missing');
   assert(html.includes('Twelve modules, one login.'), 'twelve modules heading missing');
-  assert(html.includes('₹10,000') && html.includes('₹900'), 'pricing preview missing');
+  assert(html.includes('₹10,000') && html.includes('₹850'), 'pricing preview missing');
   assert(html.includes('No submission without the checklist'), 'gate missing');
   assert(
     html.includes('See the whole journey') && html.includes(`href="${BASE}how-it-works/"`),
@@ -310,7 +310,7 @@ check('pricing page has both plans, the notes and the pricing FAQ', () => {
   const html = readDist('pricing/index.html');
   for (const text of [
     '₹10,000',
-    '₹900',
+    '₹850',
     'Up to 50 employees on payroll',
     'Prices exclude 18% GST.',
     'Start with a 14-day free trial.',

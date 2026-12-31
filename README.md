@@ -104,6 +104,12 @@ npm run verify
 
 `src/data/site.ts` → `site.brandName` (`OneHRDesk`) and `site.productName` (`Recruitment & Staffing Platform`). The header shows `LogoMark` plus the wordmark (hidden below 360px so the mark and menu button fit at 320px), the footer shows "OneHRDesk" above "Recruitment & Staffing Platform", and `src/layouts/BaseLayout.astro` builds every page title from them: Home is `OneHRDesk | Recruitment & Staffing Platform`, every other page is `<page title> | OneHRDesk`.
 
+The logo is the OneHRDesk mark — three linked nodes (two purple, one orange) joined by a lavender line — plus the "OneHRDesk" wordmark with "HR" in purple:
+
+- `src/components/LogoMark.astro` draws the mark (32 × 32). `public/favicon.svg` draws the same mark as the favicon.
+- The wordmark is `site.brandName` split around `HR` in `Header.astro` (`<span class="brand-hr">`) and `Footer.astro` (`<span class="footer-brand-hr">`), so "One" and "Desk" use `--logo-ink` (or `--paper` in the footer) and "HR" uses `--logo-purple` (or `--logo-purple-light` on the dark footer).
+- Logo colours live in `src/styles/global.css`: `--logo-purple`, `--logo-purple-light`, `--logo-orange`, `--logo-line`, `--logo-ink`.
+
 ### Contact details
 
 `src/data/site.ts` → `site.contact`:
@@ -143,7 +149,7 @@ All copy lives in `src/data/`:
 - **`src/data/solutions.ts`** — `agencyPage` and `companyPage` for `/solutions/staffing-agencies/` and `/solutions/companies/`: meta title and description, H1, lede, optional opening line, four family benefits, flow heading and items, team heading and role names, portal heading and items, controls, and the cross-link to the other page. Rendered by `src/components/SolutionSections.astro`.
 - **`src/data/about.ts`** — About Us: `pillars`, `principles`, `roadmap` and `neverList`.
 - **`src/data/contact.ts`** — Contact: `topics` (the form's Topic options) and `faqs` (7 questions). The `How is OneHRDesk priced?` FAQ is also shown on `/pricing/`, and the build throws if it is missing.
-- **`src/data/pricing.ts`** — `pricingPlans` (Flat: ₹10,000 per month, up to 50 employees on payroll; Per employee: ₹900 per employee per month) and `pricingNotes` ("Prices exclude 18% GST.", "Start with a 14-day free trial.", "Annual billing comes at a discount."). Used on `/pricing/` and the Home pricing preview.
+- **`src/data/pricing.ts`** — `pricingPlans` (Flat: ₹10,000 per month, up to 50 employees on payroll; Per employee: ₹850 per employee per month) and `pricingNotes` ("Prices exclude 18% GST.", "Start with a 14-day free trial.", "Annual billing comes at a discount."). Used on `/pricing/` and the Home pricing preview.
 
 ### Components
 
@@ -163,7 +169,7 @@ How the interactive parts behave:
 
 ### Design tokens
 
-`src/styles/global.css` — the `:root` block at the top of the file holds every colour, font, type size, layout and motion token used across the site. Components reference them with `var(--…)`; add or adjust a token there rather than writing literal values in component styles. Colours, fonts and type sizes are fully tokenised and the shared motion tokens live in `:root` too; component styles may still contain literal spacing and size values (padding, gaps, widths, breakpoints), but no animation or transition duration is hardcoded.
+`src/styles/global.css` — the `:root` block at the top of the file holds every colour, font, type size, layout and motion token used across the site, including the brand logo tokens (`--logo-purple`, `--logo-purple-light`, `--logo-orange`, `--logo-line`, `--logo-ink`). Components reference them with `var(--…)`; add or adjust a token there rather than writing literal values in component styles. Colours, fonts and type sizes are fully tokenised and the shared motion tokens live in `:root` too; component styles may still contain literal spacing and size values (padding, gaps, widths, breakpoints), but no animation or transition duration is hardcoded.
 
 Motion tokens: `--ease` (`cubic-bezier(0.23, 1, 0.32, 1)`), `--ease-in-out` (`cubic-bezier(0.77, 0, 0.175, 1)`), `--dur-micro` (120ms), `--dur-short` (200ms), `--dur-long` (280ms) and `--dur-reveal` (700ms). `@keyframes rise` (18px travel) is the hero entrance; scroll reveals use the `[data-reveal]` transition (20px travel over `--dur-reveal`, staggered with `--i`); `@keyframes rise-sm` (8px travel) is the small text swap used by the thread detail panel, walkthrough steps, role switcher panel, Run & grow command panels, FAQ answers (Contact and Pricing), "New in this version" details and the contact form success message. The reading thread at the top of the page uses `@keyframes scroll-thread` (CSS scroll-driven animation where supported, no JavaScript). Hover transform effects only run inside `@media (hover: hover) and (pointer: fine)`. Motion animates `transform` and `opacity` only (colour, background-colour and border-colour state changes are plain `--dur-short` transitions); each animation is inside `@media (prefers-reduced-motion: no-preference)`, and the `@media (prefers-reduced-motion: reduce)` block in `global.css` shows reveal items immediately and drops animation and transition durations. There is no `transition: all` and no `var(--dur)` anywhere in `src/` (checked by `npm run verify`).
 

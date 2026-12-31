@@ -28,6 +28,13 @@
   --warning: #B7791F;
   --danger: #B3261E;
 
+  /* Brand logo */
+  --logo-purple: #7C2BE8;
+  --logo-purple-light: #B79CF7;
+  --logo-orange: #D24A10;
+  --logo-line: #C7A4F4;
+  --logo-ink: #1D0B4E;
+
   /* Surfaces & depth */
   --paper-translucent: rgba(247, 244, 236, 0.86);
   --shadow: 0 24px 48px -28px rgba(12, 38, 32, 0.3);

@@ -6,13 +6,14 @@ import { site, withBase } from '../data/site';
 const withTrailingSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
 const currentPath = withTrailingSlash(Astro.url.pathname);
 const isCurrent = (href: string) => currentPath === withTrailingSlash(href);
+const [brandStart, brandEnd] = site.brandName.split('HR');
 ---
 
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a class="header-brand" href={withBase('/')} aria-label={`${site.brandName} home`}>
       <span class="brand-mark" transition:name="brand-mark"><LogoMark /></span>
-      <span class="brand-name">{site.brandName}</span>
+      <span class="brand-name">{brandStart}<span class="brand-hr">HR</span>{brandEnd}</span>
     </a>
 
     <nav class="site-nav" aria-label="Main">
@@ -271,6 +272,7 @@ const isCurrent = (href: string) => currentPath === withTrailingSlash(href);
     padding: 8px;
     margin-left: -8px;
     border-radius: var(--radius-sm);
+    text-decoration: none;
   }
 
   .brand-mark {
@@ -280,12 +282,17 @@ const isCurrent = (href: string) => currentPath === withTrailingSlash(href);
   }
 
   .brand-name {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--logo-ink);
     white-space: nowrap;
+  }
+
+  .brand-hr {
+    color: var(--logo-purple);
   }
 
   .header-brand :global(.logo-mark) {

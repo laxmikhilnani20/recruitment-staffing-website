@@ -5,6 +5,8 @@
 **Repo:** `/Users/laxmikhilnani/Documents/Nikita/website`
 **Live site:** <https://laxmikhilnani20.github.io/recruitment-staffing-website/>
 
+**Change after approval (owner request, 2027-01-01):** the brand logo is now the OneHRDesk triangle mark (three linked nodes: two purple, one orange, joined by a lavender line) plus the "OneHRDesk" wordmark with "HR" in purple. It lives in `src/components/LogoMark.astro`, the Header and Footer wordmarks and `public/favicon.svg`, with the new `--logo-*` tokens in `src/styles/global.css`. The per-employee price changed from ₹900 to **₹850** per employee per month everywhere on the site. Everything else in this document stands.
+
 ## 1. Intent and why
 
 OneHRDesk is a Recruitment & Staffing Platform that runs a workforce business end to end: hiring, candidate management, onboarding and deployment, managing already-deployed employees, workforce management, payroll and compliance, billing, reporting and growth. The current site is a three-page Astro site (Home, About Us, Contact) built as a minimal product explainer. This design turns it into the official, production-quality website and digital identity of OneHRDesk.
@@ -61,7 +63,7 @@ The creative concept is **"one thread, two doors, one platform"**:
 - Sitemap: **13 pages plus a 404** (section 7).
 - Both staffing agencies and companies can independently buy and use OneHRDesk. Both get equal-depth pages.
 - Modules: **4 family pages** with the 12 modules as anchorable blocks, not 12 separate pages.
-- Pricing stays public and exact: Flat ₹10,000 per month for up to 50 employees on payroll; Per employee ₹900 per employee per month; prices exclude 18% GST; 14-day free trial; annual billing comes at a discount.
+- Pricing stays public and exact: Flat ₹10,000 per month for up to 50 employees on payroll; Per employee ₹850 per employee per month; prices exclude 18% GST; 14-day free trial; annual billing comes at a discount.
 - Contact form and contact details stay placeholders/demo.
 - Illustrative interface mockups are allowed when clearly labelled. No invented features, numbers, logos or testimonials.
 - Social links keep the existing placeholder URLs.
@@ -91,8 +93,8 @@ Every piece of content falls into one of three classes.
 Rules:
 
 - No functionality is claimed unless a product document or the existing website copy supports it.
-- No numbers are invented. The numbers allowed on the site are those in the docs and existing copy: ₹10,000, ₹900, 50 employees, 18% GST, 14-day trial, 12 modules, 4 families, 8 roles, 3 gates, 22 to 21 cycle, F&F in 2 days, 7-day no-show, first 90 days for early attrition.
-- Where documents disagree, the existing website copy and the owner's latest decision win. (For example, BRD 6.4's per-seat SaaS tiers are not used; the site uses the flat ₹10,000 / ₹900 pricing.)
+- No numbers are invented. The numbers allowed on the site are those in the docs and existing copy: ₹10,000, ₹850, 50 employees, 18% GST, 14-day trial, 12 modules, 4 families, 8 roles, 3 gates, 22 to 21 cycle, F&F in 2 days, 7-day no-show, first 90 days for early attrition.
+- Where documents disagree, the existing website copy and the owner's latest decision win. (For example, BRD 6.4's per-seat SaaS tiers are not used; the site uses the flat ₹10,000 / ₹850 pricing.)
 - Illustrative mockups never carry made-up names, counts, salaries or dates. They show field labels and confirmed phrases only.
 
 **Confirmed functionality per module** (evidence base for the Platform pages):
@@ -200,7 +202,7 @@ The Home is the pitch. It must be short, visual and memorable, and it must hand 
 | 3 | The thread | "One record, from requirement to margin." Pinned scroll story over the 8 stages with a stage word, one-sentence detail and a record card that updates | The product's core idea: a candidate becomes an employee, is deployed, marks attendance, is paid, is invoiced, becomes margin | Sticky panel; 8px rise on stage change; rail progress fills; dot fills |
 | 4 | The rules | "The rules we never break." The 3 gates with lock icons, then the 3 facts | What the system refuses to let happen | Lock shackles close once in view |
 | 5 | The platform | "Twelve modules, one login." Four family rows with module names (Recruit 3, Deploy 2, Pay & comply 2, Run & grow 5) | There are 12 modules in 4 families, one per page | Reveal; family row hover/focus highlights |
-| 6 | Pricing | The two prices as one editorial statement: ₹10,000 a month for up to 50 employees on payroll, or ₹900 per employee per month; link to Pricing | The price model is simple | Reveal |
+| 6 | Pricing | The two prices as one editorial statement: ₹10,000 a month for up to 50 employees on payroll, or ₹850 per employee per month; link to Pricing | The price model is simple | Reveal |
 | 7 | CTA band | "See what it would do for your business." with "Get in touch" | The next step | Reveal |
 | 8 | Footer | Full sitemap, social links, contact | Everything is reachable | None |
 
@@ -378,7 +380,7 @@ Equal depth and the same section count as the agencies page.
 
 - **H1:** "Pricing."
 - **Lede:** "Two ways to pay. Every module included."
-- **Sections:** the two plan cards (Flat ₹10,000 per month, up to 50 employees on payroll; Per employee ₹900 per employee, per month), the 3 notes (18% GST, 14-day free trial, annual discount), the pricing FAQ ("How is OneHRDesk priced?" and its answer from `src/data/contact.ts`), a link to `/contact/#faq`, and the CTA band.
+- **Sections:** the two plan cards (Flat ₹10,000 per month, up to 50 employees on payroll; Per employee ₹850 per employee, per month), the 3 notes (18% GST, 14-day free trial, annual discount), the pricing FAQ ("How is OneHRDesk priced?" and its answer from `src/data/contact.ts`), a link to `/contact/#faq`, and the CTA band.
 
 ### 9.8 `/about/` About us
 

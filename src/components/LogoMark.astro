@@ -1,11 +1,5 @@
 ---
-interface Props {
-  /** Thread colour: `ink` on light surfaces, `paper` on the dark footer band. */
-  tone?: 'ink' | 'paper';
-}
-
-const { tone = 'ink' } = Astro.props;
-const thread = tone === 'paper' ? 'var(--paper)' : 'var(--ink)';
+// The OneHRDesk mark: three linked nodes (two purple, one orange) joined by a lavender line.
 ---
 
 <svg
@@ -19,14 +13,15 @@ const thread = tone === 'paper' ? 'var(--paper)' : 'var(--ink)';
   focusable="false"
 >
   <path
-    class="logo-mark__thread"
-    d="M16 24c-4.7 0-8.5-3.35-8.5-8s3.8-8 8.5-8 8.5 3.35 8.5 8-3.8 8-8.5 8c-3.3 0-6-1.8-6-4.2 0-1.8 1.45-3.3 3.25-3.3"
-    stroke={thread}
-    stroke-width="2.25"
-    stroke-linecap="round"
+    class="logo-mark__link"
+    d="M16 8.5 7.5 24h17z"
+    stroke="var(--logo-line)"
+    stroke-width="2.5"
     stroke-linejoin="round"
   />
-  <circle class="logo-mark__dot" cx="19.75" cy="16.5" r="1.75" fill="var(--accent)" />
+  <circle class="logo-mark__node" cx="16" cy="8.5" r="4" fill="var(--logo-purple)" />
+  <circle class="logo-mark__node" cx="7.5" cy="24" r="4" fill="var(--logo-purple)" />
+  <circle class="logo-mark__node" cx="24.5" cy="24" r="4" fill="var(--logo-orange)" />
 </svg>
 
 <style>

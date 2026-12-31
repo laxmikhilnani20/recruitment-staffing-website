@@ -9,7 +9,7 @@ export const pricingPlans = [
   },
   {
     name: 'Per employee',
-    price: '₹900',
+    price: '₹850',
     unit: 'per employee, per month',
     fit: 'Pay only for the people you run',
     detail: 'No flat fee. Pay per employee on payroll. Every module, every role.',

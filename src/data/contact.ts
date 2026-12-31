@@ -7,7 +7,7 @@ export const faqs = [
   },
   {
     q: 'How is OneHRDesk priced?',
-    a: '₹10,000 a month flat for up to 50 employees on payroll, or ₹900 per employee per month. Prices exclude 18% GST. There is a 14-day free trial, and annual billing comes at a discount.',
+    a: '₹10,000 a month flat for up to 50 employees on payroll, or ₹850 per employee per month. Prices exclude 18% GST. There is a 14-day free trial, and annual billing comes at a discount.',
   },
   {
     q: 'Can we use our own brand?',

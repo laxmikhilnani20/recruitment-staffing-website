@@ -5,15 +5,16 @@ import { site, withBase } from '../data/site';
 
 const year = new Date().getFullYear();
 const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
+const [brandStart, brandEnd] = site.brandName.split('HR');
 ---
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="footer-brand-link" href={withBase('/')} aria-label="Home">
-        <LogoMark tone="paper" />
+        <LogoMark />
       </a>
-      <p class="footer-brand-name">{site.brandName}</p>
+      <p class="footer-brand-name">{brandStart}<span class="footer-brand-hr">HR</span>{brandEnd}</p>
       <p class="footer-product">{site.productName}</p>
       <ul class="footer-social" role="list" aria-label="Social media">
         {
@@ -103,11 +104,17 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
   }
 
   .footer-brand-name {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 600;
+    font-family: var(--font-body);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
     color: var(--paper);
     margin: 16px 0 0;
+  }
+
+  .footer-brand-hr {
+    color: var(--logo-purple-light);
   }
 
   .footer-product {
