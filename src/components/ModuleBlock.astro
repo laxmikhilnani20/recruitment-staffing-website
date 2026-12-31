@@ -17,10 +17,10 @@ const { name, anchor, icon, detail, extra } = Astro.props;
 <article class="module-block" id={anchor} data-module={anchor}>
   <header class="module-head">
     <span class="module-icon" aria-hidden="true"><Icon name={icon} size={22} /></span>
-    <h3>{name}</h3>
+    <h2>{name}</h2>
   </header>
   <p class="module-detail">{detail}</p>
-  <h4 class="module-inside-title">Inside</h4>
+  <h3 class="module-inside-title">Inside</h3>
   <ul class="module-inside" role="list">
     {extra.inside.map((item) => <li>{item}</li>)}
   </ul>
@@ -48,7 +48,7 @@ const { name, anchor, icon, detail, extra } = Astro.props;
     color: var(--teal);
   }
 
-  .module-head h3 {
+  .module-head h2 {
     margin: 0;
     font-family: var(--font-display);
     font-size: var(--text-2xl);
@@ -65,10 +65,14 @@ const { name, anchor, icon, detail, extra } = Astro.props;
     overflow-wrap: break-word;
   }
 
+  /* Keeps the small label look now that this is an h3 and picks up the display heading base. */
   .module-inside-title {
     margin: 20px 0 8px;
+    font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: 600;
+    line-height: 1.65;
+    letter-spacing: normal;
     color: var(--teal);
   }
 
