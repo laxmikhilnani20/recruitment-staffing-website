@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import WhatsNewList from '../components/WhatsNewList.astro';
+import NextUp from '../components/NextUp.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { withBase } from '../data/site';
+---
+
+<BaseLayout
+  title="Updates"
+  description="New in OneHRDesk: eight additions to the platform."
+>
+  <PageHero
+    title="Updates."
+    lede="New in OneHRDesk: eight additions. Open any note for the detail."
+    breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'Updates' }]}
+  />
+
+  <section id="notes" class="section" aria-label="New in OneHRDesk">
+    <div class="container">
+      <WhatsNewList />
+    </div>
+  </section>
+
+  <NextUp
+    links={[
+      {
+        label: 'Platform overview',
+        href: withBase('/platform/'),
+        note: 'Twelve modules, one login.',
+      },
+      {
+        label: 'For staffing agencies',
+        href: withBase('/solutions/staffing-agencies/'),
+        note: 'Hire, deploy, pay and bill.',
+      },
+      {
+        label: 'For companies',
+        href: withBase('/solutions/companies/'),
+        note: 'Onboard and manage your workforce.',
+      },
+    ]}
+  />
+
+  <CtaBand />
+</BaseLayout>

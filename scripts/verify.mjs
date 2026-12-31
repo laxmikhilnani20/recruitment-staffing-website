@@ -22,6 +22,7 @@ const EXPECTED_PAGES = [
   { path: '/solutions/staffing-agencies/', file: 'solutions/staffing-agencies/index.html', title: 'For staffing agencies | OneHRDesk' },
   { path: '/solutions/companies/', file: 'solutions/companies/index.html', title: 'For companies | OneHRDesk' },
   { path: '/pricing/', file: 'pricing/index.html', title: 'Pricing | OneHRDesk' },
+  { path: '/updates/', file: 'updates/index.html', title: 'Updates | OneHRDesk' },
 ];
 
 const failures = [];
@@ -362,6 +363,14 @@ check('contact form strings are still in the built site', () => {
   ]) {
     assert(all.includes(text), `contact form string missing: ${text}`);
   }
+});
+
+check('updates page lists all 8 notes under the new lede', () => {
+  const html = readDist('updates/index.html');
+  assert(html.includes('New in OneHRDesk: eight additions. Open any note for the detail.'), 'updates lede missing');
+  assert((html.match(/class="whats-new-item"/g) ?? []).length === 8, 'expected 8 update notes');
+  assert(html.includes('Attendance &amp; leave, consolidated'), 'first update note missing');
+  assert(html.includes('POP reminder → F&amp;F on resignation'), 'last update note missing');
 });
 
 if (failures.length) {
