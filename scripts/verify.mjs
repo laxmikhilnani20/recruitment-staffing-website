@@ -21,6 +21,7 @@ const EXPECTED_PAGES = [
   { path: '/how-it-works/', file: 'how-it-works/index.html', title: 'How it works | OneHRDesk' },
   { path: '/solutions/staffing-agencies/', file: 'solutions/staffing-agencies/index.html', title: 'For staffing agencies | OneHRDesk' },
   { path: '/solutions/companies/', file: 'solutions/companies/index.html', title: 'For companies | OneHRDesk' },
+  { path: '/pricing/', file: 'pricing/index.html', title: 'Pricing | OneHRDesk' },
 ];
 
 const failures = [];
@@ -302,6 +303,22 @@ check('companies page has the company pitch at equal depth', () => {
   assert(html.includes('no app download'), 'employee portal note missing');
   assert(html.includes('Why it is different and what you control.'), 'controls heading missing');
   assert(html.includes(`${BASE}solutions/staffing-agencies/`), 'cross-link to agencies missing');
+});
+
+check('pricing page has both plans, the notes and the pricing FAQ', () => {
+  const html = readDist('pricing/index.html');
+  for (const text of [
+    '₹10,000',
+    '₹900',
+    'Up to 50 employees on payroll',
+    'Prices exclude 18% GST.',
+    'Start with a 14-day free trial.',
+    'Annual billing comes at a discount.',
+    'How is OneHRDesk priced?',
+  ]) {
+    assert(html.includes(text), `pricing page missing: ${text}`);
+  }
+  assert(html.includes(`${BASE}contact/#faq`), 'link to the contact FAQ missing');
 });
 
 if (failures.length) {
