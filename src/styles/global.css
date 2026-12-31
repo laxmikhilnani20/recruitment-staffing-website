@@ -76,8 +76,10 @@ html {
   scroll-padding-top: 96px;
 }
 
-html.menu-open {
-  overflow: hidden;
+@media (max-width: 1023px) {
+  html.menu-open {
+    overflow: hidden;
+  }
 }
 
 body {

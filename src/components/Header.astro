@@ -11,7 +11,7 @@ const isCurrent = (href: string) => currentPath === withTrailingSlash(href);
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a class="header-brand" href={withBase('/')} aria-label={`${site.brandName} home`}>
-      <LogoMark />
+      <span class="brand-mark" transition:name="brand-mark"><LogoMark /></span>
       <span class="brand-name">{site.brandName}</span>
     </a>
 
@@ -102,6 +102,30 @@ const isCurrent = (href: string) => currentPath === withTrailingSlash(href);
 </header>
 
 <script>
+  // The mobile sheet only exists below the desktop breakpoint; keep the query in one place.
+  const desktopQuery = window.matchMedia('(min-width: 1024px)');
+
+  // While the sheet is open, the rest of the page is inert so focus and assistive
+  // tech stay inside the sheet.
+  const setBackgroundInert = (inert: boolean) => {
+    document.querySelectorAll<HTMLElement>('main, .site-footer, .skip-link').forEach((element) => {
+      if (inert) element.setAttribute('inert', '');
+      else element.removeAttribute('inert');
+    });
+  };
+
+  const setMenuOpen = (open: boolean) => {
+    document.documentElement.classList.toggle('menu-open', open);
+    setBackgroundInert(open);
+  };
+
+  const closeMobileNav = (restoreFocus = false) => {
+    const mobileNav = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+    if (mobileNav?.open) mobileNav.open = false;
+    setMenuOpen(false);
+    if (restoreFocus) mobileNav?.querySelector<HTMLElement>('.mobile-toggle')?.focus();
+  };
+
   const initHeader = () => {
     const header = document.querySelector<HTMLElement>('[data-header]');
     if (!header || header.dataset.ready === 'true') return;
@@ -111,10 +135,6 @@ const isCurrent = (href: string) => currentPath === withTrailingSlash(href);
     if (!dropdowns.length && !mobileNav) return;
 
     header.dataset.ready = 'true';
-
-    const setMenuOpen = (open: boolean) => {
-      document.documentElement.classList.toggle('menu-open', open);
-    };
 
     dropdowns.forEach((dropdown) => {
       dropdown.addEventListener('toggle', () => {
@@ -139,6 +159,13 @@ const isCurrent = (href: string) => currentPath === withTrailingSlash(href);
     }
   };
 
+  // Rotating a tablet or resizing to desktop hides the sheet, so release the scroll
+  // lock, the inert background and the focus trap with it.
+  desktopQuery.addEventListener('change', (event) => {
+    if (event.matches) closeMobileNav();
+  });
+  if (desktopQuery.matches) closeMobileNav();
+
   // Document-level listeners are attached once and query the current DOM at event
   // time, so they keep working after the ClientRouter swaps the page.
   document.addEventListener('click', (event) => {
@@ -149,11 +176,32 @@ const isCurrent = (href: string) => currentPath === withTrailingSlash(href);
   });
 
   document.addEventListener('keydown', (event) => {
+    const openMobileNav = document.querySelector<HTMLDetailsElement>('.mobile-nav[open]');
+
+    // The open mobile sheet is the one allowed focus trap: Tab loops through the
+    // toggle and the sheet links only.
+    if (event.key === 'Tab' && openMobileNav) {
+      const focusables = [
+        ...openMobileNav.querySelectorAll<HTMLElement>('summary, a[href], button:not([disabled])'),
+      ].filter((element) => element.getClientRects().length > 0);
+
+      if (focusables.length) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const index = focusables.indexOf(document.activeElement as HTMLElement);
+
+        if (event.shiftKey ? index <= 0 : index === -1 || index === focusables.length - 1) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        }
+      }
+      return;
+    }
+
     if (event.key !== 'Escape') return;
 
     const openDropdowns = [...document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown[open]')];
-    const mobileNav = document.querySelector<HTMLDetailsElement>('.mobile-nav[open]');
-    if (!openDropdowns.length && !mobileNav) return;
+    if (!openDropdowns.length && !openMobileNav) return;
 
     openDropdowns.forEach((dropdown) => {
       dropdown.open = false;
@@ -163,11 +211,14 @@ const isCurrent = (href: string) => currentPath === withTrailingSlash(href);
       openDropdowns[0].querySelector<HTMLElement>('.nav-link')?.focus();
     }
 
-    if (mobileNav) {
-      mobileNav.open = false;
-      document.documentElement.classList.remove('menu-open');
-      mobileNav.querySelector<HTMLElement>('.mobile-toggle')?.focus();
-    }
+    if (openMobileNav) closeMobileNav(true);
+  });
+
+  document.addEventListener('focusin', (event) => {
+    const openMobileNav = document.querySelector<HTMLDetailsElement>('.mobile-nav[open]');
+    if (!openMobileNav) return;
+    if (event.target instanceof Node && openMobileNav.contains(event.target)) return;
+    openMobileNav.querySelector<HTMLElement>('.mobile-toggle')?.focus();
   });
 
   document.addEventListener('astro:page-load', initHeader);
@@ -220,6 +271,12 @@ const isCurrent = (href: string) => currentPath === withTrailingSlash(href);
     padding: 8px;
     margin-left: -8px;
     border-radius: var(--radius-sm);
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
   }
 
   .brand-name {
