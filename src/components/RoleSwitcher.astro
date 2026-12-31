@@ -100,6 +100,11 @@ const { roles } = Astro.props;
     min-width: 0;
   }
 
+  /* No JavaScript: the notes list is the complete list of roles, so the inert buttons stay hidden. */
+  :global(html:not(.js)) .role-buttons {
+    display: none;
+  }
+
   .role-button {
     display: flex;
     align-items: center;
@@ -211,6 +216,18 @@ const { roles } = Astro.props;
     .role-buttons {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
+    }
+  }
+
+  /* Reduced motion: list all roles like the no-JS view instead of the switcher. */
+  @media (prefers-reduced-motion: reduce) {
+    .role-buttons,
+    :global(html.js) .role-panel {
+      display: none;
+    }
+
+    :global(html.js) .role-notes {
+      display: grid;
     }
   }
 </style>
