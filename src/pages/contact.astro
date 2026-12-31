@@ -1,20 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import ContactForm from '../components/ContactForm.astro';
 import FaqList from '../components/FaqList.astro';
+import NextUp from '../components/NextUp.astro';
+import { withBase } from '../data/site';
 ---
 
 <BaseLayout
   title="Contact"
   description="Get in touch about a demo, a product question or a partnership."
 >
-  <section class="section hero">
-    <div class="container hero-enter">
-      <h1>Let’s talk.</h1>
-      <p class="hero-lede">Questions, a demo, or a partnership? Send us a message.</p>
-    </div>
-  </section>
+  <PageHero
+    title="Let’s talk."
+    lede="Questions, a demo, or a partnership? Send us a message."
+    breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'Contact' }]}
+  />
 
   <section id="enquiry" class="section">
     <div class="container">
@@ -28,13 +30,11 @@ import FaqList from '../components/FaqList.astro';
       <FaqList />
     </div>
   </section>
+
+  <NextUp links={[{ label: 'Platform overview', href: withBase('/platform/'), note: 'Twelve modules, one login.' }, { label: 'Pricing', href: withBase('/pricing/'), note: 'Two ways to pay.' }, { label: 'How it works', href: withBase('/how-it-works/'), note: 'Follow one candidate in eight steps.' }]} />
 </BaseLayout>
 
 <style>
-  .hero {
-    padding-bottom: clamp(32px, 4.5vw, 48px);
-  }
-
   .faq-section {
     background: var(--surface);
   }

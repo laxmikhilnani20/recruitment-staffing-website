@@ -15,7 +15,7 @@ export const faqs = [
   },
   {
     q: 'Is our data separate from other agencies?',
-    a: 'Yes. Every record is scoped to your agency, with role-based access and an immutable audit log.',
+    a: 'Yes. Every record is scoped to your organisation, with role-based access and an immutable audit log.',
   },
   {
     q: 'Does it handle PF, ESIC, professional tax, TDS and GST?',

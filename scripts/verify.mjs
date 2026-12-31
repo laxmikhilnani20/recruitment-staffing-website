@@ -338,6 +338,32 @@ check('about page keeps its content and uses the page chrome', () => {
   }
 });
 
+check('contact page keeps the demo form and the organisation wording', () => {
+  const html = readDist('contact/index.html');
+  for (const id of ['contact-form', 'name', 'email', 'company', 'phone', 'topic', 'message', 'name-error', 'email-error', 'message-error', 'form-success']) {
+    assert(html.includes(`id="${id}"`), `contact form missing id ${id}`);
+  }
+  assert(html.includes('id="faq"'), 'contact FAQ anchor missing');
+  assert(html.includes('Every record is scoped to your organisation, with role-based access and an immutable audit log.'), 'organisation wording missing');
+  assert(!html.includes('scoped to your agency'), 'old agency wording still on contact');
+});
+
+check('contact form strings are still in the built site', () => {
+  const all = listFiles(DIST)
+    .filter((file) => file.endsWith('.html') || file.endsWith('.js'))
+    .map((file) => readFileSync(file, 'utf8'))
+    .join('\n');
+  for (const text of [
+    'Please tell us your name.',
+    'Please enter your email address.',
+    'Please enter a valid email address.',
+    'Please write a short message.',
+    'This is a demo website, so your message was not sent.',
+  ]) {
+    assert(all.includes(text), `contact form string missing: ${text}`);
+  }
+});
+
 if (failures.length) {
   console.error(`\nverify: ${failures.length} check(s) failed`);
   process.exit(1);
