@@ -12,7 +12,7 @@ const { href, label, secondaryHref, secondaryLabel } = Astro.props;
 <nav class="container journey-end" aria-label="Continue exploring">
   <span class="thread" aria-hidden="true"></span>
   <div class="links">
-    <a class="primary" href={href}>{label}</a>
+    <a class="btn btn-primary primary" href={href}>{label}</a>
     {secondaryHref && secondaryLabel && <a class="secondary" href={secondaryHref}>{secondaryLabel}</a>}
   </div>
 </nav>
@@ -20,7 +20,7 @@ const { href, label, secondaryHref, secondaryLabel } = Astro.props;
 <style>
   .journey-end {
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     gap: 16px;
     padding-bottom: var(--section-pad);
   }
@@ -28,7 +28,7 @@ const { href, label, secondaryHref, secondaryLabel } = Astro.props;
     flex: 0 0 clamp(28px, 7vw, 84px);
     position: relative;
     align-self: flex-start;
-    margin-top: 1.35rem;
+    margin-top: 1.5rem;
     border-top: 2px solid var(--accent);
   }
   .thread::after {
@@ -41,9 +41,16 @@ const { href, label, secondaryHref, secondaryLabel } = Astro.props;
     border-radius: 50%;
     background: var(--logo-purple);
   }
-  .links { display: grid; justify-items: start; }
-  a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .18em; }
-  a:focus-visible { outline: 2px solid var(--logo-purple); outline-offset: 3px; }
-  .primary { color: var(--ink); font-weight: 600; font-size: var(--text-lg); text-decoration-color: var(--logo-purple); }
-  .secondary { color: var(--muted); font-size: var(--text-sm); text-decoration-color: var(--border); }
+  .links { display: grid; justify-items: start; gap: 4px; }
+  .primary { min-height: 48px; padding-inline: 1.75rem; }
+  .secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: .18em;
+  }
 </style>

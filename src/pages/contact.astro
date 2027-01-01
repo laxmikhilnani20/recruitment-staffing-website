@@ -17,7 +17,7 @@ import { site, withBase } from '../data/site';
   <section id="enquiry" class="section">
     <div class="container">
       <h2>Email OneHRDesk</h2>
-      <a class="contact-email" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+      <a class="btn btn-primary contact-email" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
       <p>Open a draft with the link above, or copy the address into your email app.</p>
     </div>
   </section>
@@ -26,12 +26,11 @@ import { site, withBase } from '../data/site';
 
 <style>
   .contact-email {
-    display: inline-block;
-    padding-block: 8px;
-    color: var(--ink);
-    font-size: var(--text-xl);
+    margin-top: 16px;
+    min-height: 52px;
+    padding-inline: 1.75rem;
+    font-size: var(--text-lg);
+    max-width: 100%;
     overflow-wrap: anywhere;
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
   }
 </style>

@@ -181,6 +181,24 @@ check('cross-page links open at the top; only the module directory and same-page
   }
 });
 
+check('primary calls to action use the marigold button style', () => {
+  for (const file of [
+    'platform/recruit/index.html',
+    'platform/deploy/index.html',
+    'platform/pay-and-comply/index.html',
+    'platform/run-and-grow/index.html',
+    'how-it-works/index.html',
+    'solutions/companies/index.html',
+    'solutions/staffing-agencies/index.html',
+    'about/index.html',
+  ]) {
+    assert(/<nav class="container journey-end"[\s\S]*?<a class="btn btn-primary primary"/.test(main(file)), `${file} continuation is not a primary button`);
+  }
+  assert(main('pricing/index.html').includes('class="btn btn-primary estimate-email"'), 'pricing estimate is not a primary button');
+  assert(main('contact/index.html').includes('class="btn btn-primary contact-email"'), 'contact email is not a primary button');
+  assert(main('index.html').includes('class="btn btn-primary cta-action"'), 'home CTA is not a primary button');
+});
+
 check('header has the full navigation, dropdowns, mobile sheet and CTA', () => {
   const html = readDist('index.html');
   assert(html.includes('aria-label="Main"'), 'main nav label missing');

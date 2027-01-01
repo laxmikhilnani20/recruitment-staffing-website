@@ -605,6 +605,8 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
   .header-cta {
     display: none;
     flex: none;
+    min-height: 48px;
+    padding-inline: 1.5rem;
   }
 
   .mobile-nav {
@@ -709,7 +711,8 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
   }
 
   .mobile-cta {
-    align-self: flex-start;
+    align-self: stretch;
+    min-height: 52px;
   }
 
   @media (min-width: 1024px) {
