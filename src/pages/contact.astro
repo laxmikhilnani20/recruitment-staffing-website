@@ -1,10 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import SectionHeader from '../components/SectionHeader.astro';
 import ContactForm from '../components/ContactForm.astro';
-import FaqList from '../components/FaqList.astro';
-import NextUp from '../components/NextUp.astro';
 import { withBase } from '../data/site';
 ---
 
@@ -14,7 +11,7 @@ import { withBase } from '../data/site';
 >
   <PageHero
     title="Let’s talk."
-    lede="Questions, a demo, or a partnership? Send us a message."
+    lede="This form is a demo. For enquiries, please email us."
     breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'Contact' }]}
   />
 
@@ -24,18 +21,4 @@ import { withBase } from '../data/site';
     </div>
   </section>
 
-  <section id="faq" class="section faq-section">
-    <div class="container">
-      <SectionHeader heading="Questions we hear often" />
-      <FaqList />
-    </div>
-  </section>
-
-  <NextUp links={[{ label: 'Platform overview', href: withBase('/platform/'), note: 'Twelve modules, one login.' }, { label: 'Pricing', href: withBase('/pricing/'), note: 'Two ways to pay.' }, { label: 'How it works', href: withBase('/how-it-works/'), note: 'Follow one candidate in eight steps.' }]} />
 </BaseLayout>
-
-<style>
-  .faq-section {
-    background: var(--surface);
-  }
-</style>

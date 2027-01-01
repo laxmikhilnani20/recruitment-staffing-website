@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../data/site';
+const steps = [['users','Candidate'], ['id-card','Employee'], ['receipt','First payslip']];
+---
+<a href={withBase('/how-it-works/')} class="preview">
+  <span class="route">
+    {steps.map(([icon, label], i) => (
+      <span class="step" style={`--delay:${i*180}ms`}>
+        <span class="seal"><Icon name={icon} size={32}/></span>{label}
+      </span>
+    ))}
+  </span>
+  <span class="action">See the full journey →</span>
+</a>
+<style>
+  .preview {display:block;background:var(--ink);color:var(--paper);border-radius:24px;padding:clamp(24px,5vw,64px) 12px;text-decoration:none;text-align:center}
+  .route {display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+  .route::before {content:'';position:absolute;top:32px;inset-inline:16.66%;height:2px;background:var(--accent);transform-origin:left}
+  .step {position:relative;display:grid;justify-items:center;align-content:start;gap:14px;font-size:clamp(14px,2vw,24px)}
+  .seal {display:grid;place-items:center;background:var(--paper);color:var(--ink);width:64px;height:64px;border-radius:50%}
+  .action {display:block;margin-top:32px;color:var(--accent-soft);text-decoration:underline;text-underline-offset:5px}
+  @media(prefers-reduced-motion:no-preference){
+    .preview:is(:hover,:focus-visible) .seal {animation:stamp var(--dur-long) var(--ease) var(--delay) both}
+    @supports(animation-timeline:view()){
+      .route::before {animation:trace linear both;animation-timeline:view();animation-range:entry 0% cover 44%}
+      .step {animation:rise-sm linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    }
+  }
+  @keyframes stamp {50%{transform:translateY(-8px);background:var(--accent)}}
+  @keyframes trace {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>

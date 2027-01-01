@@ -1,13 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import NextUp from '../../components/NextUp.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import RecruitVisual from '../../components/RecruitVisual.astro';
 import ModuleBlock from '../../components/ModuleBlock.astro';
-import ThreadSegment from '../../components/ThreadSegment.astro';
 import { moduleGroups } from '../../data/home';
-import { familyMeta, moduleExtras } from '../../data/platform';
+import { moduleExtras } from '../../data/platform';
 import { withBase } from '../../data/site';
 
 const recruit = moduleGroups.find((group) => group.slug === 'recruit')!;
@@ -27,10 +24,6 @@ const recruit = moduleGroups.find((group) => group.slug === 'recruit')!;
     ]}
   />
 
-  <div class="container">
-    <ThreadSegment stages={familyMeta.recruit.stages} />
-  </div>
-
   <section class="section">
     <div class="container">
       <RecruitVisual />
@@ -40,7 +33,6 @@ const recruit = moduleGroups.find((group) => group.slug === 'recruit')!;
             name={module.name}
             anchor={module.anchor}
             icon={module.icon}
-            detail={module.detail}
             extra={moduleExtras[module.anchor]}
           />
         ))
@@ -48,13 +40,5 @@ const recruit = moduleGroups.find((group) => group.slug === 'recruit')!;
     </div>
   </section>
 
-  <NextUp
-    links={[
-      { label: 'Deploy', href: withBase('/platform/deploy/'), note: 'Put the right person on the right site.' },
-      { label: 'How it works', href: withBase('/how-it-works/'), note: 'Follow one candidate in eight steps.' },
-      { label: 'Platform overview', href: withBase('/platform/'), note: 'All four families.' },
-    ]}
-  />
-
-  <CtaBand />
+  <div class="container onward"><a class="btn btn-secondary" href={withBase('/platform/deploy/')}>Explore deployment →</a></div>
 </BaseLayout>

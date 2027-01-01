@@ -1,53 +1,13 @@
 ---
-import CycleDial from './CycleDial.astro';
 import SiteMap from './SiteMap.astro';
 
-const documents = [
-  'CV',
-  'PAN',
-  'Aadhaar',
-  'Bank details',
-  'Insurance details',
-  'Education',
-  'UAN',
-  'Previous payslips',
-];
-
-const verification = ['KYC', 'BGV', 'Police verification'];
-
-const exitFlow = ['Exit record', 'Exit checklist', 'F&F statement', '2-day SLA', 'Escalation'];
+const exitFlow = ['Exit record', 'Exit checklist', 'F&F statement', 'Settlement within 2 days of the last working day', 'Escalation'];
 ---
 
 <figure class="deploy-visual">
   <SiteMap />
   <div class="deploy-panel">
-    <p class="deploy-label">Deployment record</p>
-    <p class="deploy-record-row">Employee → Client · Site · Shift</p>
-    <div class="assignment">
-      {['Asha Rao','Northstar','Pune','09:00 – 18:00'].map((value,i)=><span data-reveal style={`--i:${i*2}`}>{value}</span>)}
-    </div>
-  </div>
-
-  <div class="deploy-checks">
-    <div class="deploy-panel">
-      <p class="deploy-label">Onboarding documents</p>
-      <ul class="deploy-chip-list" role="list">
-        {documents.map((item) => <li>{item}</li>)}
-      </ul>
-    </div>
-
-    <div class="deploy-panel">
-      <p class="deploy-label">Verification</p>
-      <ul class="deploy-chip-list deploy-verify-list" role="list">
-        {verification.map((item) => <li>{item}</li>)}
-      </ul>
-    </div>
-  </div>
-
-  <CycleDial />
-
-  <div class="deploy-panel">
-    <p class="deploy-label">Exit and F&amp;F</p>
+    <p class="deploy-label">Exit and full &amp; final settlement</p>
     <ol class="deploy-exit-flow" role="list">
       {
         exitFlow.map((step, index) => (
@@ -66,8 +26,6 @@ const exitFlow = ['Exit record', 'Exit checklist', 'F&F statement', '2-day SLA',
 </figure>
 
 <style>
-  .assignment {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:2px;margin-top:16px;background:var(--accent);border-radius:12px;overflow:hidden}
-  .assignment span {padding:16px;background:var(--ink);color:var(--paper)}
   .deploy-visual {
     display: grid;
     gap: 16px;
@@ -89,49 +47,6 @@ const exitFlow = ['Exit record', 'Exit checklist', 'F&F statement', '2-day SLA',
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--teal);
-  }
-
-  .deploy-record-row {
-    margin: 8px 0 0;
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--ink);
-    overflow-wrap: break-word;
-  }
-
-  .deploy-checks {
-    display: grid;
-    gap: 16px;
-    min-width: 0;
-  }
-
-  .deploy-chip-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 12px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .deploy-chip-list li {
-    min-width: 0;
-    padding: 4px 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    background: var(--paper);
-    font-size: var(--text-sm);
-    color: var(--text);
-    overflow-wrap: break-word;
-  }
-
-  .deploy-verify-list li {
-    border-color: var(--teal-soft);
-    background: var(--teal-soft);
-    font-weight: 600;
-    color: var(--ink);
   }
 
   .deploy-exit-flow {
@@ -166,12 +81,6 @@ const exitFlow = ['Exit record', 'Exit checklist', 'F&F statement', '2-day SLA',
     margin: -8px 0 0;
     font-size: var(--text-xs);
     color: var(--muted);
-  }
-
-  @media (min-width: 720px) {
-    .deploy-checks {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    }
   }
 
   @media (min-width: 900px) {

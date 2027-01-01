@@ -1,42 +1,28 @@
 ---
-import { thread, walkthrough } from '../data/home';
+import { walkthrough } from '../data/home';
 import Icon from './Icon.astro';
-const { detailed=false } = Astro.props;
-const examples = [
-  ['Service engineer', 'Field service', '3 years', '₹35,000 / month', '8%'],
-  ['Asha Rao', 'Verified', 'Recruiter assigned'],
-  ['EMP-024', '1 June', 'Verified'],
-  ['Northstar', 'Pune', '09:00 – 18:00', 'Yes'],
-  ['08:57', '18:03', 'Closed', 'Approved'],
-  ['₹35,000', '₹1,800', '—', '₹200', '—', '—', '₹33,000'],
-  ['Attendance', 'Yes', '30 days'],
-  ['₹4,250', 'Included', 'Paid'],
-];
-const icons = ['briefcase','users','id-card','map-pin','clipboard-clock','receipt','invoice','chart'];
-const scenes = detailed ? [0,1,1,1,2,4,5,7] : [0,1,2,3,4,5,6,7];
-const entries = detailed ? walkthrough.map(({title,text})=>({stage:title,detail:text})) : thread;
+const icons = ['briefcase','users','clipboard-clock','badge-check','id-card','map-pin','receipt','invoice'];
 ---
 <div class="thread-story" data-thread-story data-storyline>
-  <p class="intro">Asha Rao · Illustrative record</p>
+  <p class="intro">Illustrative record</p>
   <ol class="thread-notes" role="list">
-    {entries.map(({stage,detail},i)=>(
-      <li data-thread-node={i} data-walk-step={detailed?i:undefined} id={`stage-${i+1}`}>
+    {walkthrough.map(({stage,detail,record},i)=>(
+      <li data-thread-node={i} data-walk-step={i} id={`stage-${i+1}`}>
         <span class="dot" aria-hidden="true">{i+1}</span>
-        {detailed?<h2>{stage}</h2>:<h3>{stage}</h3>}
+        <h2>{stage}</h2>
         <p>{detail}</p>
         <div class="example">
-          <div class="count"><Icon name={icons[scenes[i]]} size={24}/>{`0${i+1} / 08`}</div>
-          <strong>{stage}</strong>
-          {scenes[i]===3 && <svg viewBox="0 0 300 60" aria-hidden="true">
+          <div class="count"><Icon name={icons[i]} size={24}/>{`0${i+1} / 08`}</div>
+          <strong>{record[0]}</strong>
+          {i===4 && <svg viewBox="0 0 300 60" aria-hidden="true">
             <path d="M12 46C100 -48 136 111 280 14" stroke="var(--accent)" stroke-width="4" fill="none" pathLength="1"/>
             <circle cx="12" cy="46" r="7"/><circle cx="280" cy="14" r="7"/>
           </svg>}
-          {scenes[i]===4 && <div class="calendar" aria-hidden="true">{Array.from({length:28},(_,j)=><i style={`--j:${j}`}/>)}</div>}
-          {scenes[i]===7 && <svg viewBox="0 0 300 70" aria-hidden="true">
+          {i===5 && <div class="calendar" aria-hidden="true">{Array.from({length:28},(_,j)=><i style={`--j:${j}`}/>)}</div>}
+          {i===7 && <svg viewBox="0 0 300 70" aria-hidden="true">
             <path d="M2 66L45 46L87 52L146 24L195 35L248 8L296 8" stroke="var(--teal)" stroke-width="5" fill="none" pathLength="1"/>
           </svg>}
-          {detailed ? <p><b>Rule</b> · {walkthrough[i].rule}</p> :
-            <dl>{thread[i].fields.map((field,j)=><div><dt>{field}</dt><dd>{examples[i][j]}</dd></div>)}</dl>}
+          <p>{record[1]}</p>
         </div>
       </li>
     ))}
@@ -111,7 +97,7 @@ const entries = detailed ? walkthrough.map(({title,text})=>({stage:title,detail:
   .identity b {font-size:20px}
   .example {margin-top:16px;padding:18px;color:var(--ink);background:var(--surface);border-radius:14px;font-size:14px}
   .count {justify-content:space-between;color:var(--teal);margin-bottom:12px}
-  li .example strong {display:none}
+  .example strong {display:block}
   dl {margin:8px 0 0}
   dl div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;border-top:1px solid var(--border);padding-block:5px}
   dd {margin:0;font-weight:600}
@@ -125,7 +111,7 @@ const entries = detailed ? walkthrough.map(({title,text})=>({stage:title,detail:
     [data-ready] aside {display:block;position:sticky;top:max(108px,calc(50vh - 235px))}
     [data-ready] li {padding-bottom:clamp(42px,6vh,78px);padding-left:64px}
     [data-ready] li .example {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:0}
-    .window {min-height:368px}
+    .window {min-height:280px}
     .window .example {padding:24px;animation:rise-sm var(--dur-long) var(--ease)}
   }
   @media(prefers-reduced-motion:no-preference){

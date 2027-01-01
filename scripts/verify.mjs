@@ -42,6 +42,28 @@ function assert(condition, message) {
 }
 
 const readDist = (file) => readFileSync(join(DIST, file), 'utf8');
+const main = file => readDist(file).match(/<main\b[^>]*>(.*?)<\/main>/s)[1];
+for (const {file} of EXPECTED_PAGES) {
+  check(`content ownership: ${file}`, () => {
+    const body = main(file);
+    const title = body.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1].replace(/\.$/, '');
+    const trail = body.match(/<nav class="breadcrumbs".*?<\/nav>/s)?.[0];
+    if (trail) assert(!trail.includes(`>${title}<`), `breadcrumb repeats ${title}`);
+    assert(!body.includes('Next up'), 'generic next section');
+    for (const [marker, owner] of [
+      ['data-storyline','how-it-works/index.html'],
+      ['data-comparison','pricing/index.html'],
+      ['14-day free trial','pricing/index.html'],
+      ['₹10,000','pricing/index.html'],
+      ['data-cycle-summary','platform/pay-and-comply/index.html'],
+      ['one login','index.html'],
+      ['See what it would do for your business.', 'index.html'],
+    ]) {
+      assert(body.includes(marker) === (file === owner), `${marker} belongs on ${owner}`);
+    }
+    assert(!/id="faq"|class="thread-segment|class="module-mockup/.test(body), 'duplicate detail');
+  });
+}
 
 const listFiles = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
@@ -117,6 +139,8 @@ check('every internal href and src points at a known route or an existing file u
         const route = `/${rest}`;
         assert(KNOWN_ROUTES.has(route), `${file}: ${url} is not a known route`);
         const page = EXPECTED_PAGES.find((item) => item.path === route);
+        const fragment = url.split('#')[1];
+        if (page && fragment) assert(readDist(page.file).includes(`id="${fragment}"`), `missing target ${url}`);
         if (page) assert(existsSync(join(DIST, page.file)), `${file}: ${url} points to missing dist/${page.file}`);
       } else {
         assert(existsSync(join(DIST, rest)), `${file}: ${url} points to missing dist/${rest}`);
@@ -174,32 +198,12 @@ check('source guards: motion tokens, no literal colours, no gradients', () => {
   }
 });
 
-check('home page has the pitch content', () => {
-  const html = readDist('index.html');
-  assert(html.includes('Run your whole workforce from one login.'), 'home headline missing');
-  assert(!html.includes('Run your whole staffing business from one login.'), 'old home headline still on home');
-  for (const stage of ['Requirement', 'Candidate', 'Employee', 'Deployed', 'Attendance', 'Payslip', 'Invoice', 'Margin']) {
-    assert(html.includes(stage), `home missing stage ${stage}`);
+check('home has two audience paths and a short preview', () => {
+  const html = main('index.html');
+  for (const label of ['Run your whole workforce from one login.', 'data-gaze', 'First payslip', '/how-it-works/', '/solutions/companies/', '/solutions/staffing-agencies/']) {
+    assert(html.includes(label), `home missing ${label}`);
   }
-  for (const family of ['Recruit', 'Deploy', 'Pay &amp; comply', 'Run &amp; grow']) {
-    assert(html.includes(family), `home missing family ${family}`);
-  }
-  assert((html.match(/data-thread-node=/g) ?? []).length === 8, 'home should have 8 thread nodes');
-  assert(html.includes('data-thread-story'), 'thread story missing');
-  assert(html.includes('Twelve modules, one login.'), 'twelve modules heading missing');
-  assert(html.includes('₹10,000') && html.includes('₹850'), 'pricing preview missing');
-  assert(html.includes('No submission without the checklist'), 'gate missing');
-  assert(
-    html.includes('See the whole journey') && html.includes(`href="${BASE}how-it-works/"`),
-    'see the whole journey link missing',
-  );
-});
-
-check('journey is compact and shows progress without scroll triggers', () => {
-  const html = readDist('index.html');
-  assert(!html.includes('data-thread-trigger='), 'empty scroll triggers still present');
-  assert(html.includes('01 / 08'), 'initial progress missing');
-  assert(html.includes('thread-notes'), 'script-free journey missing');
+  assert(!html.includes('class="family-modules"'), 'directory repeated on home');
 });
 
 check('illustrated landing and interior pages', () => {
@@ -225,19 +229,18 @@ check('thread story has no hover selection', () => {
   assert(!source.includes('mouseenter'), 'thread story selects on mouseenter');
 });
 
-check('continuous story keeps eight readable entries and a persistent identity', () => {
-  const html = readDist('index.html');
-  assert(html.includes('data-storyline') && html.includes('data-identity'), 'no continuous story');
-  assert(readDist('how-it-works/index.html').includes('data-storyline'), 'walkthrough still paginated');
-  assert(!readDist('how-it-works/index.html').includes('data-walk-next'), 'next required');
-  assert(html.includes('data-gaze'), 'hero missing gaze');
+check('walkthrough has eight continuous steps with one identity', () => {
+  const html = main('how-it-works/index.html');
+  assert(html.includes('data-identity') && html.includes('Asha Rao'), 'no employee identity');
+  assert((html.match(/data-walk-step=/g) ?? []).length === 8, 'expected eight steps');
+  assert(!/Java developer|data-walk-next|id="gates"/.test(html), 'duplicate or conflicting journey');
 });
 
-check('monthly comparison covers one through fifty employees', () => {
-  for(const file of ['index.html','pricing/index.html']){
-    const html=readDist(file);
-    assert(/type="range"[^>]*min="1"[^>]*max="50"/.test(html), `calculator missing on ${file}`);
-    assert(html.includes('₹7,000') && html.includes('₹17,000'), '20 employee example missing');
+check('pricing shows both rates, savings and commercial conditions', () => {
+  const html = main('pricing/index.html');
+  assert(/type="range"[^>]*min="1"[^>]*max="50"/.test(html), 'calculator range');
+  for (const label of ['₹10,000','₹850 per employee','up to 50 employees','₹7,000','₹17,000','18% GST','14-day free trial','Annual billing','every module and every role']) {
+    assert(html.split(label).length === 2, `expected one ${label}`);
   }
 });
 
@@ -251,15 +254,19 @@ check('all updates readable on arrival', () => {
   assert(!readDist('updates/index.html').includes('<details class="whats-new-item"'), 'updates still collapsed');
 });
 
-check('platform hub lists the thread map, four families and differentiators', () => {
-  const html = readDist('platform/index.html');
-  for (const family of ['Recruit', 'Deploy', 'Pay &amp; comply', 'Run &amp; grow']) {
-    assert(html.includes(family), `platform hub missing family ${family}`);
+check('directory lists all twelve modules by family', () => {
+  const html = main('platform/index.html');
+  assert((html.match(/class="family-modules"/g) ?? []).length === 4, 'missing family');
+  let count = 0;
+  for (const slug of ['recruit','deploy','pay-and-comply','run-and-grow']) {
+    const product = main(`platform/${slug}/index.html`);
+    assert(product.split('Illustrative interface').length === 2, `expected one disclosure on ${slug}`);
+    for (const [,name] of product.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)) {
+      assert(html.includes(name), `directory missing ${name}`);
+      count++;
+    }
   }
-  assert(html.includes('Why one login is enough.'), 'differentiators heading missing');
-  assert(html.includes('One database, not five tools.'), 'differentiator copy missing');
-  assert(html.includes('class="thread-map"'), 'thread map missing');
-  assert((html.match(/data-thread-map-stage=/g) ?? []).length === 8, 'thread map should have 8 stages');
+  assert(count === 12, `expected 12 modules, got ${count}`);
 });
 
 check('recruit page has 3 module blocks and its anchors', () => {
@@ -272,17 +279,17 @@ check('recruit page has 3 module blocks and its anchors', () => {
     assert(html.includes(name), `missing module name ${name}`);
   }
   assert(html.includes('Illustrative interface'), 'mockup caption missing');
-  assert((html.match(/Illustrative interface/g) ?? []).length >= 3, 'every recruit mockup needs the caption');
+
 });
 
-check('deploy page has 2 module blocks, the 22 → 21 cycle and exit/F&F', () => {
+check('deploy page has 2 module blocks, onboarding and exit/F&F', () => {
   const html = readDist('platform/deploy/index.html');
   assert((html.match(/data-module=/g) ?? []).length === 2, 'deploy should have 2 modules');
   assert(html.includes('id="contract-staffing"'), 'missing contract-staffing anchor');
   assert(html.includes('id="workforce-hrms"'), 'missing workforce-hrms anchor');
-  assert(html.includes('22 → 21'), '22 → 21 cycle missing');
+  assert(html.includes('Aadhaar') && html.includes('within 2 days'), 'documents or settlement deadline missing');
   assert(html.includes('Exit record') && html.includes('Escalation'), 'exit and F&F flow missing');
-  assert((html.match(/Illustrative interface/g) ?? []).length >= 2, 'deploy mockups need the caption');
+
 });
 
 check('pay and comply page has 2 module blocks, statutory items and both gates', () => {
@@ -290,12 +297,12 @@ check('pay and comply page has 2 module blocks, statutory items and both gates',
   assert((html.match(/data-module=/g) ?? []).length === 2, 'pay-and-comply should have 2 modules');
   assert(html.includes('id="payroll-compliance"'), 'missing payroll-compliance anchor');
   assert(html.includes('id="billing-receivables"'), 'missing billing-receivables anchor');
-  for (const label of ['PF', 'ESIC', 'Professional tax', 'TDS', 'Gratuity', 'Insurance', 'Minimum wages', '18% GST']) {
+  for (const label of ['PF', 'ESIC', 'professional tax', 'TDS', 'gratuity', 'insurance', 'minimum wages', '18% GST']) {
     assert(html.includes(label), `missing statutory item ${label}`);
   }
-  assert(html.includes('No payroll without HQ-approved attendance'), 'payroll gate missing');
-  assert(html.includes('No salary before the client pays'), 'disbursement gate missing');
-  assert((html.match(/Illustrative interface/g) ?? []).length >= 2, 'pay and comply mockups need the caption');
+  assert(html.includes('Payroll stays blocked until HQ HR approves attendance'), 'payroll gate missing');
+  assert(html.includes('Client pays, then salary is released'), 'disbursement gate missing');
+
 });
 
 check('run and grow page has 5 module blocks and the command view', () => {
@@ -308,96 +315,37 @@ check('run and grow page has 5 module blocks and the command view', () => {
     assert(html.includes(name), `missing module name ${name}`);
   }
   assert(html.includes('command-view'), 'command view missing');
-  assert((html.match(/Illustrative interface/g) ?? []).length >= 5, 'run and grow mockups need the caption');
+
 });
 
-check('how it works page has the 8 steps, gates, easy points and 8 roles', () => {
-  const html = readDist('how-it-works/index.html');
-  assert(html.includes('Follow one candidate.'), 'how it works headline missing');
-  assert((html.match(/data-walk-step=/g) ?? []).length === 8, 'expected 8 walkthrough steps');
-  assert(html.includes('id="gates"'), 'gates anchor missing');
-  assert(html.includes('No payroll without HQ-approved attendance'), 'gates missing');
-  assert((html.match(/data-role-description/g) ?? []).length === 8, 'expected 8 readable role descriptions');
-  for (const point of [
-    'One login for every role.',
-    'Duplicate-proof: one candidate, one employee record.',
-    'Every change is logged: who, when, what changed.',
-  ]) {
-    assert(html.includes(point), `easy point missing: ${point}`);
-  }
+check('solutions address different decisions', () => {
+  const agency = main('solutions/staffing-agencies/index.html');
+  const company = main('solutions/companies/index.html');
+  assert(agency.includes('guarantee') && agency.includes('#billing-receivables'), 'agency terms missing');
+  assert(company.includes('shift') && company.includes('#manpower-budget'), 'company planning missing');
+  assert(!company.includes('placement fee') && !agency.includes('#manpower-budget'), 'audiences overlap');
 });
 
-check('staffing agencies page has the agency pitch at full depth', () => {
-  const html = readDist('solutions/staffing-agencies/index.html');
-  assert(html.includes('For staffing agencies.'), 'agencies headline missing');
-  assert(html.includes('Run your whole staffing business from one login.'), 'original agency line missing');
-  for (const family of ['Recruit', 'Deploy', 'Pay &amp; comply', 'Run &amp; grow']) {
-    assert(html.includes(family), `agencies page missing family ${family}`);
-  }
-  assert(html.includes('22 → 21'), 'monthly cycle missing');
-  for (const role of ['Recruitment Team', 'Agency HR', 'HR – Head Office', 'Operations Team', 'Finance Team', 'Management / CHRO']) {
-    assert(html.includes(role), `agencies page missing role ${role}`);
-  }
-  assert(html.includes('Why it is different and what you control.'), 'controls heading missing');
-  assert(html.includes(`${BASE}solutions/companies/`), 'cross-link to companies missing');
-});
-
-check('companies page has the company pitch at equal depth', () => {
-  const html = readDist('solutions/companies/index.html');
-  assert(html.includes('For companies.'), 'companies headline missing');
-  for (const step of ['Hire', 'Offer', 'Onboard and verify', 'Deploy:', 'Attendance:', 'Payroll and payslip', 'Reports', 'Exit and F&amp;F']) {
-    assert(html.includes(step), `companies lifecycle missing ${step}`);
-  }
-  for (const role of ['HR – Head Office', 'Recruitment Team', 'Operations Team', 'Finance Team', 'Management / CHRO', 'Deployed Employee']) {
-    assert(html.includes(role), `companies page missing role ${role}`);
-  }
-  assert(html.includes('What your employees see.'), 'employee portal section missing');
-  assert(html.includes('no app download'), 'employee portal note missing');
-  assert(html.includes('Why it is different and what you control.'), 'controls heading missing');
-  assert(html.includes(`${BASE}solutions/staffing-agencies/`), 'cross-link to agencies missing');
-});
-
-check('pricing page has both plans, the notes and the pricing FAQ', () => {
-  const html = readDist('pricing/index.html');
-  for (const text of [
-    '₹10,000',
-    '₹850',
-    'Up to 50 employees on payroll',
-    'Prices exclude 18% GST.',
-    'Start with a 14-day free trial.',
-    'Annual billing comes at a discount.',
-    'How is OneHRDesk priced?',
-  ]) {
-    assert(html.includes(text), `pricing page missing: ${text}`);
-  }
-  assert(html.includes(`${BASE}contact/#faq`), 'link to the contact FAQ missing');
-});
-
-check('about page keeps its content and uses the page chrome', () => {
-  const html = readDist('about/index.html');
-  assert(html.includes('class="breadcrumbs"'), 'about breadcrumbs missing');
-  assert(html.includes('The operating system for recruitment &amp; staffing agencies.'), 'about headline missing');
-  for (const text of [
-    'One thread, no re-entry.',
-    'White-label: your logo, your colours, your domain.',
-    'Audit everything that moves money or attendance.',
-    'Prototype',
-    'Scale',
-    'Not a job board.',
-    'Not biometric hardware.',
-  ]) {
-    assert(html.includes(text), `about page missing: ${text}`);
+check('about covers purpose, roadmap and scope', () => {
+  const html = main('about/index.html');
+  for (const label of ['Why we built', 'Design principles', 'Prototype', 'Scale', 'Biometric hardware']) {
+    assert(html.includes(label), `missing ${label}`);
   }
 });
 
-check('contact page keeps the demo form and the organisation wording', () => {
-  const html = readDist('contact/index.html');
+check('contact keeps the demo form and administration covers data separation', () => {
+  const html = main('contact/index.html');
   for (const id of ['contact-form', 'name', 'email', 'company', 'phone', 'topic', 'message', 'name-error', 'email-error', 'message-error', 'form-success']) {
     assert(html.includes(`id="${id}"`), `contact form missing id ${id}`);
   }
-  assert(html.includes('id="faq"'), 'contact FAQ anchor missing');
-  assert(html.includes('Every record is scoped to your organisation, with role-based access and an immutable audit log.'), 'organisation wording missing');
-  assert(!html.includes('scoped to your agency'), 'old agency wording still on contact');
+  assert(html.includes('This form is a demo'), 'missing demo notice');
+  const admin = main('platform/run-and-grow/index.html');
+  for (const role of ['Recruitment', 'Agency HR', 'Head Office HR', 'Operations', 'Finance', 'Management', 'Employees', 'Clients']) {
+    assert(admin.includes(role), `missing role ${role}`);
+  }
+  for (const label of ['records stay separate', 'immutable audit log', 'No app download', 'access by role']) {
+    assert(admin.includes(label), `missing ${label}`);
+  }
 });
 
 check('contact form strings are still in the built site', () => {

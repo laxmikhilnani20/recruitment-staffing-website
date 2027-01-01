@@ -1,60 +1,16 @@
 ---
 import MonthlyChart from './MonthlyChart.astro';
 const charts = [
-  {label:'Attendance',values:[86,92,88,94,89,95,97],unit:'% present'},
+  {label:'Staff present',values:[86,92,88,94,89,95,97],unit:'% present'},
   {label:'Attrition',values:[56,44,42,48,34,25,19],unit:'departures'},
   {label:'Manpower budget',values:[44,51,58,65,72,76,84],unit:'% allocated'},
 ];
 const views = [
-  {
-    label: 'Portals',
-    items: [
-      'Employee self-service (mobile-first)',
-      'Candidate portal',
-      'Client portal',
-      'Agency / partner portal',
-    ],
-  },
-  {
-    label: 'Analytics & MIS',
-    items: [
-      'Daily MIS',
-      'Month-end MIS',
-      'Attendance & leave MIS',
-      'Compliance MIS',
-      'Finance MIS',
-      'CHRO dashboard',
-    ],
-  },
-  {
-    label: 'Attrition data',
-    items: [
-      'By client, site, agency, role, tenure',
-      'Voluntary vs involuntary',
-      'Early attrition: first 90 days',
-      'Exit reasons and cost',
-      'Guarantee-period replacements',
-    ],
-  },
-  {
-    label: 'Manpower budget',
-    items: [
-      'People plan by month, client, site',
-      'Approved headcount, planned hires and exits',
-      'Salary and statutory cost, expected revenue, true margin',
-      'Actual payroll and billing beside the budget',
-    ],
-  },
-  {
-    label: 'White-label & admin',
-    items: [
-      'Your logo, colours and domain',
-      'Users and roles',
-      'Masters',
-      'Audit log',
-      'Import and export',
-    ],
-  },
+  {label:'Access', items:['Asha • Employee', 'Pune • Day shift', 'Leave balance • 8 days']},
+  {label:'Attendance', items:[]},
+  {label:'Departures', items:[]},
+  {label:'Allocation', items:[]},
+  {label:'Activity', items:['09:15 • Roster imported', '10:30 • Manager access granted']},
 ];
 ---
 
@@ -84,13 +40,12 @@ const views = [
           data-command-panel={index}
           data-active={index === 0 ? 'true' : undefined}
         >
-          <p class="command-panel-title">{view.label}</p>
           {charts[index-1] && <MonthlyChart {...charts[index-1]} />}
-          <ul class="command-list" role="list">
+          {view.items.length > 0 && <ul class="command-list" role="list">
             {view.items.map((item) => (
               <li>{item}</li>
             ))}
-          </ul>
+          </ul>}
         </div>
       ))
     }

@@ -2,7 +2,6 @@
 import Icon from './Icon.astro';
 import PlacementBoard from './PlacementBoard.astro';
 
-const stages = ['Requirement', 'Candidate', 'Placement'];
 const checklist = [
   'Updated CV',
   'Agreed salary',
@@ -16,20 +15,8 @@ const checklist = [
 
 <figure class="recruit-visual">
   <PlacementBoard />
-  <ol class="recruit-flow" role="list">
-    {
-      stages.map((stage,i) => (
-        <li class="recruit-stage" data-reveal style={`--i:${i*2}`}>
-          <Icon name={['briefcase','users','badge-check'][i]} size={28} />
-          <span class="recruit-stage-name">{stage}</span>
-          <span>{['Service engineer · Pune','Asha Rao · Shortlisted','Offer accepted'][i]}</span>
-        </li>
-      ))
-    }
-  </ol>
-
   <div class="recruit-gate">
-    <p class="recruit-gate-title">Submission gate checklist</p>
+    <p class="recruit-gate-title">Required before submitting a CV</p>
     <ul class="recruit-checklist" role="list">
       {
         checklist.map((item) => (
@@ -52,50 +39,6 @@ const checklist = [
     margin: 0 0 clamp(8px, 2vw, 16px);
     padding-top: clamp(20px, 3vw, 28px);
     border-top: 1px solid var(--border);
-  }
-
-  .recruit-flow {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .recruit-stage {
-    color:var(--teal);
-    position: relative;
-    min-width: 0;
-    padding: 18px 20px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--surface);
-  }
-
-  .recruit-stage + .recruit-stage::before {
-    content: '';
-    position: absolute;
-    top: -24px;
-    left: 24px;
-    width: 2px;
-    height: 24px;
-    background: var(--accent);
-  }
-
-  .recruit-stage-name {
-    margin:16px 0 4px;
-    display: block;
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--ink);
-    overflow-wrap: break-word;
-  }
-  @media(prefers-reduced-motion:no-preference){
-    :global(.js) .recruit-stage:not(.is-visible) {transform:translateX(-14px)}
-    .recruit-stage.is-visible::before {animation:thread-draw var(--dur-long) var(--ease);transform-origin:left}
   }
 
   .recruit-gate {
@@ -144,18 +87,4 @@ const checklist = [
     color: var(--muted);
   }
 
-  @media (min-width: 720px) {
-    .recruit-flow {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .recruit-stage + .recruit-stage::before {
-      top: 50%;
-      left: -21px;
-      width: 21px;
-      height: 2px;
-      transform: translateY(-50%);
-    }
-  }
 </style>

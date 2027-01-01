@@ -1,17 +1,15 @@
 ---
 import Icon from './Icon.astro';
-import ModuleMockup from './ModuleMockup.astro';
 import type { ModuleExtra } from '../data/platform';
 
 interface Props {
   name: string;
   anchor: string;
   icon: string;
-  detail: string;
   extra: ModuleExtra;
 }
 
-const { name, anchor, icon, detail, extra } = Astro.props;
+const { name, anchor, icon, extra } = Astro.props;
 ---
 
 <article class="module-block" id={anchor} data-module={anchor}>
@@ -19,104 +17,16 @@ const { name, anchor, icon, detail, extra } = Astro.props;
     <span class="module-icon" aria-hidden="true"><Icon name={icon} size={22} /></span>
     <h2>{name}</h2>
   </header>
-  <p class="module-detail">{detail}</p>
-  <h3 class="module-inside-title">Inside</h3>
   <ul class="module-inside" role="list">
     {extra.inside.map((item) => <li>{item}</li>)}
   </ul>
-  <p class="module-roles"><strong>Who uses it:</strong> {extra.roles.join(', ')}</p>
-  {extra.rule && <p class="module-rule"><strong>Rule:</strong> {extra.rule}</p>}
-  <ModuleMockup title={extra.mockup.title} fields={extra.mockup.fields} status={extra.mockup.status} />
 </article>
-
 <style>
-  .module-block {
-    padding-block: clamp(28px, 4vw, 44px);
-    border-top: 1px solid var(--border);
-    min-width: 0;
-  }
-
-  .module-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .module-icon {
-    display: inline-flex;
-    flex: none;
-    color: var(--teal);
-  }
-
-  .module-head h2 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    font-weight: 600;
-    line-height: 1.15;
-    color: var(--ink);
-    overflow-wrap: break-word;
-  }
-
-  .module-detail {
-    margin: 12px 0 0;
-    max-width: 68ch;
-    color: var(--text);
-    overflow-wrap: break-word;
-  }
-
-  /* Keeps the small label look now that this is an h3 and picks up the display heading base. */
-  .module-inside-title {
-    margin: 20px 0 8px;
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    line-height: 1.65;
-    letter-spacing: normal;
-    color: var(--teal);
-  }
-
-  .module-inside {
-    display: grid;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .module-inside li {
-    position: relative;
-    padding-left: 18px;
-    color: var(--text);
-    overflow-wrap: break-word;
-  }
-
-  .module-inside li::before {
-    content: '';
-    position: absolute;
-    top: 0.62em;
-    left: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .module-roles,
-  .module-rule {
-    margin: 16px 0 0;
-    font-size: var(--text-sm);
-    color: var(--text);
-    overflow-wrap: break-word;
-  }
-
-  .module-rule {
-    padding-left: 12px;
-    border-left: 2px solid var(--accent);
-  }
-
-  .module-roles strong,
-  .module-rule strong {
-    color: var(--ink);
-  }
+  article {padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--border);display:grid;gap:24px}
+  header {display:flex;gap:14px;align-items:baseline;color:var(--ink)}
+  h2 {font-size:var(--text-2xl)}
+  ul {max-width:68ch;margin:0;padding-left:20px}
+  li::marker {color:var(--teal)}
+  li+li {margin-top:12px}
+  @media(min-width:850px){article{grid-template-columns:1fr 1.65fr}}
 </style>

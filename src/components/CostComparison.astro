@@ -10,8 +10,8 @@ const count=20;
     <small>Monthly estimates exclude 18% GST.</small>
   </div>
   <div class="totals">
-    <div>Flat <b>{rupees(flat)}</b></div>
-    <div>Per employee <b data-total>{rupees(rate*count)}</b></div>
+    <div><span>Flat · up to {limit} employees</span> <b>{rupees(flat)}</b></div>
+    <div><span>{rupees(rate)} per employee</span> <b data-total>{rupees(rate*count)}</b></div>
     <output for="employees">Flat saves {rupees(rate*count-flat)} a month.</output>
   </div>
 </div>
@@ -22,7 +22,7 @@ const count=20;
       const input=box.querySelector('input')!;
       if(!input.disabled) return;
       input.disabled=false;
-      const plans=box.parentElement!.querySelectorAll<HTMLElement>('.pricing-card,.price-plan');
+      const plans=box.querySelectorAll<HTMLElement>('.totals div');
       const update=()=>{
         const n=input.valueAsNumber;
         const total=n*rate;
@@ -53,6 +53,6 @@ const count=20;
   .totals div::after {content:'';position:absolute;bottom:0;left:0;width:100%;height:4px;background:var(--accent);transform-origin:left;transform:scaleX(var(--flat-width,.588));transition:transform var(--dur-micro) var(--ease)}
   .totals div+div::after {transform:scaleX(var(--total-width,1))}
   output {color:var(--accent-soft);font-weight:600;display:block;min-height:1.65em}
-  :global(.pricing-card[data-best]),:global(.price-plan[data-best]) {box-shadow:inset 0 3px var(--accent)}
+  .totals [data-best] b {color:var(--accent-soft)}
   @media(min-width:780px){.compare {grid-template-columns:1fr 1fr}}
 </style>

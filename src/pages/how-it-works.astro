@@ -1,24 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import SectionHeader from '../components/SectionHeader.astro';
 import Walkthrough from '../components/Walkthrough.astro';
-import GateFlow from '../components/GateFlow.astro';
-import RoleSwitcher from '../components/RoleSwitcher.astro';
-import Icon from '../components/Icon.astro';
-import NextUp from '../components/NextUp.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { easyPoints, roles } from '../data/home';
 import { withBase } from '../data/site';
 ---
 
 <BaseLayout
   title="How it works"
-  description="Follow one candidate through OneHRDesk in eight steps, from a client requirement to the margin on the invoice."
+  description="Follow one candidate through OneHRDesk in eight steps, from a client requirement to her first salary."
 >
   <PageHero
-    title="Follow one candidate."
-    lede="From a client requirement to the margin on the invoice, in eight steps."
+    title="Meet Asha Rao."
+    lede="See how a service engineer gets from her application to her first payslip."
     breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'How it works' }]}
   />
 
@@ -28,88 +21,5 @@ import { withBase } from '../data/site';
     </div>
   </section>
 
-  <section id="gates" class="section">
-    <div class="container">
-      <SectionHeader heading="The rules we never break." lede="Three gates the system enforces, not advises." />
-      <GateFlow />
-    </div>
-  </section>
-
-  <section id="easy" class="section section-sand">
-    <div class="container">
-      <SectionHeader heading="Built to be easy." />
-      <ul class="easy-list" role="list">
-        {
-          easyPoints.map((point, index) => (
-            <li data-reveal style={`--i: ${index}`}>
-              <span class="easy-check" aria-hidden="true">
-                <Icon name="check" size={18} />
-              </span>
-              <span>{point}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section id="who" class="section">
-    <div class="container">
-      <SectionHeader heading="Who uses it." />
-      <RoleSwitcher roles={roles} />
-    </div>
-  </section>
-
-  <NextUp
-    links={[
-      {
-        label: 'For staffing agencies',
-        href: withBase('/solutions/staffing-agencies/'),
-        note: 'Hire, deploy, pay and bill.',
-      },
-      {
-        label: 'For companies',
-        href: withBase('/solutions/companies/'),
-        note: 'Onboard and manage your workforce.',
-      },
-      { label: 'Pricing', href: withBase('/pricing/'), note: 'Two ways to pay.' },
-    ]}
-  />
-
-  <CtaBand />
+  <div class="container onward"><a class="btn btn-secondary" href={withBase('/pricing/')}>View pricing →</a></div>
 </BaseLayout>
-
-<style>
-  .easy-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px 36px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .easy-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    font-size: var(--text-base);
-    font-weight: 500;
-    line-height: 1.5;
-    color: var(--ink);
-    overflow-wrap: break-word;
-  }
-
-  .easy-check {
-    display: inline-flex;
-    flex: none;
-    margin-top: 2px;
-    color: var(--teal);
-  }
-
-  @media (min-width: 720px) {
-    .easy-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-</style>

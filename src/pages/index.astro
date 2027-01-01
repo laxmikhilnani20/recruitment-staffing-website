@@ -2,13 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import WorkforceArt from '../components/WorkforceArt.astro';
-import CostComparison from '../components/CostComparison.astro';
 import Motif from '../components/Motif.astro';
-import ThreadStory from '../components/ThreadStory.astro';
-import GateFlow from '../components/GateFlow.astro';
 import FamilyRows from '../components/FamilyRows.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { pricingNotes, pricingPlans } from '../data/pricing';
+import RecordPreview from '../components/RecordPreview.astro';
 import { site, withBase } from '../data/site';
 ---
 
@@ -17,10 +14,10 @@ import { site, withBase } from '../data/site';
     <div class="container opening">
     <div class="hero-enter">
       <h1>Run your whole workforce from one login.</h1>
-      <p class="hero-lede">Hiring, onboarding, deployment, attendance, payroll, compliance and billing in one place, under your own brand.</p>
+      <p class="hero-lede">From the first hire to the final invoice, under your own brand.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href={withBase('/contact/')}>Get in touch</a>
-        <a class="btn btn-secondary" href={withBase('/platform/')}>Explore the platform</a>
+        <a class="btn btn-primary" href={withBase('/how-it-works/')}>How it works</a>
+        <a class="btn btn-secondary" href={withBase('/platform/')}>All modules</a>
       </div>
     </div>
     <WorkforceArt />
@@ -39,7 +36,7 @@ import { site, withBase } from '../data/site';
           <Motif kind="staffing-agencies" />
           <span class="door-body">
             <span class="door-title">Staffing agencies</span>
-            <span class="door-line">Hire, deploy, pay and bill from one thread.</span>
+            <span class="door-line">For teams staffing client sites.</span>
           </span>
           <span class="door-arrow" aria-hidden="true">→</span>
         </a>
@@ -52,7 +49,7 @@ import { site, withBase } from '../data/site';
           <Motif kind="companies" />
           <span class="door-body">
             <span class="door-title">Companies</span>
-            <span class="door-line">Onboard, manage and pay your whole workforce.</span>
+            <span class="door-line">For in-house HR teams.</span>
           </span>
           <span class="door-arrow" aria-hidden="true">→</span>
         </a>
@@ -60,61 +57,17 @@ import { site, withBase } from '../data/site';
     </div>
   </section>
 
-  <section id="what-is-it" class="section">
+  <section class="section section-mist">
     <div class="container">
-      <SectionHeader
-        heading="One record, from requirement to margin."
-        lede="One platform that runs a recruitment and staffing agency end to end: from the client’s requirement to the margin on the invoice. Recruitment, deployment, attendance, payroll, compliance, billing and reporting, under your own brand."
-      />
-      <ThreadStory />
-      <div class="thread-actions">
-        <a class="btn btn-secondary" href={withBase('/how-it-works/')}>See the whole journey</a>
-      </div>
+      <SectionHeader heading="Follow Asha’s first month." />
+      <RecordPreview />
     </div>
   </section>
 
-  <section id="rules" class="section">
+  <section class="section">
     <div class="container">
-      <SectionHeader
-        heading="The rules we never break."
-        lede="Three gates the system enforces, not advises."
-      />
-      <GateFlow />
-    </div>
-  </section>
-
-  <section id="whats-inside" class="section section-mist">
-    <div class="container">
-      <SectionHeader
-        heading="Twelve modules, one login."
-        lede="Four families, twelve modules. Open any family to see what it does."
-      />
-      <FamilyRows />
-    </div>
-  </section>
-
-  <section id="pricing" class="section section-sand">
-    <div class="container">
-      <SectionHeader heading="Pricing." lede="Two ways to pay. Every module included." />
-      <CostComparison />
-      <ul class="price-plans" role="list">
-        {
-          pricingPlans.map((plan, index) => (
-            <li class="price-plan" data-reveal style={`--i: ${index}`}>
-              <strong>{plan.name}</strong>
-              <p class="price-value">{plan.price}</p>
-              <p class="price-unit">{plan.unit}</p>
-              <p class="price-fit">{plan.fit}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <ul class="price-notes" role="list">
-        {pricingNotes.map((note) => <li>{note}</li>)}
-      </ul>
-      <div class="price-actions">
-        <a class="btn btn-secondary" href={withBase('/pricing/')}>See pricing</a>
-      </div>
+      <SectionHeader heading="Explore the platform." />
+      <FamilyRows compact />
     </div>
   </section>
 
@@ -222,87 +175,4 @@ import { site, withBase } from '../data/site';
   }
 
   /* Pricing preview */
-  .price-plans {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .price-plan {
-    min-width: 0;
-    padding-block: clamp(20px, 3vw, 28px);
-    border-top: 1px solid var(--border);
-  }
-
-  .price-value {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--text-3xl);
-    font-weight: 600;
-    line-height: 1.05;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .price-unit {
-    margin: 8px 0 0;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--muted);
-  }
-
-  .price-fit {
-    margin: 12px 0 0;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .price-notes {
-    display: grid;
-    gap: 8px;
-    margin: 24px 0 0;
-    padding: 0;
-    list-style: none;
-    font-size: var(--text-sm);
-    color: var(--muted);
-  }
-
-  .price-notes li {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-  }
-
-  .price-notes li::before {
-    content: '';
-    flex: none;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .thread-actions,
-  .price-actions {
-    margin-top: 28px;
-  }
-
-  /* Tinted bands use --text, not --muted, for secondary copy (spec 12.1). */
-  #whats-inside :global(.section-header .lede),
-  #whats-inside :global(.family-modules),
-  #pricing :global(.section-header .lede),
-  #pricing .price-unit,
-  #pricing .price-notes {
-    color: var(--text);
-  }
-
-  @media (min-width: 720px) {
-    .price-plans {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: clamp(24px, 4vw, 48px);
-    }
-  }
 </style>

@@ -29,12 +29,6 @@ const sites=[
         info.children[0].textContent=pin.dataset.person!;
         info.children[1].textContent=`${pin.textContent} · ${pin.dataset.shift}`;
         info.children[2].textContent=`✓ Checked in at ${pin.dataset.time}`;
-        const assignment=document.querySelectorAll('.assignment span');
-        if(assignment.length===4){
-          assignment[0].textContent=pin.dataset.person!;
-          assignment[2].textContent=pin.textContent;
-          assignment[3].textContent=pin.dataset.shift!;
-        }
       };
       pin.addEventListener('click',select);
       pin.addEventListener('focus',select);

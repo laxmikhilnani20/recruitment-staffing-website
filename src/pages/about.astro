@@ -2,10 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import NextUp from '../components/NextUp.astro';
-import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import { pillars, principles, roadmap, neverList } from '../data/about';
+import { principles, roadmap, neverList } from '../data/about';
 import { withBase } from '../data/site';
 ---
 
@@ -14,41 +12,14 @@ import { withBase } from '../data/site';
   description="Why we’re building the operating system for recruitment and staffing agencies."
 >
   <PageHero
-    title="The operating system for recruitment & staffing agencies."
-    lede="One login, one database, one bill."
+    title="Why we built OneHRDesk."
+    lede="When recruiters and payroll teams keep separate spreadsheets, a change in salary can get lost between them. We built OneHRDesk so both teams can work from the same record."
     breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'About Us' }]}
   />
 
-  <section class="section quote-band">
+  <section class="section">
     <div class="container">
-      <blockquote class="quote" data-reveal>
-        A recruitment agency should be able to run its entire business from one login, under its own brand, without a spreadsheet in sight.
-      </blockquote>
-    </div>
-  </section>
-
-  <section id="platform" class="section">
-    <div class="container">
-      <SectionHeader
-        heading="One record, CV to margin."
-        lede="A candidate becomes an employee, gets deployed, marks attendance, gets a payslip, appears on an invoice and in the margin report. Nothing is re-typed."
-      />
-
-      <ul class="pillars" role="list">
-        {
-          pillars.map((pillar, index) => (
-            <li data-reveal style={`--i: ${index}`}>
-              {pillar}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section id="principles" class="section">
-    <div class="container">
-      <SectionHeader heading="The rules we build by." />
+      <SectionHeader heading="Design principles." />
 
       <ul class="principles" role="list">
         {
@@ -65,7 +36,7 @@ import { withBase } from '../data/site';
 
   <section id="roadmap" class="section">
     <div class="container">
-      <SectionHeader heading="From prototype to scale." />
+      <SectionHeader heading="Product roadmap." />
 
       <ol class="roadmap" role="list">
         {
@@ -81,7 +52,7 @@ import { withBase } from '../data/site';
 
   <section id="never" class="section">
     <div class="container">
-      <SectionHeader heading="What it will never be." />
+      <SectionHeader heading="Outside our scope." />
 
       <ul class="never-list" role="list">
         {
@@ -95,78 +66,9 @@ import { withBase } from '../data/site';
     </div>
   </section>
 
-  <NextUp links={[{ label: 'Platform overview', href: withBase('/platform/'), note: 'Twelve modules, one login.' }, { label: 'Updates', href: withBase('/updates/'), note: 'New in OneHRDesk.' }, { label: 'Contact', href: withBase('/contact/'), note: 'Questions, a demo or a partnership.' }]} />
-
-  <CtaBand />
 </BaseLayout>
 
 <style>
-  /* Quote band */
-  .quote-band {
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .quote {
-    margin: 0 auto;
-    text-align:center;
-    text-wrap:balance;
-    max-width: 34ch;
-    font-family: var(--font-display);
-    font-size: var(--text-hero);
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--paper);
-    overflow-wrap: break-word;
-  }
-  .quote::before {content:'“';display:block;font-size:2.2em;line-height:.7;color:var(--accent)}
-
-  /* What it is: the thread continues as a connected list */
-  .pillars {
-    position: relative;
-    margin: 0;
-    padding: 8px 0;
-    list-style: none;
-    border-block: 1px solid var(--border);
-  }
-
-  .pillars::before {
-    content: '';
-    position: absolute;
-    top: 28px;
-    bottom: 28px;
-    left: 7px;
-    width: 2px;
-    background: var(--teal);
-  }
-
-  .pillars li {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    padding-block: 16px;
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--ink);
-    overflow-wrap: break-word;
-  }
-
-  .pillars li::before {
-    content: '';
-    position: relative;
-    z-index: 1;
-    flex: none;
-    width: 16px;
-    height: 16px;
-    margin-top: 0.3em;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 4px var(--paper);
-  }
-
   /* How we build */
   .principles {
     display: grid;

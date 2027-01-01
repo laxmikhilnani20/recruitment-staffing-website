@@ -1,8 +1,6 @@
 /* Hallmark · genre: modern-minimal · theme: custom · posture: restrained · hero: stage · nav: minimal bar · footer: mast · shape: editorial thread · motion: one reveal + scroll thread · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E · fixed: muted-token contrast and 360px hero/ticker spacing checked in browser */
 /* Hallmark · dismissed 58 · the h1 and its one-sentence summary are the agreed product copy; actions clear the 1280x800 fold at 627px */
-/* Hallmark · dismissed 77 · Contact is a utility page: hero, form, FAQ and footer are its complete section set */
-/* Hallmark · dismissed 59 · Home is a product explainer with twelve sections; each section carries its own diagram, gate, role grid or walkthrough */
 
 /* ==========================================================================
    Design tokens
@@ -493,3 +491,4 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
+.onward {padding-bottom:clamp(40px,6vw,80px)}

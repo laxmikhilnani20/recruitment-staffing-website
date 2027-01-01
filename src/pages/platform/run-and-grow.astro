@@ -1,13 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import NextUp from '../../components/NextUp.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import RunGrowVisual from '../../components/RunGrowVisual.astro';
 import ModuleBlock from '../../components/ModuleBlock.astro';
-import ThreadSegment from '../../components/ThreadSegment.astro';
 import { moduleGroups } from '../../data/home';
-import { familyMeta, moduleExtras } from '../../data/platform';
+import { moduleExtras } from '../../data/platform';
 import { withBase } from '../../data/site';
 
 const runAndGrow = moduleGroups.find((group) => group.slug === 'run-and-grow')!;
@@ -27,10 +24,6 @@ const runAndGrow = moduleGroups.find((group) => group.slug === 'run-and-grow')!;
     ]}
   />
 
-  <div class="container">
-    <ThreadSegment stages={familyMeta['run-and-grow'].stages} />
-  </div>
-
   <section class="section">
     <div class="container">
       <RunGrowVisual />
@@ -40,7 +33,6 @@ const runAndGrow = moduleGroups.find((group) => group.slug === 'run-and-grow')!;
             name={module.name}
             anchor={module.anchor}
             icon={module.icon}
-            detail={module.detail}
             extra={moduleExtras[module.anchor]}
           />
         ))
@@ -48,17 +40,4 @@ const runAndGrow = moduleGroups.find((group) => group.slug === 'run-and-grow')!;
     </div>
   </section>
 
-  <NextUp
-    links={[
-      { label: 'How it works', href: withBase('/how-it-works/'), note: 'Follow one candidate in eight steps.' },
-      {
-        label: 'For staffing agencies',
-        href: withBase('/solutions/staffing-agencies/'),
-        note: 'Hire, deploy, pay and bill.',
-      },
-      { label: 'For companies', href: withBase('/solutions/companies/'), note: 'Onboard and manage your workforce.' },
-    ]}
-  />
-
-  <CtaBand />
 </BaseLayout>

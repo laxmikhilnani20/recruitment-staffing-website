@@ -1,15 +1,8 @@
-export const pillars = [
-  'One thread, no re-entry.',
-  'All in one: ATS, CRM, HRMS, payroll, compliance, billing.',
-  'White-label: your logo, your colours, your domain.',
-  'India-first: GST, PF, ESIC, PT, TDS, gratuity, insurance, minimum wages.',
-];
-
 export const principles = [
-  { text: 'Gates, not warnings.', icon: 'shield-check' },
-  { text: 'Duplicate-proof by design.', icon: 'copy' },
-  { text: 'Mobile-first for the deployed worker.', icon: 'smartphone' },
-  { text: 'Audit everything that moves money or attendance.', icon: 'history' },
+  { text: 'Stop incomplete submissions at the source.', icon: 'shield-check' },
+  { text: 'Ask for each detail once.', icon: 'copy' },
+  { text: 'Design for the phone a worker already owns.', icon: 'smartphone' },
+  { text: 'Make pay and attendance decisions traceable.', icon: 'history' },
 ];
 
 export const roadmap = [
@@ -23,10 +16,10 @@ export const roadmap = [
 ];
 
 export const neverList = [
-  'Not a job board.',
-  'Not your accountant.',
-  'Not a BGV or skill-testing vendor.',
-  'Not video calls.',
-  'Not a payment processor or lender.',
-  'Not biometric hardware.',
+  'Job boards',
+  'Accounting services',
+  'Conducting background checks or skills tests',
+  'Video calls',
+  'Payment processing and lending',
+  'Biometric hardware',
 ];

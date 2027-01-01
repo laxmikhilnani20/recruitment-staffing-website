@@ -10,12 +10,13 @@ interface Props {
 }
 
 const { title, lede, breadcrumbs } = Astro.props;
+const trail = breadcrumbs?.filter(item => item.href || item.label !== title.replace(/\.$/, ''));
 ---
 
 <section class="section hero page-hero">
   <div class="container spread">
     <div class="hero-enter">
-    {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+    {trail && trail.length > 0 && <Breadcrumbs items={trail} />}
     <h1>{title}</h1>
     {lede && <p class="hero-lede">{lede}</p>}
     <ThreadRule />
