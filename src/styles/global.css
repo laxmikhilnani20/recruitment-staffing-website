@@ -34,8 +34,6 @@
   --logo-orange: #D24A10;
   --logo-line: #C7A4F4;
   --logo-ink: #1D0B4E;
-  --logo-purple-soft: #EDE3FD;
-  --logo-orange-soft: #F8E0D3;
 
   /* Surfaces & depth */
   --paper-translucent: rgba(247, 244, 236, 0.86);
@@ -87,7 +85,7 @@ html {
 
 @media (max-width: 1023px) {
   html.menu-open {
-    overflow: hidden;
+    overflow-y: hidden;
   }
 }
 
@@ -157,8 +155,8 @@ textarea {
 }
 
 ::selection {
-  background: var(--logo-line);
-  color: var(--logo-ink);
+  background: var(--accent);
+  color: var(--ink-deep);
 }
 
 :focus-visible {

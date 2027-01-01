@@ -15,17 +15,17 @@ const steps = [
       </span>
     ))}
   </span>
-  <span class="action">See the full journey →</span>
+  <span class="action">See the full journey</span>
 </a>
 <style>
   .preview {display:block;background:var(--ink);color:var(--paper);border-radius:24px;padding:clamp(24px,5vw,64px) 12px;text-decoration:none;text-align:center}
   .route {display:grid;grid-template-columns:repeat(3,1fr);position:relative}
   .route::before {content:'';position:absolute;top:32px;inset-inline:16.66%;height:2px;background:var(--logo-line);transform-origin:left}
   .step {position:relative;display:grid;justify-items:center;align-content:start;gap:14px;font-size:clamp(14px,2vw,24px)}
-  .seal {display:grid;place-items:center;color:var(--paper);width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 5px var(--ink);transition:background-color var(--dur-short) var(--ease)}
-  .step[data-route-tone="purple"] .seal {background:var(--logo-purple)}
-  .step[data-route-tone="orange"] .seal {background:var(--logo-orange)}
-  .action {display:block;margin-top:32px;color:var(--logo-purple-light);text-decoration:underline;text-underline-offset:5px}
+  .seal {display:grid;place-items:center;background:var(--paper);color:var(--ink);width:64px;height:64px;border-radius:50%;transition:background-color var(--dur-short) var(--ease)}
+  .step[data-route-tone="purple"] .seal {color:var(--logo-purple)}
+  .step[data-route-tone="orange"] .seal {color:var(--logo-orange)}
+  .action {display:block;margin-top:32px;color:var(--accent-soft);text-decoration:underline;text-underline-offset:5px}
   @media(prefers-reduced-motion:no-preference){
     .preview:is(:hover,:focus-visible) .seal {animation:stamp var(--dur-long) var(--ease) var(--delay) both}
     @supports(animation-timeline:view()){
@@ -33,6 +33,6 @@ const steps = [
       .step {animation:rise-sm linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
     }
   }
-  @keyframes stamp {50%{transform:translateY(-8px);background:var(--logo-line);color:var(--logo-ink)}}
+  @keyframes stamp {50%{transform:translateY(-8px);background:var(--accent-soft);color:var(--ink)}}
   @keyframes trace {from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>

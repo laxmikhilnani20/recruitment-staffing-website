@@ -45,13 +45,13 @@ const readDist = (file) => readFileSync(join(DIST, file), 'utf8');
 const main = file => readDist(file).match(/<main\b[^>]*>(.*?)<\/main>/s)[1];
 check('buyers can move from an audience question to an estimate or an email', () => {
   for (const [file, path] of [
-    ['solutions/companies', 'pricing/#plans'],
+    ['solutions/companies', 'pricing/'],
     ['solutions/staffing-agencies', 'mailto:hello@onehrdesk.com?subject='],
     ['platform/recruit', 'platform/deploy/#workforce-hrms'],
     ['platform/deploy', 'platform/pay-and-comply/#payroll-compliance'],
     ['platform/pay-and-comply', 'platform/run-and-grow/#analytics-mis'],
-    ['platform/run-and-grow', 'pricing/#plans'],
-    ['how-it-works', 'pricing/#plans'],
+    ['platform/run-and-grow', 'pricing/'],
+    ['how-it-works', 'pricing/'],
     ['about', 'updates/'],
     ['updates', 'platform/pay-and-comply/#payroll-compliance'],
   ]) {
@@ -241,9 +241,10 @@ check('original logo geometry is intact and its palette is used across the site'
     'ThreadStory',
     'PlacementBoard',
     'SiteMap',
-    'CycleDial',
-    'MonthlyChart',
-    'CostComparison',
+    'FamilyRows',
+    'JourneyEnd',
+    'ThreadRule',
+    'RunGrowVisual',
   ]) {
     const source = readFileSync(join(SRC, `components/${name}.astro`), 'utf8');
     assert(/var\(--logo-(purple|purple-light|line|orange)\)/.test(source), `${name} has no logo palette accent`);

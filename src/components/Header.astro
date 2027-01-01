@@ -512,7 +512,7 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
     bottom: 4px;
     height: 2px;
     border-radius: var(--radius-pill);
-    background: var(--logo-purple);
+    background: var(--accent);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform var(--dur-long) var(--ease);
@@ -535,7 +535,7 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
   }
 
   .nav-link[aria-current='page'] {
-    color: var(--logo-ink);
+    color: var(--ink);
     font-weight: 600;
   }
 
@@ -671,9 +671,7 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
     margin: 0 0 4px;
     font-size: var(--text-sm);
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
+    color: var(--ink);
   }
 
   .mobile-sublist {

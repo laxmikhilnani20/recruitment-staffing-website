@@ -113,10 +113,13 @@ import { withBase } from '../data/site';
   .family-modules a {
     display: inline-block;
     padding-block: 6px;
-    color: var(--logo-purple);
+    color: var(--teal);
     text-decoration: underline;
+    text-decoration-color: var(--logo-line);
     text-underline-offset: .18em;
   }
+  .family-modules a:hover,
+  .family-modules a:focus-visible {color:var(--logo-purple)}
   @media (max-width: 560px) {
     .family-modules { padding-left: 0; }
   }

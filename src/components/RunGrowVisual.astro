@@ -106,14 +106,18 @@ const views = [
 
 <style>
   .command-link {
-    display: inline-block;
-    margin-top: 12px;
-    padding-block: 6px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
     font-size: var(--text-sm);
-    color: var(--logo-purple);
+    color: var(--teal);
     text-decoration: underline;
+    text-decoration-color: var(--logo-line);
     text-underline-offset: .18em;
   }
+  .command-link:hover,
+  .command-link:focus-visible {color:var(--logo-purple)}
   .command-panel :global(.chart) {margin-block:12px}
   @media(min-width:800px){
     .command-panel.has-list :global(.chart) {float:right;width:42%;margin:0 0 16px 32px}
@@ -169,14 +173,14 @@ const views = [
 
   @media (hover: hover) and (pointer: fine) {
     .command-tab:hover:not([aria-pressed='true']) {
-      border-color: var(--logo-purple);
+      border-color: var(--ink);
     }
   }
 
   .command-tab[aria-pressed='true'] {
-    background: var(--logo-purple);
-    border-color: var(--logo-purple);
-    color: var(--paper);
+    background: var(--accent);
+    border-color: var(--ink);
+    color: var(--ink-deep);
   }
 
   .command-panel {

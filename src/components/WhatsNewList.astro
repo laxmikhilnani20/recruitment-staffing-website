@@ -4,7 +4,7 @@ import {withBase} from '../data/site';
 ---
 <ul role="list">
   {whatsNew.map(item=><li class="whats-new-item">
-    <h2>{item.href ? <a href={withBase(item.href)}>{item.title} <span aria-hidden="true">→</span></a> : item.title}</h2>
+    <h2>{item.href ? <a href={withBase(item.href)}>{item.title}</a> : item.title}</h2>
     <p>{item.detail}</p>
   </li>)}
 </ul>
@@ -14,7 +14,7 @@ import {withBase} from '../data/site';
   li::before {content:'';position:absolute;top:30px;left:-8px;border-radius:50%;width:14px;height:14px;background:var(--accent)}
   h2 {font-size:var(--text-2xl);color:var(--ink)}
   a {display:inline-block;min-height:44px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--logo-line);text-underline-offset:.17em;text-decoration-thickness:2px}
-  a:hover,a:focus-visible,span {color:var(--logo-purple)}
+  a:hover,a:focus-visible {color:var(--logo-purple)}
   p {margin:0;color:var(--muted);max-width:62ch}
   @media(min-width:800px){li{grid-template-columns:35% 1fr}}
   @media(prefers-reduced-motion:no-preference){

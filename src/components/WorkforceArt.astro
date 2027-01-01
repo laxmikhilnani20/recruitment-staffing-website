@@ -42,7 +42,7 @@
     <circle cx="279" cy="186" r="14" stroke-width="1.6"/>
     <path d="M293 184L340 181" stroke-width="1.6"/>
   </g>
-  <circle cx="344" cy="207" r="6" fill="var(--logo-purple)"/>
+  <circle cx="344" cy="207" r="6" fill="var(--accent)"/>
   </g>
   <path fill="var(--accent)" d="M174 434L218 291Q229 254 293 239Q321 266 350 237Q414 248 431 319L465 434Z"/>
   <path fill="url(#weave)" d="M355 434L369 281Q406 265 421 315L465 434Z"/>
@@ -58,8 +58,8 @@
     <rect width="36" height="98" rx="5" fill="var(--teal)"/>
     <path stroke="var(--paper)" stroke-width="4" d="M8 15h20M8 28h14M8 41h18"/>
     <path stroke="var(--ink)" stroke-width="5" d="M48 16h52M48 28h35"/>
-    <path stroke="var(--logo-purple)" stroke-width="5" d="M47 81l23-20 19 7 37-28"/>
-    <circle cx="126" cy="40" r="5" fill="var(--logo-orange)"/>
+    <path stroke="var(--accent)" stroke-width="5" d="M47 81l23-20 19 7 37-28"/>
+    <circle cx="126" cy="40" r="5" fill="var(--teal)"/>
   </g>
   </g>
   <rect x="124" y="421" width="230" height="13" rx="6" fill="var(--ink-deep)"/>
@@ -67,9 +67,9 @@
   <!-- Record snapshots -->
   <g class="ticket first" transform="translate(21 112)">
     <rect width="183" height="76" rx="15" fill="white"/>
-    <circle cx="39" cy="38" r="24" fill="var(--logo-purple-soft)"/>
-    <circle cx="39" cy="32" r="8" fill="var(--logo-purple)"/>
-    <path fill="var(--logo-purple)" d="M25 51Q39 28 53 51Q39 63 25 51"/>
+    <circle cx="39" cy="38" r="24" fill="var(--accent-soft)"/>
+    <circle cx="39" cy="32" r="8" fill="var(--ink)"/>
+    <path fill="var(--ink)" d="M25 51Q39 28 53 51Q39 63 25 51"/>
     <text x="76" y="33">Candidate</text>
     <text class="peek-value" x="76" y="33">Asha Rao</text>
     <path stroke="var(--teal-soft)" stroke-width="6" stroke-linecap="round" d="M78 48h66"/>
@@ -88,7 +88,7 @@
     <text x="19" y="36">Payroll</text>
     <text class="peek-value" x="19" y="36">₹33,000</text>
     <path stroke="var(--teal-soft)" stroke-linecap="round" stroke-width="6" d="M23 54h48"/>
-    {[26,40,32,54].map((h,i)=><rect x={101+i*18} y={66-h} width="11" height={h} rx="4" fill={i===3?'var(--logo-orange)':'var(--teal)'}/>)}
+    {[26,40,32,54].map((h,i)=><rect x={101+i*18} y={66-h} width="11" height={h} rx="4" fill={i===3?'var(--accent)':'var(--teal)'}/>)}
   </g>
 </svg>
 <script>
@@ -138,8 +138,8 @@
   .screen {opacity:0}
   .ticket,.computer {cursor:crosshair}
   .strand {stroke:var(--accent)}
-  .pulse {stroke:var(--logo-ink);opacity:0}
-  .workforce.is-thread-ping .pulse {stroke:color-mix(in srgb,var(--logo-orange) 55%,black);opacity:1;stroke-dasharray:.12 1}
+  .pulse {stroke:var(--teal);opacity:0}
+  .workforce.is-thread-ping .pulse {stroke:var(--logo-purple);opacity:1;stroke-dasharray:.12 1}
   @keyframes thread-ping {from{stroke-dashoffset:.12}to{stroke-dashoffset:-1}}
   .peek-value,.ticket:is(:hover,.peek) text:not(.peek-value) {opacity:0}
   .ticket:is(:hover,.peek) .peek-value {opacity:1}
