@@ -1,0 +1,49 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const { href, label, secondaryHref, secondaryLabel } = Astro.props;
+---
+
+<nav class="container journey-end" aria-label="Continue exploring">
+  <span class="thread" aria-hidden="true"></span>
+  <div class="links">
+    <a class="primary" href={href}>{label} <span aria-hidden="true">→</span></a>
+    {secondaryHref && secondaryLabel && <a class="secondary" href={secondaryHref}>{secondaryLabel}</a>}
+  </div>
+</nav>
+
+<style>
+  .journey-end {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: var(--section-pad);
+  }
+  .thread {
+    flex: 0 0 clamp(28px, 7vw, 84px);
+    position: relative;
+    align-self: flex-start;
+    margin-top: 1.35rem;
+    border-top: 2px solid var(--accent);
+  }
+  .thread::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--logo-orange);
+  }
+  .links { display: grid; justify-items: start; }
+  a { display: inline-block; padding-block: 8px; text-decoration: underline; text-underline-offset: .18em; }
+  a:focus-visible { outline: 2px solid var(--logo-purple); outline-offset: 3px; }
+  .primary { color: var(--logo-purple); font-weight: 600; font-size: var(--text-lg); }
+  .secondary { color: var(--muted); font-size: var(--text-sm); }
+</style>

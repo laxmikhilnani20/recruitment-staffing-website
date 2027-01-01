@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import DeployVisual from '../../components/DeployVisual.astro';
 import ModuleBlock from '../../components/ModuleBlock.astro';
+import JourneyEnd from '../../components/JourneyEnd.astro';
 import { moduleGroups } from '../../data/home';
 import { moduleExtras } from '../../data/platform';
 import { withBase } from '../../data/site';
@@ -40,5 +41,5 @@ const deploy = moduleGroups.find((group) => group.slug === 'deploy')!;
     </div>
   </section>
 
-  <div class="container onward"><a class="btn btn-secondary" href={withBase('/platform/pay-and-comply/')}>Explore payroll →</a></div>
+  <JourneyEnd href={withBase('/platform/pay-and-comply/#payroll-compliance')} label="Follow approved hours into payroll" />
 </BaseLayout>

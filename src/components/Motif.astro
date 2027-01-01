@@ -6,11 +6,11 @@ const note = ['updates','contact'].includes(kind);
 ---
 <svg data-artwork={kind} viewBox="0 0 200 140" fill="none" aria-hidden="true">
   <circle cx="100" cy="70" r="64" fill={money || people?'var(--accent-soft)':'var(--teal-soft)'}/>
-  <path class="loop" pathLength="1" stroke="var(--accent)" stroke-width="3" d="M2 103C47 146 202 34 168 22C137 12 168 114 198 61"/>
+  <path class="loop" pathLength="1" stroke="var(--logo-purple)" stroke-width="3" d="M2 103C47 146 202 34 168 22C137 12 168 114 198 61"/>
   {people ? (
     <g>
       {[0,2,1].map(i=><g transform={`translate(${57+i*43},${i===1?43:57})`}>
-        <path d="M-26 53V43a26 25 0 0 1 52 0V53Z" fill={['var(--teal)','var(--ink)','var(--accent)'][i]}/>
+        <path d="M-26 53V43a26 25 0 0 1 52 0V53Z" fill={['var(--teal)','var(--logo-purple)','var(--logo-orange)'][i]}/>
         <circle r="16" fill="var(--skin)"/>
         <path d="M-16 1a16 16 0 1 1 32 1Q3 0-3-8Q-8 1-16 1" fill="var(--ink-deep)"/>
       </g>)}
@@ -18,14 +18,14 @@ const note = ['updates','contact'].includes(kind);
   ) : kind==='companies' ? (
     <g>
       {[0,1,2].map(i=><g transform={`translate(${45+i*37},${[61,24,48][i]})`}>
-        <rect width="38" height={ [54,91,67][i]} fill={['var(--teal)','var(--ink)','var(--accent)'][i]}/>
+        <rect width="38" height={ [54,91,67][i]} fill={['var(--teal)','var(--logo-purple)','var(--logo-orange)'][i]}/>
         {Array.from({length:[3,5,4][i]},(_,j)=><path stroke="var(--paper)" stroke-width="6" d={`M8 ${13+j*13}h8m6 0h8`}/>)}
       </g>)}
     </g>
   ) : money ? (
     <g>
-      {[0,1,2,3].map(i=><rect x="40" y={96-i*15} rx="7" width="76" height="14" fill="var(--teal)" stroke="var(--paper)"/>)}
-      <circle cx="125" cy="76" r="38" fill="var(--accent)"/>
+      {[0,1,2,3].map(i=><rect x="40" y={96-i*15} rx="7" width="76" height="14" fill={i===3?'var(--logo-purple)':'var(--teal)'} stroke="var(--paper)"/>)}
+      <circle cx="125" cy="76" r="38" fill="var(--logo-orange)"/>
       <path stroke="var(--ink)" stroke-width="4" d="M111 58h28M111 67h28M120 58c16 0 16 20-6 20l18 18"/>
     </g>
   ) : note ? (
@@ -37,14 +37,14 @@ const note = ['updates','contact'].includes(kind);
       <path fill="var(--ink)" d="M46 110l54-35 54 35Z"/>
     </g>
   ) : kind==='run-and-grow' ? (
-    <g>{[28,53,39,70,86].map((h,i)=><rect class="bar" x={41+i*25} y={112-h} width="19" height={h} rx="5" fill={i===4?'var(--accent)':'var(--ink)'}/>)}</g>
+    <g>{[28,53,39,70,86].map((h,i)=><rect class="bar" x={41+i*25} y={112-h} width="19" height={h} rx="5" fill={i===4?'var(--logo-orange)':'var(--logo-purple)'}/>)}</g>
   ) : kind==='deploy' ? (
     <g><path fill="var(--teal)" d="M100 118Q36 55 74 29A40 40 0 0 1 126 29Q164 55 100 118"/><circle cx="100" cy="56" r="15" fill="var(--paper)"/></g>
   ) : (
     <g stroke="var(--ink)" stroke-width="3">
       <path d={kind==='404'?'M37 80Q49 14 84 48M123 88Q148 133 166 58':'M37 80Q54 -8 100 70T166 58'}/>
       {kind==='404' && <path class="bridge" d="M84 48L123 88" pathLength="1"/>}
-      {[37,100,166].map((x,i)=><circle cx={x} cy={[80,70,58][i]} r={i===1?19:12} fill={i===1?'var(--accent)':'var(--paper)'}/>)}
+      {[37,100,166].map((x,i)=><circle cx={x} cy={[80,70,58][i]} r={i===1?19:12} fill={i===1?'var(--logo-orange)':'var(--paper)'}/>)}
     </g>
   )}
   <path fill="var(--accent)" d="M29 18Q29 31 41 32Q29 33 29 46Q28 33 17 32Q28 31 29 18"/>

@@ -13,7 +13,7 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a class="header-brand" href={withBase('/')} aria-label={`${site.brandName} home`}>
-      <span class="brand-mark" transition:name="brand-mark"><LogoMark /></span>
+      <span class="brand-mark" transition:name="brand-mark" data-logo-state="idle"><LogoMark /></span>
       <span class="brand-name">{brandStart}<span class="brand-hr">HR</span>{brandEnd}</span>
     </a>
 
@@ -109,6 +109,121 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
 <script>
   // The mobile sheet only exists below the desktop breakpoint; keep the query in one place.
   const desktopQuery = window.matchMedia('(min-width: 1024px)');
+  const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const LOGO_ORBIT_DELAY = 700;
+  const LOGO_EGG_DELAY = 2800;
+  const LOGO_RIPPLE_MS = 560;
+
+  function initLogo(header: HTMLElement) {
+    const brand = header.querySelector<HTMLAnchorElement>('.header-brand');
+    const mark = brand?.querySelector<HTMLElement>('.brand-mark');
+    if (!brand || !mark || mark.dataset.logoReady === 'true') return;
+    mark.dataset.logoReady = 'true';
+    mark.dataset.logoState = 'idle';
+
+    let hovered = false;
+    let touchActive = false;
+    let orbitTimer = 0;
+    let eggTimer = 0;
+    let tapTimer = 0;
+    let rippleTimer = 0;
+
+    const syncState = (state: string) => {
+      mark.dataset.logoState = touchActive ? 'tapped' : state;
+    };
+    const clearTimers = () => {
+      window.clearTimeout(orbitTimer);
+      window.clearTimeout(eggTimer);
+    };
+    const endHover = () => {
+      hovered = false;
+      clearTimers();
+      mark.classList.remove('is-tilting', 'is-orbiting', 'is-free');
+      mark.style.removeProperty('--logo-x');
+      mark.style.removeProperty('--logo-y');
+      syncState('idle');
+    };
+    const updateTilt = (event: PointerEvent) => {
+      if (!hovered || reducedMotionQuery.matches) return;
+      const rect = brand.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+      const y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+      mark.style.setProperty('--logo-x', x.toFixed(3));
+      mark.style.setProperty('--logo-y', y.toFixed(3));
+    };
+    const ripple = () => {
+      mark.classList.remove('is-rippling');
+      void mark.offsetWidth;
+      mark.classList.add('is-rippling');
+      window.clearTimeout(rippleTimer);
+      rippleTimer = window.setTimeout(() => mark.classList.remove('is-rippling'), LOGO_RIPPLE_MS);
+    };
+    const isHome = () => {
+      const target = new URL(brand.href, window.location.href);
+      return target.origin === window.location.origin && target.pathname === window.location.pathname;
+    };
+
+    brand.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch' || !finePointerQuery.matches || reducedMotionQuery.matches) return;
+      hovered = true;
+      mark.classList.add('is-tilting');
+      syncState('tilting');
+      updateTilt(event);
+      clearTimers();
+      orbitTimer = window.setTimeout(() => {
+        if (!hovered || reducedMotionQuery.matches) return;
+        mark.classList.add('is-orbiting');
+        syncState('orbiting');
+      }, LOGO_ORBIT_DELAY);
+      eggTimer = window.setTimeout(() => {
+        if (!hovered || reducedMotionQuery.matches) return;
+        mark.classList.add('is-free');
+        syncState('free');
+      }, LOGO_EGG_DELAY);
+    });
+    brand.addEventListener('pointermove', updateTilt);
+    brand.addEventListener('pointerleave', endHover);
+    brand.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse') return;
+      endHover();
+      touchActive = true;
+      syncState('tapped');
+      mark.classList.add('is-tapped');
+      window.clearTimeout(tapTimer);
+      tapTimer = window.setTimeout(() => {
+        touchActive = false;
+        mark.classList.remove('is-tapped');
+        syncState(hovered ? 'tilting' : 'idle');
+      }, 420);
+    });
+    brand.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!isHome()) return;
+      event.preventDefault();
+      endHover();
+      ripple();
+      window.scrollTo({ top: 0, behavior: reducedMotionQuery.matches ? 'auto' : 'smooth' });
+      document.dispatchEvent(new CustomEvent('onehrdesk:thread-ping'));
+    });
+
+    const cleanup = () => {
+      touchActive = false;
+      endHover();
+      window.clearTimeout(tapTimer);
+      window.clearTimeout(rippleTimer);
+      mark.classList.remove('is-tilting', 'is-orbiting', 'is-free', 'is-rippling', 'is-tapped');
+    };
+    const controller = new AbortController();
+    reducedMotionQuery.addEventListener('change', (event) => {
+      if (event.matches) endHover();
+    }, { signal: controller.signal });
+    document.addEventListener('astro:before-swap', () => {
+      cleanup();
+      controller.abort();
+    }, { once: true, signal: controller.signal });
+  }
 
   // While the sheet is open, the rest of the page is inert so focus and assistive
   // tech stay inside the sheet.
@@ -134,6 +249,7 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
   const initHeader = () => {
     const header = document.querySelector<HTMLElement>('[data-header]');
     if (!header || header.dataset.ready === 'true') return;
+    initLogo(header);
 
     const dropdowns = [...header.querySelectorAll<HTMLDetailsElement>('.nav-dropdown')];
     const mobileNav = header.querySelector<HTMLDetailsElement>('.mobile-nav');
@@ -332,16 +448,6 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
     color: var(--logo-purple);
   }
 
-  .header-brand :global(.logo-mark) {
-    transition: transform var(--dur-long) var(--ease);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .header-brand:hover :global(.logo-mark) {
-      transform: rotate(-8deg);
-    }
-  }
-
   @media (max-width: 399px) {
     .header-inner {gap:4px}
     .header-inner .brand-name {font-size:16px}
@@ -406,7 +512,7 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
     bottom: 4px;
     height: 2px;
     border-radius: var(--radius-pill);
-    background: var(--accent);
+    background: var(--logo-purple);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform var(--dur-long) var(--ease);
@@ -429,7 +535,7 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
   }
 
   .nav-link[aria-current='page'] {
-    color: var(--ink);
+    color: var(--logo-ink);
     font-weight: 600;
   }
 

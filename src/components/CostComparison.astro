@@ -1,5 +1,6 @@
 ---
 import {flat,rate,limit,rupees} from '../data/pricing';
+import { pricingEmail } from '../data/pricing-email';
 const count=20;
 ---
 <div class="compare" data-comparison>
@@ -13,19 +14,24 @@ const count=20;
     <div><span>Flat · up to {limit} employees</span> <b>{rupees(flat)}</b></div>
     <div><span>{rupees(rate)} per employee</span> <b data-total>{rupees(rate*count)}</b></div>
     <output for="employees">Flat saves {rupees(rate*count-flat)} a month.</output>
+    <a class="estimate-email" href={pricingEmail(count)}>Email us about this estimate</a>
+    <small>Opens an editable draft in your email app.</small>
   </div>
 </div>
 <script>
   import {flat,rate,rupees} from '../data/pricing';
+  import { pricingEmail } from '../data/pricing-email';
   function initComparison(){
     document.querySelectorAll<HTMLElement>('[data-comparison]').forEach(box=>{
       const input=box.querySelector('input')!;
       if(!input.disabled) return;
       input.disabled=false;
       const plans=box.querySelectorAll<HTMLElement>('.totals div');
+      const email=box.querySelector<HTMLAnchorElement>('.estimate-email')!;
       const update=()=>{
         const n=input.valueAsNumber;
         const total=n*rate;
+        email.href=pricingEmail(n);
         const winner=total>flat?0:1;
         box.querySelector('[data-count]')!.textContent=String(n);
         box.querySelector('[data-total]')!.textContent=rupees(total);
@@ -45,14 +51,16 @@ const count=20;
   .compare {display:grid;gap:22px 8%;align-items:center;background:var(--ink);border-radius:22px;color:var(--paper);padding:clamp(20px,4vw,48px);margin-bottom:24px;font-variant-numeric:tabular-nums}
   label,.scale,.totals div {display:flex;align-items:center;justify-content:space-between;gap:12px}
   label {font-size:var(--text-xl);line-height:1.25}
-  label b {font:600 var(--text-3xl) var(--font-display);color:var(--accent-soft)}
-  input {width:100%;height:44px;accent-color:var(--accent);cursor:ew-resize;margin:4px 0 0}
-  input:focus-visible {outline-color:var(--accent)}
+  label b {font:600 var(--text-3xl) var(--font-display);color:var(--logo-purple-light)}
+  input {width:100%;height:44px;accent-color:var(--logo-purple-light);cursor:ew-resize;margin:4px 0 0}
+  input:focus-visible {outline-color:var(--logo-line)}
   .scale {font-size:14px;margin-bottom:12px}
   .totals div {position:relative;padding-bottom:10px;margin-bottom:16px}
-  .totals div::after {content:'';position:absolute;bottom:0;left:0;width:100%;height:4px;background:var(--accent);transform-origin:left;transform:scaleX(var(--flat-width,.588));transition:transform var(--dur-micro) var(--ease)}
-  .totals div+div::after {transform:scaleX(var(--total-width,1))}
-  output {color:var(--accent-soft);font-weight:600;display:block;min-height:1.65em}
+  .totals div::after {content:'';position:absolute;bottom:0;left:0;width:100%;height:4px;background:var(--logo-purple-light);transform-origin:left;transform:scaleX(var(--flat-width,.588));transition:transform var(--dur-micro) var(--ease)}
+  .totals div+div::after {background:var(--accent-soft);transform:scaleX(var(--total-width,1))}
+  .estimate-email {display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--paper);text-decoration:underline}
+  .estimate-email + small {display:block}
+  output {color:var(--logo-purple-light);font-weight:600;display:block;min-height:1.65em}
   .totals [data-best] b {color:var(--accent-soft)}
   @media(min-width:780px){.compare {grid-template-columns:1fr 1fr}}
 </style>

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import Icon from '../components/Icon.astro';
+import JourneyEnd from '../components/JourneyEnd.astro';
 import { principles, roadmap, neverList } from '../data/about';
 import { withBase } from '../data/site';
 ---
@@ -66,6 +67,7 @@ import { withBase } from '../data/site';
     </div>
   </section>
 
+  <JourneyEnd href={withBase('/updates/')} label="See what’s new in OneHRDesk" />
 </BaseLayout>
 
 <style>

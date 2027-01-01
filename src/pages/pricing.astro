@@ -16,11 +16,11 @@ import { withBase } from '../data/site';
     breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'Pricing' }]}
   />
 
-  <section id="plans" class="section">
+  <section id="plans" class="section" tabindex="-1" aria-labelledby="plans-heading">
     <div class="container">
+      <h2 id="plans-heading">Compare monthly plans</h2>
       <CostComparison />
       <p>Start with a 14-day free trial. Annual billing comes at a discount.</p>
-      <a class="btn btn-primary" href={withBase('/contact/')}>Get in touch</a>
     </div>
   </section>
 

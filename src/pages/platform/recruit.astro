@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import RecruitVisual from '../../components/RecruitVisual.astro';
 import ModuleBlock from '../../components/ModuleBlock.astro';
+import JourneyEnd from '../../components/JourneyEnd.astro';
 import { moduleGroups } from '../../data/home';
 import { moduleExtras } from '../../data/platform';
 import { withBase } from '../../data/site';
@@ -40,5 +41,5 @@ const recruit = moduleGroups.find((group) => group.slug === 'recruit')!;
     </div>
   </section>
 
-  <div class="container onward"><a class="btn btn-secondary" href={withBase('/platform/deploy/')}>Explore deployment →</a></div>
+  <JourneyEnd href={withBase('/platform/deploy/#workforce-hrms')} label="See how Workforce HRMS tracks a new hire" />
 </BaseLayout>

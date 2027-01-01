@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import ContactForm from '../components/ContactForm.astro';
-import { withBase } from '../data/site';
+import { site, withBase } from '../data/site';
 ---
 
 <BaseLayout
@@ -11,14 +10,28 @@ import { withBase } from '../data/site';
 >
   <PageHero
     title="Let’s talk."
-    lede="This form is a demo. For enquiries, please email us."
+    lede="Email us to arrange a demo, ask a product question or discuss a partnership."
     breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'Contact' }]}
   />
 
   <section id="enquiry" class="section">
     <div class="container">
-      <ContactForm />
+      <h2>Email OneHRDesk</h2>
+      <a class="contact-email" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+      <p>Open a draft with the link above, or copy the address into your email app.</p>
     </div>
   </section>
 
 </BaseLayout>
+
+<style>
+  .contact-email {
+    display: inline-block;
+    padding-block: 8px;
+    color: var(--ink);
+    font-size: var(--text-xl);
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+</style>

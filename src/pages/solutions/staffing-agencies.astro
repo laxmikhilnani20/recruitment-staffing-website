@@ -2,8 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SolutionSections from '../../components/SolutionSections.astro';
+import JourneyEnd from '../../components/JourneyEnd.astro';
 import { agencyPage } from '../../data/solutions';
-import { withBase } from '../../data/site';
+import { site, withBase } from '../../data/site';
 ---
 
 <BaseLayout title={agencyPage.metaTitle} description={agencyPage.metaDescription}>
@@ -13,4 +14,8 @@ import { withBase } from '../../data/site';
     breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'For staffing agencies' }]}
   />
   <SolutionSections page={agencyPage} />
+  <JourneyEnd
+    href={`mailto:${site.contact.email}?subject=${encodeURIComponent('OneHRDesk: staffing contract enquiry')}`}
+    label="Email us about a staffing contract"
+  />
 </BaseLayout>

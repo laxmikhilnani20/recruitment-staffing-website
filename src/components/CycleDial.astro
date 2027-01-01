@@ -14,7 +14,7 @@ const steps = [
   <svg class="cycle-ring" viewBox="0 0 120 120" aria-hidden="true">
     <circle class="cycle-ring-track" cx="60" cy="60" r="52" />
     <circle class="cycle-ring-dash" cx="60" cy="60" r="52" pathLength="6" />
-    <text x="60" y="68" text-anchor="middle" font-size="23" font-weight="600" fill="var(--ink)">22→21</text>
+    <text x="60" y="68" text-anchor="middle" font-size="23" font-weight="600" fill="var(--logo-purple)">22→21</text>
   </svg>
   <b data-cycle-summary aria-live="polite">08:57 · Checked in</b>
   </div>
@@ -91,7 +91,7 @@ const steps = [
     background: var(--surface);
   }
 
-  .dial-face {display:grid;justify-items:center;gap:10px;max-width:130px;text-align:center;color:var(--teal);font-size:13px}
+  .dial-face {display:grid;justify-items:center;gap:10px;max-width:130px;text-align:center;color:var(--logo-purple);font-size:13px}
   .cycle-ring {
     cursor:grab;
     touch-action:pan-y;
@@ -103,13 +103,13 @@ const steps = [
 
   .cycle-ring-track {
     fill: none;
-    stroke: var(--teal-soft);
+    stroke: var(--logo-line);
     stroke-width: 2;
   }
 
   .cycle-ring-dash {
     fill: none;
-    stroke: var(--accent);
+    stroke: var(--logo-purple);
     stroke-width: 4;
     stroke-linecap: round;
     stroke-dasharray: var(--progress,1) 6;
@@ -155,12 +155,12 @@ const steps = [
   }
   .cycle-dial-step:enabled {cursor:pointer}
   .cycle-dial-step:enabled:hover {background:var(--mist)}
-  .cycle-dial-step:enabled[aria-pressed=true] {background:var(--accent-soft)}
+  .cycle-dial-step:enabled[aria-pressed=true] {background:var(--logo-purple-soft)}
 
   .cycle-dial-step-number {
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: var(--teal);
+    color: var(--logo-purple);
   }
 
   .cycle-dial-step-text {

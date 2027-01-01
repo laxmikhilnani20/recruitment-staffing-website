@@ -12,10 +12,10 @@ interface Props {
 const { name, anchor, icon, extra } = Astro.props;
 ---
 
-<article class="module-block" id={anchor} data-module={anchor}>
+<article class="module-block" id={anchor} data-module={anchor} tabindex="-1" aria-labelledby={`${anchor}-title`}>
   <header class="module-head">
     <span class="module-icon" aria-hidden="true"><Icon name={icon} size={22} /></span>
-    <h2>{name}</h2>
+    <h2 id={`${anchor}-title`}>{name}</h2>
   </header>
   <ul class="module-inside" role="list">
     {extra.inside.map((item) => <li>{item}</li>)}

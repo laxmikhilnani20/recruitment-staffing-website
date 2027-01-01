@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SolutionSections from '../../components/SolutionSections.astro';
+import JourneyEnd from '../../components/JourneyEnd.astro';
 import { companyPage } from '../../data/solutions';
 import { withBase } from '../../data/site';
 ---
@@ -13,4 +14,5 @@ import { withBase } from '../../data/site';
     breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'For companies' }]}
   />
   <SolutionSections page={companyPage} />
+  <JourneyEnd href={withBase('/pricing/#plans')} label="Compare costs for your workforce" />
 </BaseLayout>

@@ -34,6 +34,8 @@
   --logo-orange: #D24A10;
   --logo-line: #C7A4F4;
   --logo-ink: #1D0B4E;
+  --logo-purple-soft: #EDE3FD;
+  --logo-orange-soft: #F8E0D3;
 
   /* Surfaces & depth */
   --paper-translucent: rgba(247, 244, 236, 0.86);
@@ -155,8 +157,8 @@ textarea {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--ink-deep);
+  background: var(--logo-line);
+  color: var(--logo-ink);
 }
 
 :focus-visible {
@@ -445,10 +447,6 @@ textarea {
 }
 
 @media (prefers-reduced-motion:no-preference) {
-  .header-brand:hover .logo-mark__node {animation:blink var(--dur-reveal) var(--ease)}
-  .header-brand:hover .logo-mark__node:nth-child(3) {animation-delay:var(--dur-micro)}
-  .header-brand:hover .logo-mark__node:nth-child(4) {animation-delay:var(--dur-short)}
-  @keyframes blink {50%{translate:0 -3px}}
   main [data-artwork="recruit"] {view-transition-name:art-recruit}
   main [data-artwork="deploy"] {view-transition-name:art-deploy}
   main [data-artwork="pay-and-comply"] {view-transition-name:art-pay}
@@ -491,4 +489,165 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
-.onward {padding-bottom:clamp(40px,6vw,80px)}
+/* ==========================================================================
+   OneHRDesk mark: cursor tilt, one turn, then a hidden orbit
+   ========================================================================== */
+.header-brand .brand-mark {
+  position: relative;
+  border-radius: 50%;
+  transition: box-shadow var(--dur-short) var(--ease);
+}
+
+.header-brand:focus-visible .brand-mark,
+.header-brand .brand-mark.is-tapped {
+  outline: 2px solid var(--logo-purple);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header-brand:hover .brand-mark {
+    box-shadow: 0 0 0 4px var(--logo-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .header-brand:hover .brand-mark {
+    box-shadow: 0 0 0 4px var(--logo-purple);
+  }
+}
+
+.header-brand .brand-mark::before,
+.header-brand .brand-mark::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.header-brand .brand-mark::before {
+  inset: -2px;
+  border: 2px solid var(--logo-orange);
+}
+
+.header-brand .brand-mark::after {
+  inset: -4px;
+  border: 2px solid var(--logo-line);
+  border-top-color: transparent;
+}
+
+.header-brand .brand-mark.is-rippling::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header-brand .brand-mark.is-rippling::before {
+    animation: logo-ripple 520ms var(--ease) both;
+  }
+
+  .header-brand .logo-mark {
+    overflow: visible;
+    rotate: 0deg;
+    transition: rotate var(--dur-short) var(--ease), translate var(--dur-short) var(--ease);
+  }
+
+  .header-brand .brand-mark.is-tilting .logo-mark {
+    rotate: calc(var(--logo-x, 0) * 6deg);
+    translate: 0 calc(var(--logo-y, 0) * 1px);
+  }
+
+  .header-brand .brand-mark.is-orbiting .logo-mark {
+    animation: logo-orbit var(--dur-reveal) var(--ease-in-out);
+  }
+
+  .header-brand .brand-mark.is-orbiting::after {
+    animation: logo-trail var(--dur-reveal) var(--ease-in-out) both;
+  }
+
+  .header-brand .brand-mark.is-free .logo-mark__link {
+    animation: logo-link-release var(--dur-reveal) var(--ease-in-out) both;
+  }
+
+  .header-brand .brand-mark.is-free .logo-mark__node {
+    transform-box: view-box;
+    transform-origin: 16px 16px;
+    animation: logo-node-escape var(--dur-reveal) var(--ease-in-out) both;
+  }
+
+  .header-brand .brand-mark.is-free .logo-mark__node:nth-child(2) {
+    --escape-x: 0px;
+    --escape-y: -5px;
+  }
+
+  .header-brand .brand-mark.is-free .logo-mark__node:nth-child(3) {
+    --escape-x: -3.5px;
+    --escape-y: 3.5px;
+  }
+
+  .header-brand .brand-mark.is-free .logo-mark__node:nth-child(4) {
+    --escape-x: 3.5px;
+    --escape-y: 3.5px;
+  }
+
+  @keyframes logo-ripple {
+    from { opacity: .95; transform: scale(.7); }
+    to { opacity: 0; transform: scale(2.1); }
+  }
+
+  @keyframes logo-orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes logo-trail {
+    0% { opacity: 0; transform: rotate(0deg); }
+    24% { opacity: .9; }
+    100% { opacity: 0; transform: rotate(360deg); }
+  }
+
+  @keyframes logo-link-release {
+    0%, 100% { opacity: 1; }
+    38%, 62% { opacity: .18; }
+  }
+
+  @keyframes logo-node-escape {
+    0% { transform: rotate(0deg) translate(0, 0); }
+    34% { transform: rotate(115deg) translate(var(--escape-x), var(--escape-y)); }
+    68% { transform: rotate(245deg) translate(var(--escape-x), var(--escape-y)); }
+    100% { transform: rotate(360deg) translate(0, 0); }
+  }
+}
+
+/* The footer triangle unfolds into a row and reforms on hover. */
+.footer-brand-link .logo-mark__node:nth-child(2) { --fold-x: 0px; --fold-y: 7.5px; }
+.footer-brand-link .logo-mark__node:nth-child(3) { --fold-x: 0px; --fold-y: -8px; }
+.footer-brand-link .logo-mark__node:nth-child(4) { --fold-x: 0px; --fold-y: -8px; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .footer-brand-link:is(:hover, :focus-visible) .logo-mark__node {
+    animation: logo-footer-unfold calc(1.5 * var(--dur-reveal)) var(--ease-in-out) both;
+  }
+
+  .footer-brand-link:is(:hover, :focus-visible) .logo-mark__node:nth-child(3) { animation-delay: 30ms; }
+  .footer-brand-link:is(:hover, :focus-visible) .logo-mark__node:nth-child(4) { animation-delay: 60ms; }
+
+  .footer-brand-link:is(:hover, :focus-visible) .logo-mark__link {
+    animation: logo-footer-link calc(1.5 * var(--dur-reveal)) var(--ease-in-out) both;
+  }
+
+  @keyframes logo-footer-unfold {
+    0%, 100% { transform: translate(0, 0); }
+    35%, 65% { transform: translate(var(--fold-x), var(--fold-y)); }
+  }
+
+  @keyframes logo-footer-link {
+    0%, 100% { opacity: 1; }
+    35%, 65% { opacity: .2; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-brand-link:is(:hover, :focus-visible) .logo-mark {
+    filter: drop-shadow(0 0 5px var(--logo-line));
+  }
+}

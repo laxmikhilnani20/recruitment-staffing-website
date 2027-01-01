@@ -37,14 +37,14 @@ const stages=['Applied','Interview','Selected'];
   .board {background:var(--ink);color:var(--paper);border-radius:20px;padding:clamp(14px,3vw,36px);margin-bottom:24px}
   p {font:500 var(--text-2xl) var(--font-display);margin:0 0 20px}
   .track {position:relative;background:var(--ink-deep);border-radius:14px}
-  .person {display:flex;align-items:center;justify-content:center;gap:10px;width:33.333%;height:88px;background:var(--paper);color:var(--ink);border-radius:14px;translate:calc(var(--lane,0)*100%) 0;transition:translate var(--dur-long) var(--ease);font-weight:600}
-  .person span {display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent-soft)}
+  .person {display:flex;align-items:center;justify-content:center;gap:10px;width:33.333%;height:88px;background:var(--logo-purple-soft);color:var(--logo-ink);border-radius:14px;translate:calc(var(--lane,0)*100%) 0;transition:translate var(--dur-long) var(--ease);font-weight:600}
+  .person span {display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--logo-purple);color:var(--paper)}
   input {display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}
   input:active {cursor:grabbing}
-  .track:focus-within {outline:3px solid var(--accent);outline-offset:3px}
+  .track:focus-within {outline:3px solid var(--logo-line);outline-offset:3px}
   .stages {display:grid;grid-template-columns:repeat(3,1fr)}
   button {border:none;background:none;padding:0;min-height:48px;cursor:pointer;font-weight:600}
-  button[aria-pressed=true] {color:var(--accent-soft);text-decoration:underline;text-underline-offset:5px}
+  button[aria-pressed=true] {color:var(--logo-purple-light);text-decoration:underline;text-underline-offset:5px}
   button:focus-visible {outline-color:var(--accent)}
   output {display:block;margin-top:10px;font-size:14px}
   @media(max-width:600px){.person {flex-direction:column;font-size:13px;gap:4px}button{font-size:13px}}

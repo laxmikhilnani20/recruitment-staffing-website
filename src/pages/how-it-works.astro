@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Walkthrough from '../components/Walkthrough.astro';
+import JourneyEnd from '../components/JourneyEnd.astro';
 import { withBase } from '../data/site';
 ---
 
@@ -15,11 +16,11 @@ import { withBase } from '../data/site';
     breadcrumbs={[{ label: 'Home', href: withBase('/') }, { label: 'How it works' }]}
   />
 
-  <section id="walkthrough" class="section">
+  <section id="walkthrough" class="section" tabindex="-1">
     <div class="container">
       <Walkthrough />
     </div>
   </section>
 
-  <div class="container onward"><a class="btn btn-secondary" href={withBase('/pricing/')}>View pricing →</a></div>
+  <JourneyEnd href={withBase('/pricing/#plans')} label="Compare plans for your team" />
 </BaseLayout>

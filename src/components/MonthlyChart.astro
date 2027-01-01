@@ -38,7 +38,11 @@ const months=['Jan','Feb','Mar','Apr','May','Jun','Jul'];
   .series {display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
   button {display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px;height:140px;cursor:pointer;border:0;background:none;font-size:12px;padding:0}
   span {flex:none;width:80%;border-radius:6px 6px 0 0;background:var(--teal);transition:background-color var(--dur-micro)}
-  [aria-pressed=true] span {background:var(--accent)}
+  @media (hover:hover) and (pointer:fine) {
+    button:hover span {outline:2px solid var(--logo-line);outline-offset:1px}
+  }
+  [aria-pressed=true] span {background:var(--logo-purple)}
+  [aria-pressed=true] {font-weight:700}
   @media(prefers-reduced-motion:no-preference){
     span {transform-origin:bottom;animation:grow var(--dur-reveal) var(--ease) var(--delay) both}
   }

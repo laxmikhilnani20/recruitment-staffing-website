@@ -6,11 +6,11 @@ const charts = [
   {label:'Manpower budget',values:[44,51,58,65,72,76,84],unit:'% allocated'},
 ];
 const views = [
-  {label:'Access', items:['Asha • Employee', 'Pune • Day shift', 'Leave balance • 8 days']},
-  {label:'Attendance', items:[]},
-  {label:'Departures', items:[]},
-  {label:'Allocation', items:[]},
-  {label:'Activity', items:['09:15 • Roster imported', '10:30 • Manager access granted']},
+  {label:'Access', href:'#portals', linkLabel:'Explore employee and client portals', items:['Asha • Employee', 'Pune • Day shift', 'Leave balance • 8 days']},
+  {label:'Attendance', href:'#analytics-mis', linkLabel:'Explore analytics and MIS', items:[]},
+  {label:'Departures', href:'#attrition-data', linkLabel:'Explore attrition data', items:[]},
+  {label:'Allocation', href:'#manpower-budget', linkLabel:'Explore the manpower budget', items:[]},
+  {label:'Activity', href:'#white-label-admin', linkLabel:'Explore white-label and admin controls', items:['09:15 • Roster imported', '10:30 • Manager access granted']},
 ];
 ---
 
@@ -35,7 +35,7 @@ const views = [
     {
       views.map((view, index) => (
         <div
-          class="command-panel"
+          class:list={['command-panel', { 'has-list': view.items.length > 0 }]}
           id={`command-panel-${index}`}
           data-command-panel={index}
           data-active={index === 0 ? 'true' : undefined}
@@ -46,6 +46,7 @@ const views = [
               <li>{item}</li>
             ))}
           </ul>}
+          <a class="command-link" href={view.href}>{view.linkLabel}</a>
         </div>
       ))
     }
@@ -104,9 +105,19 @@ const views = [
 </script>
 
 <style>
+  .command-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding-block: 6px;
+    font-size: var(--text-sm);
+    color: var(--logo-purple);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
   .command-panel :global(.chart) {margin-block:12px}
   @media(min-width:800px){
-    .command-panel :global(.chart) {float:right;width:42%;margin:0 0 16px 32px}
+    .command-panel.has-list :global(.chart) {float:right;width:42%;margin:0 0 16px 32px}
+    .command-panel:not(.has-list) :global(.chart) {max-width:680px;margin:8px auto}
     .command-panel {overflow:auto;min-height:300px}
   }
   .run-grow-visual {
@@ -158,14 +169,14 @@ const views = [
 
   @media (hover: hover) and (pointer: fine) {
     .command-tab:hover:not([aria-pressed='true']) {
-      border-color: var(--ink);
+      border-color: var(--logo-purple);
     }
   }
 
   .command-tab[aria-pressed='true'] {
-    background: var(--accent);
-    border-color: var(--ink);
-    color: var(--ink-deep);
+    background: var(--logo-purple);
+    border-color: var(--logo-purple);
+    color: var(--paper);
   }
 
   .command-panel {

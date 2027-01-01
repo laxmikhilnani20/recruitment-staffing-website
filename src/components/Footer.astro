@@ -1,16 +1,14 @@
 ---
-import Icon from './Icon.astro';
 import LogoMark from './LogoMark.astro';
 import { site, withBase } from '../data/site';
 
 const year = new Date().getFullYear();
-const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
 const [brandStart, brandEnd] = site.brandName.split('HR');
 ---
 
 <footer class="site-footer">
   <svg class="knot" viewBox="0 0 140 60" aria-hidden="true" fill="none">
-    <path pathLength="1" d="M0 30H42C100 30 80 58 61 50C33 38 86 -6 95 15S60 30 140 30" stroke="var(--accent)" stroke-width="3"/>
+    <path pathLength="1" d="M0 30H42C100 30 80 58 61 50C33 38 86 -6 95 15S60 30 140 30" stroke="var(--logo-line)" stroke-width="3"/>
   </svg>
   <div class="container footer-grid">
     <div class="footer-brand">
@@ -19,23 +17,6 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
       </a>
       <p class="footer-brand-name">{brandStart}<span class="footer-brand-hr">HR</span>{brandEnd}</p>
       <p class="footer-product">{site.productName}</p>
-      <ul class="footer-social" role="list" aria-label="Social media">
-        {
-          site.social.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-label={`${site.brandName} on ${item.label}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name={item.icon} size={18} />
-                <span>{item.label}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
     </div>
 
     {
@@ -60,9 +41,6 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
           <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
         </li>
         <li>
-          <a href={phoneHref}>{site.contact.phone}</a>
-        </li>
-        <li>
           <span>{site.contact.location}</span>
         </li>
       </ul>
@@ -71,13 +49,19 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
 
   <div class="container footer-base">
     <p class="footer-copy">© {year}</p>
+    <svg class="footer-mark" viewBox="0 0 44 20" aria-hidden="true" fill="none">
+      <path d="M6 14L22 6L38 14" stroke="var(--logo-line)" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="22" cy="6" r="3" fill="var(--logo-purple)"/>
+      <circle cx="6" cy="14" r="3" fill="var(--logo-purple)"/>
+      <circle cx="38" cy="14" r="3" fill="var(--logo-orange)"/>
+    </svg>
   </div>
 </footer>
 
 <style>
   .site-footer {
     position:relative;
-    border-top: 3px solid var(--accent);
+    border-top: 3px solid var(--logo-purple);
     background: var(--ink-deep);
     color: var(--paper);
     padding-top: clamp(48px, 7vw, 80px);
@@ -104,13 +88,13 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
     border-radius: var(--radius-sm);
   }
 
-  .footer-brand-link :global(.logo-mark) {
-    transition: transform var(--dur-long) var(--ease);
+  .footer-brand-link {
+    transition: box-shadow var(--dur-short) var(--ease);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .footer-brand-link:hover :global(.logo-mark) {
-      transform: rotate(-8deg);
+    .footer-brand-link:hover {
+      box-shadow: 0 0 0 4px var(--logo-purple);
     }
   }
 
@@ -136,33 +120,6 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
     font-weight: 500;
     line-height: 1.2;
     color: var(--paper);
-  }
-
-  .footer-social {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    margin: 20px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .footer-social a {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    min-width: 44px;
-    color: var(--paper);
-    font-size: var(--text-sm);
-    text-decoration: none;
-    transition: color var(--dur-short) var(--ease);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .footer-social a:hover {
-      color: var(--accent);
-    }
   }
 
   .footer-col {
@@ -197,7 +154,7 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
 
   @media (hover: hover) and (pointer: fine) {
     .footer-list a:hover {
-      color: var(--accent);
+      color: var(--logo-purple-light);
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 0.18em;
@@ -205,14 +162,23 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
   }
 
   .footer-base {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     padding-block: 20px 24px;
-    border-top: 1px solid var(--teal);
+    border-top: 1px solid var(--logo-purple);
   }
 
   .footer-copy {
     margin: 0;
     font-size: var(--text-base);
     color: var(--paper);
+  }
+
+  .footer-mark {
+    width: 44px;
+    flex: none;
   }
 
   @media (min-width: 720px) {

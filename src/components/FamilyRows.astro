@@ -17,12 +17,18 @@ import { withBase } from '../data/site';
           <Motif kind={group.slug} />
           <span class="family-body">
             <span class="family-name">{group.family}</span>
-            {!compact && <span class="family-modules">{group.modules.map((module) => module.name).join(' · ')}</span>}
           </span>
           <span class="family-arrow" aria-hidden="true">
             <Icon name="arrow-right" size={22} />
           </span>
         </a>
+        {!compact && (
+          <ul class="family-modules" role="list" aria-label={`${group.family} modules`}>
+            {group.modules.map((module) => (
+              <li><a href={withBase(`/platform/${group.slug}/#${module.anchor}`)}>{module.name}</a></li>
+            ))}
+          </ul>
+        )}
       </li>
     ))
   }
@@ -94,9 +100,25 @@ import { withBase } from '../data/site';
   }
 
   .family-modules {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: -12px 0 24px;
+    padding: 0 0 0 calc(clamp(72px, 12vw, 155px) + 24px);
+    list-style: none;
     font-size: var(--text-sm);
-    color: var(--muted);
     overflow-wrap: break-word;
+  }
+  .family-modules a {
+    display: inline-block;
+    padding-block: 6px;
+    color: var(--logo-purple);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
+  @media (max-width: 560px) {
+    .family-modules { padding-left: 0; }
   }
 
   .family-arrow {

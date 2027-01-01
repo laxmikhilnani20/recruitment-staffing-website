@@ -20,6 +20,7 @@ const trail = breadcrumbs?.filter(item => item.href || item.label !== title.repl
     <h1>{title}</h1>
     {lede && <p class="hero-lede">{lede}</p>}
     <ThreadRule />
+    <slot name="actions" />
     </div>
     {title==='This thread ends here.' ?
       <button type="button" data-reconnect aria-pressed="false">

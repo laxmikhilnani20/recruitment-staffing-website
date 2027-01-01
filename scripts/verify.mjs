@@ -43,6 +43,26 @@ function assert(condition, message) {
 
 const readDist = (file) => readFileSync(join(DIST, file), 'utf8');
 const main = file => readDist(file).match(/<main\b[^>]*>(.*?)<\/main>/s)[1];
+check('buyers can move from an audience question to an estimate or an email', () => {
+  for (const [file, path] of [
+    ['solutions/companies', 'pricing/#plans'],
+    ['solutions/staffing-agencies', 'mailto:hello@onehrdesk.com?subject='],
+    ['platform/recruit', 'platform/deploy/#workforce-hrms'],
+    ['platform/deploy', 'platform/pay-and-comply/#payroll-compliance'],
+    ['platform/pay-and-comply', 'platform/run-and-grow/#analytics-mis'],
+    ['platform/run-and-grow', 'pricing/#plans'],
+    ['how-it-works', 'pricing/#plans'],
+    ['about', 'updates/'],
+    ['updates', 'platform/pay-and-comply/#payroll-compliance'],
+  ]) {
+    const href = path.startsWith('mailto:') ? path : BASE + path;
+    assert(main(`${file}/index.html`).includes(`href="${href}`), `${file} missing ${path}`);
+  }
+  const directory = main('platform/index.html');
+  const modules = [...directory.matchAll(/href="[^"]*\/platform\/[^"#]+\/#([^"]+)"/g)];
+  assert(new Set(modules.map(match => match[1])).size === 12, 'expected twelve distinct module destinations');
+  assert(!readDist('contact/index.html').includes('+91 00000 00000'), 'placeholder contact number is visible');
+});
 for (const {file} of EXPECTED_PAGES) {
   check(`content ownership: ${file}`, () => {
     const body = main(file);
@@ -198,6 +218,58 @@ check('source guards: motion tokens, no literal colours, no gradients', () => {
   }
 });
 
+check('original logo geometry is intact and its palette is used across the site', () => {
+  const logo = readFileSync(join(SRC, 'components/LogoMark.astro'), 'utf8');
+  for (const part of [
+    'd="M16 8.5 7.5 24h17z"',
+    'cx="16" cy="8.5" r="4" fill="var(--logo-purple)"',
+    'cx="7.5" cy="24" r="4" fill="var(--logo-purple)"',
+    'cx="24.5" cy="24" r="4" fill="var(--logo-orange)"',
+    'stroke="var(--logo-line)"',
+  ]) {
+    assert(logo.includes(part), `logo original missing: ${part}`);
+  }
+
+  const home = main('index.html');
+  assert((home.match(/data-route-tone="purple"/g) ?? []).length === 2, 'expected two purple route points');
+  assert((home.match(/data-route-tone="orange"/g) ?? []).length === 1, 'expected one orange route point');
+
+  for (const name of [
+    'Footer',
+    'WorkforceArt',
+    'RecordPreview',
+    'ThreadStory',
+    'PlacementBoard',
+    'SiteMap',
+    'CycleDial',
+    'MonthlyChart',
+    'CostComparison',
+  ]) {
+    const source = readFileSync(join(SRC, `components/${name}.astro`), 'utf8');
+    assert(/var\(--logo-(purple|purple-light|line|orange)\)/.test(source), `${name} has no logo palette accent`);
+  }
+
+  const header = readDist('index.html');
+  assert(header.includes('class="header-brand"') && header.includes(`href="${BASE}"`), 'home links missing');
+});
+
+check('logo motion is deliberate and can be reduced', () => {
+  const header = readFileSync(join(SRC, 'components/Header.astro'), 'utf8');
+  for (const token of [
+    'LOGO_ORBIT_DELAY = 700',
+    'LOGO_EGG_DELAY = 2800',
+    'onehrdesk:thread-ping',
+    'data-logo-state="idle"',
+    'prefers-reduced-motion: reduce',
+  ]) {
+    assert(header.includes(token), `logo motion missing ${token}`);
+  }
+  const css = readFileSync(join(SRC, 'styles/global.css'), 'utf8');
+  for (const token of ['logo-orbit', 'logo-node-escape', 'logo-ripple', 'logo-footer-unfold', 'prefers-reduced-motion: no-preference']) {
+    assert(css.includes(token), `logo motion style missing ${token}`);
+  }
+});
+
 check('home has two audience paths and a short preview', () => {
   const html = main('index.html');
   for (const label of ['Run your whole workforce from one login.', 'data-gaze', 'First payslip', '/how-it-works/', '/solutions/companies/', '/solutions/staffing-agencies/']) {
@@ -237,7 +309,7 @@ check('walkthrough has eight continuous steps with one identity', () => {
 });
 
 check('pricing shows both rates, savings and commercial conditions', () => {
-  const html = main('pricing/index.html');
+  const html = main('pricing/index.html').replace(/<script\b.*?<\/script>/gs, '');
   assert(/type="range"[^>]*min="1"[^>]*max="50"/.test(html), 'calculator range');
   for (const label of ['₹10,000','₹850 per employee','up to 50 employees','₹7,000','₹17,000','18% GST','14-day free trial','Annual billing','every module and every role']) {
     assert(html.split(label).length === 2, `expected one ${label}`);
@@ -333,12 +405,11 @@ check('about covers purpose, roadmap and scope', () => {
   }
 });
 
-check('contact keeps the demo form and administration covers data separation', () => {
+check('contact leads with the email address and administration covers data separation', () => {
   const html = main('contact/index.html');
-  for (const id of ['contact-form', 'name', 'email', 'company', 'phone', 'topic', 'message', 'name-error', 'email-error', 'message-error', 'form-success']) {
-    assert(html.includes(`id="${id}"`), `contact form missing id ${id}`);
-  }
-  assert(html.includes('This form is a demo'), 'missing demo notice');
+  assert(html.includes('href="mailto:hello@onehrdesk.com"'), 'contact email link missing');
+  assert(html.includes('>hello@onehrdesk.com<'), 'contact email address not visible');
+  assert(!html.includes('<form'), 'contact form still present');
   const admin = main('platform/run-and-grow/index.html');
   for (const role of ['Recruitment', 'Agency HR', 'Head Office HR', 'Operations', 'Finance', 'Management', 'Employees', 'Clients']) {
     assert(admin.includes(role), `missing role ${role}`);
@@ -348,19 +419,11 @@ check('contact keeps the demo form and administration covers data separation', (
   }
 });
 
-check('contact form strings are still in the built site', () => {
-  const all = listFiles(DIST)
-    .filter((file) => file.endsWith('.html') || file.endsWith('.js'))
-    .map((file) => readFileSync(file, 'utf8'))
-    .join('\n');
-  for (const text of [
-    'Please tell us your name.',
-    'Please enter your email address.',
-    'Please enter a valid email address.',
-    'Please write a short message.',
-    'This is a demo website, so your message was not sent.',
-  ]) {
-    assert(all.includes(text), `contact form string missing: ${text}`);
+check('unverified contact and social placeholders are not published', () => {
+  for (const { file } of EXPECTED_PAGES) {
+    const html = readDist(file);
+    assert(!html.includes('+91 00000 00000'), `placeholder phone still in ${file}`);
+    assert(!html.includes('facebook.com/onehrdesk'), `placeholder social link still in ${file}`);
   }
 });
 
