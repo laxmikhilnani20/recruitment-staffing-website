@@ -47,13 +47,13 @@ check('buyers can move from an audience question to an estimate or an email', ()
   for (const [file, path] of [
     ['solutions/companies', 'pricing/'],
     ['solutions/staffing-agencies', 'mailto:hello@onehrdesk.com?subject='],
-    ['platform/recruit', 'platform/deploy/#workforce-hrms'],
-    ['platform/deploy', 'platform/pay-and-comply/#payroll-compliance'],
-    ['platform/pay-and-comply', 'platform/run-and-grow/#analytics-mis'],
+    ['platform/recruit', 'platform/deploy/'],
+    ['platform/deploy', 'platform/pay-and-comply/'],
+    ['platform/pay-and-comply', 'platform/run-and-grow/'],
     ['platform/run-and-grow', 'pricing/'],
     ['how-it-works', 'pricing/'],
     ['about', 'updates/'],
-    ['updates', 'platform/pay-and-comply/#payroll-compliance'],
+    ['updates', 'platform/pay-and-comply/'],
   ]) {
     const href = path.startsWith('mailto:') ? path : BASE + path;
     assert(main(`${file}/index.html`).includes(`href="${href}`), `${file} missing ${path}`);
@@ -165,6 +165,18 @@ check('every internal href and src points at a known route or an existing file u
       } else {
         assert(existsSync(join(DIST, rest)), `${file}: ${url} points to missing dist/${rest}`);
       }
+    }
+  }
+});
+
+check('cross-page links open at the top; only the module directory and same-page controls use fragments', () => {
+  for (const { file } of EXPECTED_PAGES) {
+    const body = main(file);
+    for (const match of body.matchAll(/<a\b[^>]*\bhref="([^"]*#[^"]*)"/g)) {
+      const href = match[1];
+      const samePage = href.startsWith('#');
+      const directoryLink = file === 'platform/index.html' && /\/platform\/[^"#]+\/#/.test(href);
+      assert(samePage || directoryLink, `${file}: cross-page link uses a fragment: ${href}`);
     }
   }
 });
@@ -394,9 +406,9 @@ check('run and grow page has 5 module blocks and the command view', () => {
 check('solutions address different decisions', () => {
   const agency = main('solutions/staffing-agencies/index.html');
   const company = main('solutions/companies/index.html');
-  assert(agency.includes('guarantee') && agency.includes('#billing-receivables'), 'agency terms missing');
-  assert(company.includes('shift') && company.includes('#manpower-budget'), 'company planning missing');
-  assert(!company.includes('placement fee') && !agency.includes('#manpower-budget'), 'audiences overlap');
+  assert(agency.includes('guarantee') && agency.includes(`${BASE}platform/pay-and-comply/`), 'agency terms missing');
+  assert(company.includes('shift') && company.includes(`${BASE}platform/run-and-grow/`), 'company planning missing');
+  assert(!company.includes('placement fee') && !agency.includes('manpower-budget'), 'audiences overlap');
 });
 
 check('about covers purpose, roadmap and scope', () => {

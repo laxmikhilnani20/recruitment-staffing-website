@@ -12,7 +12,7 @@ const { page } = Astro.props;
       <div>
         <h2>{title}</h2>
         <p>{text}</p>
-        <a href={withBase(`/platform/${slug}/#${anchor}`)}>{label} →</a>
+        <a href={withBase(`/platform/${slug}/`)}>{label}</a>
       </div>
     </section>
   ))}

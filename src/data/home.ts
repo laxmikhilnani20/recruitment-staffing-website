@@ -105,12 +105,12 @@ export const walkthrough = [
 ];
 
 export const whatsNew = [
-  {title: 'Attendance & leave, consolidated', detail: 'The monthly sheet now counts approved leave separately from absences.', href: '/platform/deploy/#workforce-hrms'},
-  {title: 'Gazette notifications', detail: 'The portal flags updated statutory values, including minimum wages and the ESIC ceiling.', href: '/platform/pay-and-comply/#payroll-compliance'},
+  {title: 'Attendance & leave, consolidated', detail: 'The monthly sheet now counts approved leave separately from absences.', href: '/platform/deploy/'},
+  {title: 'Gazette notifications', detail: 'The portal flags updated statutory values, including minimum wages and the ESIC ceiling.', href: '/platform/pay-and-comply/'},
   {title: 'Shift rosters', detail: 'A manager’s approval now sets the roster automatically.'},
   {title: 'Email alerts', detail: 'Teams receive updates about probation, contracts, joining dates, attendance and absences.'},
-  {title: 'Unfilled positions', detail: 'A position reopens if the candidate fails to join within seven days or leaves without notice.', href: '/platform/recruit/#recruitment-ats'},
+  {title: 'Unfilled positions', detail: 'A position reopens if the candidate fails to join within seven days or leaves without notice.', href: '/platform/recruit/'},
   {title: 'Exit notices', detail: 'Recording an exit triggers a notification.'},
-  {title: 'Payslip comparison', detail: 'See exactly which amounts changed after a revision.', href: '/platform/pay-and-comply/#payroll-compliance'},
-  {title: 'POP reminder → F&F on resignation', detail: 'Joining reminders go out before the start date. Resignation starts final settlement automatically.', href: '/platform/deploy/#workforce-hrms'},
+  {title: 'Payslip comparison', detail: 'See exactly which amounts changed after a revision.', href: '/platform/pay-and-comply/'},
+  {title: 'POP reminder → F&F on resignation', detail: 'Joining reminders go out before the start date. Resignation starts final settlement automatically.', href: '/platform/deploy/'},
 ];
