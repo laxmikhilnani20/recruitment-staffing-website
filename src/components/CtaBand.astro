@@ -16,7 +16,9 @@ const {
 
 <section class="cta-band">
   <div class="container cta-inner" data-reveal>
-    <span class="cta-mark" aria-hidden="true"></span>
+    <svg class="flourish" viewBox="0 0 400 230" fill="none" aria-hidden="true">
+      <path pathLength="1" d="M393 12C286 12 337 188 218 142S218 25 238 78S152 227 19 168M50 153L17 168L39 197"/>
+    </svg>
     <h2>{heading}</h2>
     <a class="btn btn-primary cta-action" href={href}>{actionLabel}</a>
   </div>
@@ -30,24 +32,27 @@ const {
   }
 
   .cta-inner {
+    position:relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 24px;
   }
 
-  .cta-mark {
-    display: block;
-    width: 40px;
-    height: 3px;
-    border-radius: var(--radius-pill);
-    background: var(--accent);
+  .flourish {width:32%;position:absolute;right:0;top:0;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+  .cta-inner h2 {width:64%}
+  @media(max-width:720px){
+    .cta-inner h2 {width:100%}
+    .flourish {top:auto;bottom:0;width:30%}
   }
-
+  @media(prefers-reduced-motion:no-preference){
+    .flourish path {stroke-dasharray:1;transition:stroke-dashoffset calc(2 * var(--dur-reveal)) var(--ease-in-out)}
+    :global(.js) .cta-inner:not(.is-visible) path {stroke-dashoffset:1}
+  }
   .cta-band h2 {
     margin: 0;
     max-width: 22ch;
-    font-size: var(--text-3xl);
+    font-size: var(--text-hero);
     font-weight: 600;
     line-height: 1.1;
     color: var(--paper);
@@ -57,17 +62,5 @@ const {
     flex: none;
   }
 
-  @media (min-width: 720px) {
-    .cta-inner {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px 40px;
-    }
-
-    .cta-mark {
-      flex-basis: 100%;
-    }
-  }
+  .flourish {max-height:100%;pointer-events:none}
 </style>

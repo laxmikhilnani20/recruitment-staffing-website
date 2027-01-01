@@ -352,6 +352,9 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
   }
 
   .contact-item a {
+    display:inline-flex;
+    min-height:44px;
+    align-items:center;
     border-radius: var(--radius-sm);
     color: var(--paper);
     text-decoration-color: var(--accent);

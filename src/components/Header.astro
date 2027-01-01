@@ -23,7 +23,7 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
             <li class="nav-item">
               {item.children ? (
                 <details class="nav-dropdown">
-                  <summary class="nav-link">
+                  <summary class="nav-link" data-current-section={item.children.some(child => isCurrent(child.href)) || undefined}>
                     {item.label}
                     <Icon name="chevron-down" size={16} />
                   </summary>
@@ -58,8 +58,10 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
     <a class="btn btn-primary header-cta" href={site.cta.href}>{site.cta.label}</a>
 
     <details class="mobile-nav">
-      <summary class="mobile-toggle" aria-label="Menu">
+      <summary class="mobile-toggle">
+        <span class="toggle-label">Menu</span>
         <Icon name="menu" size={24} />
+        <span class="toggle-close"><span class="toggle-label">Close menu</span><Icon name="close" size={24} /></span>
       </summary>
       <nav class="mobile-sheet" aria-label="Menu">
         <ul class="mobile-list" role="list">
@@ -305,10 +307,12 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
     }
   }
 
-  @media (max-width: 359px) {
-    .brand-name {
-      display: none;
-    }
+  @media (max-width: 399px) {
+    .header-inner {gap:4px}
+    .header-inner .brand-name {font-size:16px}
+    .header-inner .header-brand {gap:4px;padding-right:0}
+    .header-inner .brand-mark :global(svg) {width:26px}
+    .header-inner .header-cta {font-size:13px;padding:8px}
   }
 
   .site-nav {
@@ -384,6 +388,7 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
   }
 
   .nav-link:focus-visible::after,
+  .nav-link[data-current-section]::after,
   .nav-link[aria-current='page']::after {
     transform: scaleX(1);
   }
@@ -481,14 +486,25 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
     }
   }
 
+  .toggle-label {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .toggle-close {display:flex}
+  .mobile-nav[open] .mobile-toggle > :global(svg),
+  .mobile-nav[open] .mobile-toggle > .toggle-label,
+  .mobile-nav:not([open]) .toggle-close,
   .mobile-nav:not([open]) .mobile-sheet {
     display: none;
   }
+  @media(prefers-reduced-motion:no-preference){
+    .nav-dropdown[open] .nav-menu,
+    .mobile-nav[open] .mobile-sheet {animation:unfold var(--dur-short) var(--ease);transform-origin:top}
+    .toggle-close {animation:rise-sm var(--dur-short) var(--ease)}
+  }
+  @keyframes unfold {from{opacity:0;transform:translateY(-6px) scaleY(.98)}}
 
   .mobile-sheet {
     position: fixed;
     inset: 0;
-    top: 64px;
+    top: 65px;
     z-index: 60;
     display: flex;
     flex-direction: column;

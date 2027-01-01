@@ -195,6 +195,31 @@ check('home page has the pitch content', () => {
   );
 });
 
+check('journey is compact and shows progress without scroll triggers', () => {
+  const html = readDist('index.html');
+  assert(!html.includes('data-thread-trigger='), 'empty scroll triggers still present');
+  assert(html.includes('01 / 08'), 'initial progress missing');
+  assert(html.includes('thread-notes'), 'script-free journey missing');
+});
+
+check('illustrated landing and interior pages', () => {
+  for (const {file} of EXPECTED_PAGES) {
+    assert(readDist(file).includes('data-artwork'), `missing artwork on ${file}`);
+  }
+});
+
+check('navigation shows active parent sections', () => {
+  for (const {file} of EXPECTED_PAGES.filter(p => /^\/(platform|solutions)\//.test(p.path))) {
+    assert(readDist(file).includes('data-current-section'), `missing section state on ${file}`);
+  }
+});
+
+check('payroll cycle has six selectable checkpoints and visible dates', () => {
+  const html = readDist('platform/pay-and-comply/index.html');
+  assert((html.match(/data-checkpoint=/g) ?? []).length === 6, 'missing cycle controls');
+  assert(html.includes('22→21'), 'cycle dates missing');
+});
+
 check('thread story has no hover selection', () => {
   const source = readFileSync(join(SRC, 'components/ThreadStory.astro'), 'utf8');
   assert(!source.includes('mouseenter'), 'thread story selects on mouseenter');

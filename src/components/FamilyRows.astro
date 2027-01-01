@@ -1,15 +1,16 @@
 ---
 import Icon from './Icon.astro';
+import Motif from './Motif.astro';
 import { moduleGroups } from '../data/home';
 import { withBase } from '../data/site';
 ---
 
 <ul class="family-rows" role="list">
   {
-    moduleGroups.map((group, index) => (
+    moduleGroups.map((group) => (
       <li class="family-row">
         <a class="family-link" href={withBase(`/platform/${group.slug}/`)}>
-          <span class="family-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <Motif kind={group.slug} />
           <span class="family-body">
             <span class="family-name">{group.family}</span>
             <span class="family-line">{group.line}</span>
@@ -43,19 +44,17 @@ import { withBase } from '../data/site';
   .family-link {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: start;
+    align-items: center;
     gap: 16px 24px;
     padding-block: clamp(20px, 3vw, 28px);
     color: inherit;
     text-decoration: none;
   }
 
-  .family-index {
-    padding-top: 0.45em;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: var(--teal);
+  .family-link :global([data-artwork]) {width:clamp(72px,12vw,155px)}
+  @media(max-width:560px){
+    .family-link {grid-template-columns:1fr auto;gap:12px}
+    .family-body {grid-area:2/1/3/3}
   }
 
   .family-body {

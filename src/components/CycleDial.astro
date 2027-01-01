@@ -12,23 +12,43 @@ const steps = [
 <div class="cycle-dial">
   <svg class="cycle-ring" viewBox="0 0 120 120" aria-hidden="true">
     <circle class="cycle-ring-track" cx="60" cy="60" r="52" />
-    <circle class="cycle-ring-dash" cx="60" cy="60" r="52" />
+    <circle class="cycle-ring-dash" cx="60" cy="60" r="52" pathLength="6" />
+    <text x="60" y="68" text-anchor="middle" font-size="23" font-weight="600" fill="var(--ink)">22→21</text>
   </svg>
   <p class="cycle-dial-title">The 22 → 21 cycle</p>
   <ol class="cycle-dial-steps" role="list">
     {
       steps.map((step, index) => (
-        <li class="cycle-dial-step">
+        <li>
+          <button type="button" disabled class="cycle-dial-step" data-checkpoint={index} aria-pressed={index===0?'true':'false'}>
           <span class="cycle-dial-step-number" aria-hidden="true">
             {index + 1}
           </span>
           <span class="cycle-dial-step-text">{step}</span>
+          </button>
         </li>
       ))
     }
   </ol>
 </div>
 
+<script>
+  function initCycles() {
+    document.querySelectorAll<HTMLElement>('.cycle-dial').forEach(dial => {
+      const steps = dial.querySelectorAll<HTMLButtonElement>('[data-checkpoint]');
+      if (!steps[0]?.disabled) return;
+      steps.forEach((button,index) => {
+        button.disabled = false;
+        button.addEventListener('click', () => {
+          steps.forEach((step,i) => step.setAttribute('aria-pressed',String(index===i)));
+          dial.style.setProperty('--progress',String(index+1));
+        });
+      });
+    });
+  }
+  initCycles();
+  document.addEventListener('astro:page-load',initCycles);
+</script>
 <style>
   .cycle-dial {
     display: grid;
@@ -59,7 +79,10 @@ const steps = [
     stroke: var(--accent);
     stroke-width: 4;
     stroke-linecap: round;
-    stroke-dasharray: 82 245;
+    stroke-dasharray: var(--progress,1) 6;
+    transform:rotate(-90deg);
+    transition:stroke-dasharray var(--dur-long) var(--ease);
+    transform-origin:center;
   }
 
   .cycle-dial-title {
@@ -82,6 +105,14 @@ const steps = [
   }
 
   .cycle-dial-step {
+    width:100%;
+    min-height:44px;
+    border:none;
+    padding:8px 12px;
+    text-align:left;
+    background:none;
+    border-radius:var(--radius-sm);
+    transition:background-color var(--dur-short);
     display: grid;
     grid-template-columns: 1.25rem minmax(0, 1fr);
     gap: 8px;
@@ -89,6 +120,9 @@ const steps = [
     font-size: var(--text-sm);
     color: var(--text);
   }
+  .cycle-dial-step:enabled {cursor:pointer}
+  .cycle-dial-step:enabled:hover {background:var(--mist)}
+  .cycle-dial-step:enabled[aria-pressed=true] {background:var(--accent-soft)}
 
   .cycle-dial-step-number {
     font-weight: 600;
@@ -109,8 +143,9 @@ const steps = [
 
     .cycle-ring {
       grid-row: 1 / span 2;
-      width: 88px;
-      height: 88px;
+      width: clamp(100px,15vw,184px);
+      height: auto;
+      align-self:center;
     }
 
     .cycle-dial-title {
@@ -124,26 +159,4 @@ const steps = [
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      @keyframes cycle-ring-turn {
-        from {
-          transform: rotate(-120deg);
-        }
-
-        to {
-          transform: rotate(0deg);
-        }
-      }
-
-      .cycle-ring {
-        animation-name: cycle-ring-turn;
-        animation-duration: auto;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 40%;
-      }
-    }
-  }
 </style>

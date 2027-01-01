@@ -1,6 +1,7 @@
 ---
 import Breadcrumbs from './Breadcrumbs.astro';
 import ThreadRule from './ThreadRule.astro';
+import Motif from './Motif.astro';
 
 interface Props {
   title: string;
@@ -12,10 +13,22 @@ const { title, lede, breadcrumbs } = Astro.props;
 ---
 
 <section class="section hero page-hero">
-  <div class="container hero-enter">
+  <div class="container spread">
+    <div class="hero-enter">
     {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
     <h1>{title}</h1>
     {lede && <p class="hero-lede">{lede}</p>}
     <ThreadRule />
+    </div>
+    <Motif kind={Astro.url.pathname.split('/').filter(Boolean).pop() || '404'} />
   </div>
 </section>
+<style>
+  .spread {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 28%;gap:6%}
+  .spread h1 {font-size:clamp(2.5rem,5.4vw,4.9rem);letter-spacing:-.045em}
+  .spread .hero-lede {max-width:62ch;font-size:clamp(1rem,1.45vw,1.25rem)}
+  @media(max-width:660px){
+    .spread {grid-template-columns:1fr;gap:12px}
+    .spread :global(svg[data-artwork]) {width:120px;grid-row:1;justify-self:start}
+  }
+</style>

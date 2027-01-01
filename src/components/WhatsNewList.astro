@@ -30,8 +30,13 @@ import { whatsNew } from '../data/home';
   }
 
   .whats-new-list li {
+    position:relative;
+    border-left:2px solid var(--border);
+    padding-left:clamp(18px,4vw,48px);
     min-width: 0;
   }
+  .whats-new-list li::before {content:'';position:absolute;left:-7px;top:26px;width:12px;height:12px;background:var(--teal);border-radius:50%;transition:background-color var(--dur-short)}
+  .whats-new-list li:has([open])::before {background:var(--accent)}
 
   .whats-new-item {
     border-top: 1px solid var(--border);
@@ -43,7 +48,7 @@ import { whatsNew } from '../data/home';
     justify-content: space-between;
     gap: 16px;
     min-height: 48px;
-    padding-block: 16px;
+    padding-block: 20px;
     list-style: none;
     cursor: pointer;
     font-family: var(--font-display);

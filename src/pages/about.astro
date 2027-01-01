@@ -108,15 +108,18 @@ import { withBase } from '../data/site';
   }
 
   .quote {
-    margin: 0;
+    margin: 0 auto;
+    text-align:center;
+    text-wrap:balance;
     max-width: 34ch;
     font-family: var(--font-display);
-    font-size: var(--text-3xl);
+    font-size: var(--text-hero);
     font-weight: 500;
     line-height: 1.3;
     color: var(--paper);
     overflow-wrap: break-word;
   }
+  .quote::before {content:'“';display:block;font-size:2.2em;line-height:.7;color:var(--accent)}
 
   /* What it is: the thread continues as a connected list */
   .pillars {

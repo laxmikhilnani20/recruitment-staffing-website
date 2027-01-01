@@ -232,21 +232,22 @@ import { walkthrough } from '../data/home';
 
   .walkthrough-dots {
     display: none;
-    flex-wrap: wrap;
-    gap: 8px;
+    grid-template-columns:repeat(8,minmax(0,44px));
+    gap:clamp(2px,calc(4vw - 10px),8px);
     margin: 20px 0 0;
     padding: 0;
     list-style: none;
   }
 
   :global(html.js) .walkthrough-dots {
-    display: flex;
+    display: grid;
   }
 
   .walkthrough-dot {
     flex: none;
-    width: 44px;
-    height: 44px;
+    width: 100%;
+    aspect-ratio: 1;
+    padding:0;
     border: 1px solid var(--border);
     border-radius: 50%;
     background: var(--surface);

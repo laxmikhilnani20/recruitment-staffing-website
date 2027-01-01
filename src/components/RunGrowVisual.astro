@@ -79,6 +79,13 @@ const views = [
           data-active={index === 0 ? 'true' : undefined}
         >
           <p class="command-panel-title">{view.label}</p>
+          {index > 0 && index < 4 && (
+            <svg class="trend" viewBox="0 0 300 130" aria-hidden="true">
+              {[24,56,88,120].map(y=><path d={`M0 ${y}H300`} stroke="var(--border)"/>)}
+              {[[36,42,68,54,72,86,101],[96,77,66,84,55,48,32],[30,41,47,60,68,77,94]][index-1].map((h,i)=>
+                <rect x={i*43+7} y={120-h} height={h} width="28" rx="5" fill={i===6?'var(--accent)':'var(--teal)'} style={`--n:${i}`}/>)}
+            </svg>
+          )}
           <ul class="command-list" role="list">
             {view.items.map((item) => (
               <li>{item}</li>
@@ -127,6 +134,12 @@ const views = [
 </script>
 
 <style>
+  .trend {width:min(100%,300px);margin:12px 0}
+  @media(min-width:800px){.trend {float:right;margin:0 4% 12px 32px}.command-panel {display:flow-root;overflow:auto}}
+  @media(prefers-reduced-motion:no-preference){
+    .trend rect {transform-origin:bottom;transform-box:fill-box;animation:grow var(--dur-reveal) var(--ease) calc(var(--n) * 50ms) both}
+  }
+  @keyframes grow {from {transform:scaleY(0)}}
   .run-grow-visual {
     display: grid;
     gap: 8px;

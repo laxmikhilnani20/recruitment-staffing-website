@@ -21,6 +21,9 @@ const exitFlow = ['Exit record', 'Exit checklist', 'F&F statement', '2-day SLA',
   <div class="deploy-panel">
     <p class="deploy-label">Deployment record</p>
     <p class="deploy-record-row">Employee → Client · Site · Shift</p>
+    <div class="assignment">
+      {['Asha Rao','Northstar','Pune','09:00 – 18:00'].map((value,i)=><span data-reveal style={`--i:${i*2}`}>{value}</span>)}
+    </div>
   </div>
 
   <div class="deploy-checks">
@@ -61,6 +64,8 @@ const exitFlow = ['Exit record', 'Exit checklist', 'F&F statement', '2-day SLA',
 </figure>
 
 <style>
+  .assignment {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:2px;margin-top:16px;background:var(--accent);border-radius:12px;overflow:hidden}
+  .assignment span {padding:16px;background:var(--ink);color:var(--paper)}
   .deploy-visual {
     display: grid;
     gap: 16px;

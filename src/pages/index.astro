@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import ThreadRule from '../components/ThreadRule.astro';
+import WorkforceArt from '../components/WorkforceArt.astro';
+import Motif from '../components/Motif.astro';
 import ThreadStory from '../components/ThreadStory.astro';
 import GateFlow from '../components/GateFlow.astro';
 import FamilyRows from '../components/FamilyRows.astro';
@@ -12,14 +13,16 @@ import { site, withBase } from '../data/site';
 
 <BaseLayout title={site.productName} description={site.description}>
   <section class="section hero home-hero">
-    <div class="container hero-enter">
+    <div class="container opening">
+    <div class="hero-enter">
       <h1>Run your whole workforce from one login.</h1>
       <p class="hero-lede">Hiring, onboarding, deployment, attendance, payroll, compliance and billing in one place, under your own brand.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={withBase('/contact/')}>Get in touch</a>
         <a class="btn btn-secondary" href={withBase('/platform/')}>Explore the platform</a>
       </div>
-      <ThreadRule />
+    </div>
+    <WorkforceArt />
     </div>
   </section>
 
@@ -32,6 +35,7 @@ import { site, withBase } from '../data/site';
           data-reveal
           style="--i: 0"
         >
+          <Motif kind="staffing-agencies" />
           <span class="door-body">
             <span class="door-title">Staffing agencies</span>
             <span class="door-line">Hire, deploy, pay and bill from one thread.</span>
@@ -44,6 +48,7 @@ import { site, withBase } from '../data/site';
           data-reveal
           style="--i: 1"
         >
+          <Motif kind="companies" />
           <span class="door-body">
             <span class="door-title">Companies</span>
             <span class="door-line">Onboard, manage and pay your whole workforce.</span>
@@ -94,6 +99,7 @@ import { site, withBase } from '../data/site';
         {
           pricingPlans.map((plan, index) => (
             <li class="price-plan" data-reveal style={`--i: ${index}`}>
+              <strong>{plan.name}</strong>
               <p class="price-value">{plan.price}</p>
               <p class="price-unit">{plan.unit}</p>
               <p class="price-fit">{plan.fit}</p>
@@ -114,6 +120,24 @@ import { site, withBase } from '../data/site';
 </BaseLayout>
 
 <style>
+  .opening {display:grid;align-items:center;gap:28px}
+  .home-hero {padding-block:clamp(32px,4vw,64px)}
+  .opening h1 {font-size:clamp(2.55rem,10.9vw,4.6rem);letter-spacing:-.048em;line-height:1.04}
+  .hero-lede {max-width:46ch;font-size:clamp(1rem,1.35vw,1.19rem)}
+  .hero-actions .btn-primary::after {content:'↗';font-size:1.15em}
+  .hero-actions .btn-secondary {border:0;padding-inline:6px;text-decoration:underline;text-underline-offset:6px}
+  .doors.section {border:0;padding-block:0}
+  .doors + .section {border:0}
+  .door :global(svg) {width:clamp(60px,7vw,100px)}
+  @media(min-width:860px){
+    .opening {grid-template-columns: 1fr 1.04fr}
+    .opening h1 {font-size:clamp(3rem,5.52vw,4.65rem)}
+  }
+  @media(max-width:859px){
+    .opening :global(.workforce){max-width:480px;justify-self:center}
+    .hero-actions {gap:8px 12px;margin-top:22px}
+    .hero-actions .btn {font-size:14px;padding-inline:10px}
+  }
   /* Two doors */
   .doors-grid {
     display: grid;
@@ -122,7 +146,7 @@ import { site, withBase } from '../data/site';
 
   .door {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 8px 20px;
     min-height: 44px;
@@ -132,7 +156,7 @@ import { site, withBase } from '../data/site';
     text-decoration: none;
   }
 
-  .door:last-child {
+  .doors-grid {
     border-bottom: 1px solid var(--border);
   }
 
@@ -145,7 +169,7 @@ import { site, withBase } from '../data/site';
 
   .door-title {
     font-family: var(--font-display);
-    font-size: var(--text-3xl);
+    font-size: clamp(1.38rem,2.25vw,2rem);
     font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.02em;
@@ -179,12 +203,13 @@ import { site, withBase } from '../data/site';
     }
   }
 
-  @media (min-width: 720px) {
+  @media (min-width: 920px) {
     .doors-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .door {
+      padding-inline-end:28px;
       padding-block: clamp(28px, 4vw, 36px);
     }
 
