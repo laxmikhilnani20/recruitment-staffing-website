@@ -1,0 +1,65 @@
+---
+const sites=[
+  {x:22,y:62,name:'Pune',person:'Asha Rao',shift:'09:00 – 18:00',time:'08:57'},
+  {x:54,y:36,name:'Nashik',person:'Ravi Shah',shift:'08:00 – 17:00',time:'07:52'},
+  {x:80,y:69,name:'Nagpur',person:'Mira Das',shift:'10:00 – 19:00',time:'09:58'},
+];
+---
+<div class="sites">
+  <div class="map" role="group" aria-label="Illustrative client sites">
+    <svg viewBox="0 0 500 260" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H500V260H0Z" fill="var(--teal-soft)"/>
+      <path d="M340 -8Q267 52 323 99T268 270" stroke="var(--teal)" opacity=".25" stroke-width="38" fill="none"/>
+      <path d="M-20 20L420 260M98 -20L503 184M60 270L300 -20M420 -10L211 282M3 206L500 42M0 124L500 236" stroke="var(--paper)" stroke-width="12"/>
+      <path class="route" pathLength="1" d="M110 161Q162 24 270 94T400 179" fill="none" stroke="var(--accent)" stroke-width="5"/>
+    </svg>
+    {sites.map((s,i)=><button type="button" disabled style={`left:${s.x}%;top:${s.y}%`} data-site-pin={i} data-person={s.person} data-shift={s.shift} data-time={s.time} aria-pressed={i===0?'true':'false'}>{s.name}</button>)}
+  </div>
+  <div class="checkin" aria-live="polite" aria-atomic="true"><strong>Asha Rao</strong><span>Pune · 09:00 – 18:00</span><b>✓ Checked in at 08:57</b></div>
+</div>
+<script>
+  function initSites(){
+    const pins=document.querySelectorAll<HTMLButtonElement>('[data-site-pin]');
+    const info=document.querySelector('.checkin');
+    if(!pins[0]?.disabled||!info)return;
+    pins.forEach(pin=>{
+      pin.disabled=false;
+      const select=()=>{
+        pins.forEach(p=>p.setAttribute('aria-pressed',String(p===pin)));
+        info.children[0].textContent=pin.dataset.person!;
+        info.children[1].textContent=`${pin.textContent} · ${pin.dataset.shift}`;
+        info.children[2].textContent=`✓ Checked in at ${pin.dataset.time}`;
+        const assignment=document.querySelectorAll('.assignment span');
+        if(assignment.length===4){
+          assignment[0].textContent=pin.dataset.person!;
+          assignment[2].textContent=pin.textContent;
+          assignment[3].textContent=pin.dataset.shift!;
+        }
+      };
+      pin.addEventListener('click',select);
+      pin.addEventListener('focus',select);
+      pin.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')select()});
+    });
+  }
+  initSites();
+  document.addEventListener('astro:page-load',initSites);
+</script>
+<style>
+  .sites {display:grid;background:var(--ink);border-radius:18px;overflow:hidden;margin-bottom:18px}
+  .map {position:relative;min-height:230px}
+  svg {position:absolute;inset:0;width:100%;height:100%}
+  button {position:absolute;translate:-50% -50%;min-height:44px;border:none;border-radius:24px;padding:4px 12px;background:var(--paper);color:var(--ink);cursor:pointer;font-size:14px;font-weight:600;box-shadow:var(--shadow)}
+  button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+  .checkin {display:grid;align-content:center;gap:8px;color:var(--paper);padding:24px}
+  strong {font:600 var(--text-2xl) var(--font-display)}
+  b {color:var(--accent-soft)}
+  @media(min-width:740px){.sites{grid-template-columns:1.7fr 1fr}}
+  @media(prefers-reduced-motion:no-preference){
+    button[aria-pressed=true] {animation:pulse var(--dur-reveal) var(--ease)}
+    @supports(animation-timeline:view()){
+      .route {stroke-dasharray:1;animation:route linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+    }
+  }
+  @keyframes pulse {from{box-shadow:0 0 0 0 var(--accent)}to{box-shadow:0 0 0 18px transparent}}
+  @keyframes route {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+</style>

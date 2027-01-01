@@ -232,6 +232,11 @@ const phoneHref = `tel:${site.contact.phone.replace(/[^\d+]/g, '')}`;
   .field:focus-within label {
     color: var(--teal);
   }
+  .field:has(:required:user-valid:not([aria-invalid=true])) label::after {
+    content:' ✓';
+    color:var(--teal);
+    font-weight:600;
+  }
 
   .field input,
   .field select,

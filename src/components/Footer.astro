@@ -9,6 +9,9 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
 ---
 
 <footer class="site-footer">
+  <svg class="knot" viewBox="0 0 140 60" aria-hidden="true" fill="none">
+    <path pathLength="1" d="M0 30H42C100 30 80 58 61 50C33 38 86 -6 95 15S60 30 140 30" stroke="var(--accent)" stroke-width="3"/>
+  </svg>
   <div class="container footer-grid">
     <div class="footer-brand">
       <a class="footer-brand-link" href={withBase('/')} aria-label="Home">
@@ -73,11 +76,19 @@ const [brandStart, brandEnd] = site.brandName.split('HR');
 
 <style>
   .site-footer {
+    position:relative;
     border-top: 3px solid var(--accent);
     background: var(--ink-deep);
     color: var(--paper);
     padding-top: clamp(48px, 7vw, 80px);
   }
+  .knot {position:absolute;width:140px;left:calc(50% - 70px);top:-32px}
+  @media(prefers-reduced-motion:no-preference){
+    @supports(animation-timeline:view()){
+      .knot path {stroke-dasharray:1;animation:tie linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+    }
+  }
+  @keyframes tie {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
   .footer-grid {
     display: grid;

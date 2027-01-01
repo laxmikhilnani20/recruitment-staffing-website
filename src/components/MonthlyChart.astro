@@ -1,0 +1,46 @@
+---
+interface Props { label:string; values:number[]; unit:string }
+const {label,values,unit}=Astro.props;
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul'];
+---
+<div class="chart" data-chart>
+  <strong>{label}</strong>
+  <output>{months[6]} · {values[6]} {unit}</output>
+  <div class="series" role="group" aria-label={label}>
+    {values.map((value,i)=><button type="button" data-month={months[i]} aria-label={`${months[i]} · ${value} ${unit}`} aria-pressed={i===6?'true':'false'}>
+      <span style={`height:${value}px;--delay:${i*45}ms`}></span>{months[i]}
+    </button>)}
+  </div>
+</div>
+<script>
+  function initCharts(){
+    document.querySelectorAll<HTMLElement>('[data-chart]').forEach(chart=>{
+      if(chart.dataset.ready)return;
+      chart.dataset.ready='true';
+      const buttons=chart.querySelectorAll('button');
+      buttons.forEach(button=>{
+        const show=()=>{
+          buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+          chart.querySelector('output')!.textContent=button.getAttribute('aria-label');
+        };
+        button.addEventListener('pointerenter',show);
+        button.addEventListener('focus',show);
+        button.addEventListener('click',show);
+      });
+    });
+  }
+  initCharts();
+  document.addEventListener('astro:page-load',initCharts);
+</script>
+<style>
+  .chart {background:var(--surface);padding:16px;border-radius:14px;color:var(--ink);font-size:14px}
+  output {display:block;font-variant-numeric:tabular-nums}
+  .series {display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+  button {display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px;height:140px;cursor:pointer;border:0;background:none;font-size:12px;padding:0}
+  span {flex:none;width:80%;border-radius:6px 6px 0 0;background:var(--teal);transition:background-color var(--dur-micro)}
+  [aria-pressed=true] span {background:var(--accent)}
+  @media(prefers-reduced-motion:no-preference){
+    span {transform-origin:bottom;animation:grow var(--dur-reveal) var(--ease) var(--delay) both}
+  }
+  @keyframes grow {from{transform:scaleY(.1)}}
+</style>

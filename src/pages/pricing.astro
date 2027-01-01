@@ -34,7 +34,7 @@ if (!pricingFaq) {
     <div class="container">
       <ul class="faq-list" role="list">
         <li class="faq-item" data-reveal style="--i: 0">
-          <details class="faq">
+          <details class="faq" open>
             <summary class="faq-question">
               <span class="faq-question-text">{pricingFaq.q}</span>
               <span class="faq-icon" aria-hidden="true"></span>
@@ -81,9 +81,6 @@ if (!pricingFaq) {
     border-block: 1px solid var(--border);
   }
 
-  .faq:not([open])::details-content {
-    display: none;
-  }
 
   .faq-question {
     display: flex;

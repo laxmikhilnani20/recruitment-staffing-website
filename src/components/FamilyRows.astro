@@ -7,8 +7,11 @@ import { withBase } from '../data/site';
 
 <ul class="family-rows" role="list">
   {
-    moduleGroups.map((group) => (
+    moduleGroups.map((group,index) => (
       <li class="family-row">
+        {index!==moduleGroups.length-1 && <svg class="connector" viewBox="0 0 140 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path pathLength="1" d={index%2?'M70 0C115 20 50 69 40 44S124 63 70 100':'M70 0C25 20 90 69 100 44S16 63 70 100'} stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        </svg>}
         <a class="family-link" href={withBase(`/platform/${group.slug}/`)}>
           <Motif kind={group.slug} />
           <span class="family-body">
@@ -33,9 +36,19 @@ import { withBase } from '../data/site';
   }
 
   .family-row {
+    position:relative;
     min-width: 0;
     border-top: 1px solid var(--border);
   }
+  .connector {position:absolute;pointer-events:none;left:0;top:55%;width:clamp(72px,12vw,155px);height:100%}
+  .family-link :global(svg[data-artwork]) {position:relative}
+  @media(max-width:560px){.connector {display:none}}
+  @media(prefers-reduced-motion:no-preference){
+    @supports(animation-timeline:view()){
+      .connector path {stroke-dasharray:1;animation:unspool linear both;animation-timeline:view();animation-range:entry 0% cover 46%}
+    }
+  }
+  @keyframes unspool {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
   .family-row:last-child {
     border-bottom: 1px solid var(--border);

@@ -1,124 +1,23 @@
 ---
-import { whatsNew } from '../data/home';
+import {whatsNew} from '../data/home';
 ---
-
-<ul class="whats-new-list" role="list">
-  {
-    whatsNew.map((item, index) => (
-      <li data-reveal style={`--i: ${index}`}>
-        <details class="whats-new-item">
-          <summary class="whats-new-summary">
-            <span class="whats-new-title">{item.title}</span>
-            <span class="whats-new-marker" aria-hidden="true"></span>
-          </summary>
-          <p class="whats-new-detail">{item.detail}</p>
-        </details>
-      </li>
-    ))
-  }
+<ul role="list">
+  {whatsNew.map(item=><li class="whats-new-item">
+    <h2>{item.title}</h2>
+    <p>{item.detail}</p>
+  </li>)}
 </ul>
-
 <style>
-  .whats-new-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0 40px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .whats-new-list li {
-    position:relative;
-    border-left:2px solid var(--border);
-    padding-left:clamp(18px,4vw,48px);
-    min-width: 0;
-  }
-  .whats-new-list li::before {content:'';position:absolute;left:-7px;top:26px;width:12px;height:12px;background:var(--teal);border-radius:50%;transition:background-color var(--dur-short)}
-  .whats-new-list li:has([open])::before {background:var(--accent)}
-
-  .whats-new-item {
-    border-top: 1px solid var(--border);
-  }
-
-  .whats-new-summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    min-height: 48px;
-    padding-block: 20px;
-    list-style: none;
-    cursor: pointer;
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--ink);
-  }
-
-  .whats-new-summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .whats-new-title {
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
-
-  .whats-new-marker {
-    position: relative;
-    flex: none;
-    width: 14px;
-    height: 14px;
-  }
-
-  .whats-new-marker::before,
-  .whats-new-marker::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    border-radius: var(--radius-pill);
-    background: var(--teal);
-    transform: translateY(-50%);
-    transition: transform var(--dur-long) var(--ease);
-  }
-
-  .whats-new-marker::after {
-    transform: translateY(-50%) rotate(90deg);
-  }
-
-  .whats-new-item[open] .whats-new-marker::after {
-    transform: translateY(-50%) rotate(0deg);
-  }
-
-  .whats-new-detail {
-    margin: 0;
-    padding-bottom: 16px;
-    max-width: 68ch;
-    font-size: var(--text-base);
-    line-height: 1.55;
-    color: var(--text);
-    overflow-wrap: break-word;
-  }
-
-  .whats-new-item:not([open])::details-content {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .whats-new-item[open] .whats-new-detail {
-      animation: rise-sm var(--dur-long) var(--ease);
+  ul {list-style:none;margin:0;padding:0 0 0 10px}
+  li {display:grid;position:relative;gap:12px 6%;padding:24px 0 32px clamp(20px,4vw,52px);border-left:2px solid var(--border)}
+  li::before {content:'';position:absolute;top:30px;left:-8px;border-radius:50%;width:14px;height:14px;background:var(--accent)}
+  h2 {font-size:var(--text-2xl);color:var(--ink)}
+  p {margin:0;color:var(--muted);max-width:62ch}
+  @media(min-width:800px){li{grid-template-columns:35% 1fr}}
+  @media(prefers-reduced-motion:no-preference){
+    @supports(animation-timeline:view()){
+      li::before {animation:mark linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
     }
   }
-
-  @media (min-width: 720px) {
-    .whats-new-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
+  @keyframes mark {from{scale:.5;background:var(--teal-soft)}to{scale:1;background:var(--accent)}}
 </style>

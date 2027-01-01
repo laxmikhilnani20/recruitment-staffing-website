@@ -6,7 +6,7 @@ import { faqs } from '../data/contact';
   {
     faqs.map((faq, index) => (
       <li class="faq-item" data-reveal style={`--i: ${index}`}>
-        <details class="faq">
+        <details class="faq" open={index===0}>
           <summary class="faq-question">
             <span class="faq-question-text">{faq.q}</span>
             <span class="faq-icon" aria-hidden="true"></span>
@@ -30,9 +30,6 @@ import { faqs } from '../data/contact';
     border-top: 1px solid var(--border);
   }
 
-  .faq:not([open])::details-content {
-    display: none;
-  }
 
   .faq-question {
     display: flex;

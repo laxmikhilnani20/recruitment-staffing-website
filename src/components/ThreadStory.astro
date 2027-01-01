@@ -1,7 +1,7 @@
 ---
-import { thread } from '../data/home';
+import { thread, walkthrough } from '../data/home';
 import Icon from './Icon.astro';
-
+const { detailed=false } = Astro.props;
 const examples = [
   ['Service engineer', 'Field service', '3 years', '₹35,000 / month', '8%'],
   ['Asha Rao', 'Verified', 'Recruiter assigned'],
@@ -13,89 +13,124 @@ const examples = [
   ['₹4,250', 'Included', 'Paid'],
 ];
 const icons = ['briefcase','users','id-card','map-pin','clipboard-clock','receipt','invoice','chart'];
+const scenes = detailed ? [0,1,1,1,2,4,5,7] : [0,1,2,3,4,5,6,7];
+const entries = detailed ? walkthrough.map(({title,text})=>({stage:title,detail:text})) : thread;
 ---
-<div class="thread-story" data-thread-story>
-  <div class="rail" role="group" aria-label="Workforce journey">
-    {thread.map(({stage},i) => (
-      <button type="button" data-thread-node={i} aria-pressed={i===0?'true':'false'}>
-        <span aria-hidden="true">0{i+1}</span>{stage}
-      </button>
-    ))}
-  </div>
-  <div class="thread-notes" aria-live="polite">
-    {thread.map(({stage,detail,fields},i) => (
-      <article data-step={i}>
-        <div class="summary">
-          <div class="count"><Icon name={icons[i]} size={28} />{`0${i+1} / 08`}</div>
-          <h3 data-thread-stage>{stage}</h3>
-          <p>{detail}</p>
+<div class="thread-story" data-thread-story data-storyline>
+  <p class="intro">Asha Rao · Illustrative record</p>
+  <ol class="thread-notes" role="list">
+    {entries.map(({stage,detail},i)=>(
+      <li data-thread-node={i} data-walk-step={detailed?i:undefined} id={`stage-${i+1}`}>
+        <span class="dot" aria-hidden="true">{i+1}</span>
+        {detailed?<h2>{stage}</h2>:<h3>{stage}</h3>}
+        <p>{detail}</p>
+        <div class="example">
+          <div class="count"><Icon name={icons[scenes[i]]} size={24}/>{`0${i+1} / 08`}</div>
+          <strong>{stage}</strong>
+          {scenes[i]===3 && <svg viewBox="0 0 300 60" aria-hidden="true">
+            <path d="M12 46C100 -48 136 111 280 14" stroke="var(--accent)" stroke-width="4" fill="none" pathLength="1"/>
+            <circle cx="12" cy="46" r="7"/><circle cx="280" cy="14" r="7"/>
+          </svg>}
+          {scenes[i]===4 && <div class="calendar" aria-hidden="true">{Array.from({length:28},(_,j)=><i style={`--j:${j}`}/>)}</div>}
+          {scenes[i]===7 && <svg viewBox="0 0 300 70" aria-hidden="true">
+            <path d="M2 66L45 46L87 52L146 24L195 35L248 8L296 8" stroke="var(--teal)" stroke-width="5" fill="none" pathLength="1"/>
+          </svg>}
+          {detailed ? <p><b>Rule</b> · {walkthrough[i].rule}</p> :
+            <dl>{thread[i].fields.map((field,j)=><div><dt>{field}</dt><dd>{examples[i][j]}</dd></div>)}</dl>}
         </div>
-        <div class="record">
-          <strong>Illustrative record</strong>
-          <dl>
-            {fields.map((field,j) => <div><dt>{field}</dt><dd>{examples[i][j]}</dd></div>)}
-          </dl>
-        </div>
-      </article>
+      </li>
     ))}
-  </div>
+  </ol>
+  <aside aria-hidden="true">
+    <div class="identity" data-identity>
+      <svg viewBox="0 0 52 52" width="52">
+        <circle cx="26" cy="26" r="26" fill="var(--accent-soft)"/>
+        <path fill="var(--ink)" d="M9 44V24a17 18 0 1 1 34 0v20Z"/>
+        <circle cx="26" cy="24" r="12" fill="var(--skin)"/>
+        <path fill="var(--ink)" d="M13 24Q23 23 26 14Q32 23 39 23L34 9H18Z"/>
+        <path fill="var(--accent)" d="M7 44Q26 25 45 44Q26 60 7 44"/>
+        <path stroke="var(--ink)" fill="none" stroke-width="2" d="M21 24v2M31 24v2M23 30q3 3 6 0"/>
+      </svg>
+      <div><b>Asha Rao</b><br/>Illustrative record</div>
+    </div>
+    <div class="window"></div>
+  </aside>
 </div>
 <script>
-  function initJourney() {
-    const root = document.querySelector<HTMLElement>('[data-thread-story]');
-    if (!root || root.dataset.ready) return;
-    const buttons = [...root.querySelectorAll('button')];
-    const panels = [...root.querySelectorAll('article')];
-    const select = (index:number) => {
-      buttons.forEach((button,i) => {
-        button.setAttribute('aria-pressed', String(i === index));
-        panels[i].inert = i !== index;
-      });
-    };
-    buttons.forEach((button,i) => button.addEventListener('click', () => select(i)));
-    select(0);
-    root.dataset.ready = 'true';
+  function initStory(){
+    const root=document.querySelector<HTMLElement>('[data-storyline]');
+    if(!root || root.dataset.ready) return;
+    const rows=[...root.querySelectorAll<HTMLElement>('[data-thread-node]')];
+    const panel=root.querySelector<HTMLElement>('.window')!;
+    const desktop=matchMedia('(min-width: 850px) and (min-height: 720px) and (prefers-reduced-motion:no-preference)');
+    let current=-1, frame=0;
+    function update(){
+      frame=0;
+      if(!root?.isConnected) return;
+      const bounds=root.getBoundingClientRect();
+      if(current>=0 && (bounds.bottom<0 || bounds.top>innerHeight)) return;
+      const focus=innerHeight*.53;
+      const markers=rows.map(row=>row.getBoundingClientRect().top+18);
+      const index=markers.reduce((best,y,i)=>y<=focus?i:best,0);
+      const progress=Math.max(0,Math.min(1,(focus-markers[0])/(bounds.height-36)));
+      root.style.setProperty('--distance',String(progress));
+      if(current===index)return;
+      rows[current]?.removeAttribute('data-current');
+      current=index;
+      rows[index].dataset.current='';
+      if(desktop.matches) panel.replaceChildren(rows[index].querySelector('.example')!.cloneNode(true));
+    }
+    const schedule=()=>{if(!frame) frame=requestAnimationFrame(update)};
+    const reset=()=>{current=-1;rows.forEach(r=>r.removeAttribute('data-current'));update()};
+    root.dataset.ready='true';
+    update();
+    const controller=new AbortController();
+    const options={signal:controller.signal,passive:true};
+    window.addEventListener('scroll',schedule,options);
+    window.addEventListener('resize',schedule,options);
+    desktop.addEventListener('change',reset,options);
+    document.addEventListener('astro:before-swap',()=>{controller.abort();cancelAnimationFrame(frame)},{once:true});
   }
-  initJourney();
-  document.addEventListener('astro:page-load',initJourney);
+  initStory();
+  document.addEventListener('astro:page-load',initStory);
 </script>
 <style>
-  .thread-story {display:grid; gap:24px}
-  .rail {display:none}
-  [data-ready] .rail {display:grid;grid-template-columns:repeat(2,1fr);align-content:center}
-  button {display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--border);background:none;color:var(--ink);font-weight:500;cursor:pointer;min-height:52px;padding:0 12px;text-align:left}
-  button span {font-size:13px;font-variant-numeric:tabular-nums}
-  button:hover {background:var(--sand)}
-  button[aria-pressed=true] {background:var(--accent-soft);box-shadow:inset 4px 0 var(--accent);border-radius:6px}
-  .thread-notes {display:grid;gap:12px}
-  article {display:grid;gap:24px;padding:clamp(18px,3vw,44px);background:var(--ink);color:var(--paper);border-radius:22px;align-items:center}
-  [data-ready] article {grid-area:1 / 1}
-  article[inert] {visibility:hidden;opacity:0}
-  .count {display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums;color:var(--accent-soft)}
-  h3 {margin:20px 0 12px;font-size:clamp(1.75rem,2.7vw,2.5rem)}
-  p,dl {margin:0}
-  .record {background:var(--paper);color:var(--ink);border-radius:12px;padding:20px;font-size:14px}
-  dl {margin-top:12px}
-  dl div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;border-top:1px solid var(--border);padding-block:7px}
+  .thread-story {display:grid;align-items:start;column-gap:6%;color:var(--ink)}
+  .intro {margin:0 0 24px;padding:12px 18px;color:var(--paper);background:var(--ink);border-radius:12px;font-weight:600}
+  .thread-notes {margin:0;list-style:none;position:relative;padding:0}
+  .thread-notes::before,.thread-notes::after {content:'';position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:var(--border);transform-origin:top}
+  .thread-notes::after {background:var(--accent);transform:scaleY(var(--distance,1))}
+  li {position:relative;z-index:1;padding:0 0 32px 52px}
+  li:last-child {padding-bottom:0}
+  .dot {position:absolute;left:0;top:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--paper);border:1px solid var(--border);font-weight:600;transition:background-color var(--dur-short)}
+  [data-current] .dot {background:var(--accent);border-color:var(--accent)}
+  h2,h3,.example strong {font:600 var(--text-2xl)/1.3 var(--font-display)}
+  p {margin:10px 0 0;color:var(--muted)}
+  aside {display:none;color:var(--paper);border-radius:26px;padding:clamp(24px,3vw,42px);background:var(--ink);box-shadow:var(--shadow)}
+  .identity,.count {display:flex;gap:14px;align-items:center;font-size:14px}
+  .identity b {font-size:20px}
+  .example {margin-top:16px;padding:18px;color:var(--ink);background:var(--surface);border-radius:14px;font-size:14px}
+  .count {justify-content:space-between;color:var(--teal);margin-bottom:12px}
+  li .example strong {display:none}
+  dl {margin:8px 0 0}
+  dl div {display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;border-top:1px solid var(--border);padding-block:5px}
   dd {margin:0;font-weight:600}
-  @media(min-width:740px){
-    article {grid-template-columns:1fr 1.15fr}
-    [data-ready] .rail {grid-template-columns:repeat(4,1fr)}
-  }
-  @media(min-width:1024px){
-    [data-ready] {grid-template-columns:1fr 3.5fr}
-    [data-ready] .rail {grid-template-columns:1fr}
-  }
-  @media(max-width:480px){
-    button {font-size:14px;gap:6px;padding-inline:8px}
-    button span {display:none}
-    article {align-content:start;gap:14px}
-    .record {padding:14px}
+  .example svg {display:block;width:100%;max-height:72px;margin-block:12px;fill:var(--ink)}
+  .calendar {display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}
+  i {height:10px;border-radius:3px;background:var(--teal)}
+  i:nth-child(7n),i:nth-child(7n - 1) {background:var(--teal-soft)}
+  @media(min-width:850px) and (min-height:720px) and (prefers-reduced-motion:no-preference){
+    [data-ready] .intro {display:none}
+    [data-ready] {grid-template-columns:1fr 1fr}
+    [data-ready] aside {display:block;position:sticky;top:max(108px,calc(50vh - 235px))}
+    [data-ready] li {padding-bottom:clamp(42px,6vh,78px);padding-left:64px}
+    [data-ready] li .example {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:0}
+    .window {min-height:368px}
+    .window .example {padding:24px;animation:rise-sm var(--dur-long) var(--ease)}
   }
   @media(prefers-reduced-motion:no-preference){
-    button {transition:background-color var(--dur-short),box-shadow var(--dur-short)}
-    article:not([inert]) .record {animation:open var(--dur-long) var(--ease)}
-    article:not([inert]) .summary {animation:rise-sm var(--dur-short) var(--ease)}
+    .window .example path,[data-current] .example path {stroke-dasharray:1;animation:draw var(--dur-reveal) var(--ease) both}
+    .window i,[data-current] i {animation:rise-sm var(--dur-short) var(--ease) calc(var(--j)*18ms) both}
   }
-  @keyframes open {from {opacity:0;transform:translateX(12px) rotate(1deg)}}
+  @keyframes draw {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 </style>

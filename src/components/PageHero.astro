@@ -20,10 +20,23 @@ const { title, lede, breadcrumbs } = Astro.props;
     {lede && <p class="hero-lede">{lede}</p>}
     <ThreadRule />
     </div>
-    <Motif kind={Astro.url.pathname.split('/').filter(Boolean).pop() || '404'} />
+    {title==='This thread ends here.' ?
+      <button type="button" data-reconnect aria-pressed="false">
+        <Motif kind="404" />
+        <span>Reconnect the thread</span>
+      </button> :
+      <Motif kind={Astro.url.pathname.split('/').filter(Boolean).pop()}/>}
   </div>
 </section>
+<script>
+  document.addEventListener('click',event=>{
+    const button=event.target instanceof Element && event.target.closest('[data-reconnect]');
+    if(button)button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+  });
+</script>
 <style>
+  [data-reconnect] {border:0;background:none;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+  [data-reconnect] :global(svg) {margin:auto}
   .spread {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 28%;gap:6%}
   .spread h1 {font-size:clamp(2.5rem,5.4vw,4.9rem);letter-spacing:-.045em}
   .spread .hero-lede {max-width:62ch;font-size:clamp(1rem,1.45vw,1.25rem)}

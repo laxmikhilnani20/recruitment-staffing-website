@@ -10,11 +10,14 @@ const steps = [
 ---
 
 <div class="cycle-dial">
+  <div class="dial-face">
   <svg class="cycle-ring" viewBox="0 0 120 120" aria-hidden="true">
     <circle class="cycle-ring-track" cx="60" cy="60" r="52" />
     <circle class="cycle-ring-dash" cx="60" cy="60" r="52" pathLength="6" />
     <text x="60" y="68" text-anchor="middle" font-size="23" font-weight="600" fill="var(--ink)">22→21</text>
   </svg>
+  <b data-cycle-summary aria-live="polite">08:57 · Checked in</b>
+  </div>
   <p class="cycle-dial-title">The 22 → 21 cycle</p>
   <ol class="cycle-dial-steps" role="list">
     {
@@ -37,13 +40,40 @@ const steps = [
     document.querySelectorAll<HTMLElement>('.cycle-dial').forEach(dial => {
       const steps = dial.querySelectorAll<HTMLButtonElement>('[data-checkpoint]');
       if (!steps[0]?.disabled) return;
+      const face=dial.querySelector<SVGSVGElement>('svg')!;
+      const summary=dial.querySelector<HTMLElement>('[data-cycle-summary]')!;
+      const labels=['08:57 · Checked in','Cycle submitted','Attendance approved','₹35,000 gross','₹33,000 released','₹4,250 margin'];
+      let current=-1;
+      function show(index:number){
+        if(current===index)return;
+        current=index;
+        steps.forEach((step,i) => step.setAttribute('aria-pressed',String(index===i)));
+        dial.style.setProperty('--progress',String(index+1));
+        summary.textContent=labels[index];
+      }
       steps.forEach((button,index) => {
         button.disabled = false;
-        button.addEventListener('click', () => {
-          steps.forEach((step,i) => step.setAttribute('aria-pressed',String(index===i)));
-          dial.style.setProperty('--progress',String(index+1));
-        });
+        button.addEventListener('click',()=>show(index));
+        button.addEventListener('focus',()=>show(index));
+        button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(index)});
       });
+      function rotate(e:PointerEvent){
+        const rect=face.getBoundingClientRect();
+        const x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
+        if(Math.hypot(x,y)<rect.width*.16)return;
+        const angle=(Math.atan2(x,-y)+2*Math.PI)%(2*Math.PI);
+        show(Math.floor(angle*steps.length/(2*Math.PI)));
+      }
+      face.addEventListener('pointerdown',e=>{face.setPointerCapture(e.pointerId);rotate(e)});
+      face.addEventListener('pointermove',e=>{if(face.hasPointerCapture(e.pointerId)||e.pointerType==='mouse') rotate(e)});
+      const motion=matchMedia('(prefers-reduced-motion:no-preference)');
+      if(!('IntersectionObserver' in window))return;
+      const observer=new IntersectionObserver(entries=>{
+        if(!motion.matches||dial.contains(document.activeElement))return;
+        for(const entry of entries)if(entry.isIntersecting)show(Number((entry.target as HTMLElement).dataset.checkpoint));
+      },{rootMargin:`-${Math.round(innerHeight*.47)}px 0px -${Math.round(innerHeight*.47)}px 0px`});
+      steps.forEach(step=>observer.observe(step));
+      document.addEventListener('astro:before-swap',()=>observer.disconnect(),{once:true});
     });
   }
   initCycles();
@@ -61,10 +91,13 @@ const steps = [
     background: var(--surface);
   }
 
+  .dial-face {display:grid;justify-items:center;gap:10px;max-width:130px;text-align:center;color:var(--teal);font-size:13px}
   .cycle-ring {
+    cursor:grab;
+    touch-action:pan-y;
     display: block;
-    width: 60px;
-    height: 60px;
+    width: 96px;
+    height: 96px;
     transform-origin: center;
   }
 
@@ -141,8 +174,12 @@ const steps = [
       align-items: start;
     }
 
-    .cycle-ring {
+    .dial-face {
       grid-row: 1 / span 2;
+      max-width:none;
+      align-self:center;
+    }
+    .cycle-ring {
       width: clamp(100px,15vw,184px);
       height: auto;
       align-self:center;

@@ -225,6 +225,32 @@ check('thread story has no hover selection', () => {
   assert(!source.includes('mouseenter'), 'thread story selects on mouseenter');
 });
 
+check('continuous story keeps eight readable entries and a persistent identity', () => {
+  const html = readDist('index.html');
+  assert(html.includes('data-storyline') && html.includes('data-identity'), 'no continuous story');
+  assert(readDist('how-it-works/index.html').includes('data-storyline'), 'walkthrough still paginated');
+  assert(!readDist('how-it-works/index.html').includes('data-walk-next'), 'next required');
+  assert(html.includes('data-gaze'), 'hero missing gaze');
+});
+
+check('monthly comparison covers one through fifty employees', () => {
+  for(const file of ['index.html','pricing/index.html']){
+    const html=readDist(file);
+    assert(/type="range"[^>]*min="1"[^>]*max="50"/.test(html), `calculator missing on ${file}`);
+    assert(html.includes('₹7,000') && html.includes('₹17,000'), '20 employee example missing');
+  }
+});
+
+check('interactive product examples retain alternatives to gestures', () => {
+  for (const [slug,control] of [['recruit','data-placement'],['deploy','data-site-pin'],['pay-and-comply','data-cycle-summary'],['run-and-grow','data-month']]) {
+    assert(readDist(`platform/${slug}/index.html`).includes(control), `${slug} controls missing`);
+  }
+});
+
+check('all updates readable on arrival', () => {
+  assert(!readDist('updates/index.html').includes('<details class="whats-new-item"'), 'updates still collapsed');
+});
+
 check('platform hub lists the thread map, four families and differentiators', () => {
   const html = readDist('platform/index.html');
   for (const family of ['Recruit', 'Deploy', 'Pay &amp; comply', 'Run &amp; grow']) {
@@ -291,7 +317,7 @@ check('how it works page has the 8 steps, gates, easy points and 8 roles', () =>
   assert((html.match(/data-walk-step=/g) ?? []).length === 8, 'expected 8 walkthrough steps');
   assert(html.includes('id="gates"'), 'gates anchor missing');
   assert(html.includes('No payroll without HQ-approved attendance'), 'gates missing');
-  assert((html.match(/data-role-button=/g) ?? []).length === 8, 'expected 8 roles');
+  assert((html.match(/data-role-description/g) ?? []).length === 8, 'expected 8 readable role descriptions');
   for (const point of [
     'One login for every role.',
     'Duplicate-proof: one candidate, one employee record.',
@@ -392,7 +418,7 @@ check('contact form strings are still in the built site', () => {
 
 check('updates page lists all 8 notes under the new lede', () => {
   const html = readDist('updates/index.html');
-  assert(html.includes('New in OneHRDesk: eight additions. Open any note for the detail.'), 'updates lede missing');
+  assert(html.includes('New in OneHRDesk: eight additions to the platform.'), 'updates lede missing');
   assert((html.match(/class="whats-new-item"/g) ?? []).length === 8, 'expected 8 update notes');
   assert(html.includes('Attendance &amp; leave, consolidated'), 'first update note missing');
   assert(html.includes('POP reminder → F&amp;F on resignation'), 'last update note missing');

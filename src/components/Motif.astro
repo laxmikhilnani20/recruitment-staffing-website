@@ -43,6 +43,7 @@ const note = ['updates','contact'].includes(kind);
   ) : (
     <g stroke="var(--ink)" stroke-width="3">
       <path d={kind==='404'?'M37 80Q49 14 84 48M123 88Q148 133 166 58':'M37 80Q54 -8 100 70T166 58'}/>
+      {kind==='404' && <path class="bridge" d="M84 48L123 88" pathLength="1"/>}
       {[37,100,166].map((x,i)=><circle cx={x} cy={[80,70,58][i]} r={i===1?19:12} fill={i===1?'var(--accent)':'var(--paper)'}/>)}
     </g>
   )}
@@ -50,6 +51,8 @@ const note = ['updates','contact'].includes(kind);
 </svg>
 <style>
   svg {display:block;overflow:visible}
+  .bridge {stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset var(--dur-long) var(--ease)}
+  :global([data-reconnect][aria-pressed=true]) .bridge {stroke-dashoffset:0}
   @media(prefers-reduced-motion:no-preference){
     .loop {stroke-dasharray:1;animation:draw var(--dur-reveal) var(--ease-in-out) both}
     .bar {transform-origin:bottom;transform-box:fill-box;animation:grow var(--dur-reveal) var(--ease)}

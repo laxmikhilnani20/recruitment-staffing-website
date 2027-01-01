@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import WorkforceArt from '../components/WorkforceArt.astro';
+import CostComparison from '../components/CostComparison.astro';
 import Motif from '../components/Motif.astro';
 import ThreadStory from '../components/ThreadStory.astro';
 import GateFlow from '../components/GateFlow.astro';
@@ -95,6 +96,7 @@ import { site, withBase } from '../data/site';
   <section id="pricing" class="section section-sand">
     <div class="container">
       <SectionHeader heading="Pricing." lede="Two ways to pay. Every module included." />
+      <CostComparison />
       <ul class="price-plans" role="list">
         {
           pricingPlans.map((plan, index) => (

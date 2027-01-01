@@ -1,8 +1,10 @@
 ---
 import Icon from './Icon.astro';
+import CostComparison from './CostComparison.astro';
 import { pricingPlans, pricingNotes } from '../data/pricing';
 ---
 
+<CostComparison />
 <ul class="pricing-grid" role="list">
   {
     pricingPlans.map((plan, index) => (

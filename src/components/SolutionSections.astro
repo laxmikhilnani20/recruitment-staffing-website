@@ -2,6 +2,7 @@
 import SectionHeader from './SectionHeader.astro';
 import CycleDial from './CycleDial.astro';
 import Icon from './Icon.astro';
+import Motif from './Motif.astro';
 import { differentiators, gates, moduleGroups, roles } from '../data/home';
 import { pricingPlans } from '../data/pricing';
 import { withBase } from '../data/site';
@@ -15,6 +16,7 @@ const { page } = Astro.props;
 
 // Families always render in platform order, with the name taken from moduleGroups.
 const families = moduleGroups.map((group) => ({
+  slug:group.slug,
   name: group.family,
   benefit: page.familyBenefits.find((item) => item.slug === group.slug)?.benefit ?? '',
   href: withBase(`/platform/${group.slug}/`),
@@ -34,6 +36,7 @@ const team = page.roleNames
         families.map((family, index) => (
           <li data-reveal style={`--i: ${index}`}>
             <a class="family-link" href={family.href}>
+              <Motif kind={family.slug} />
               <span class="family-body">
                 <span class="family-name">{family.name}</span>
                 <span class="family-benefit">{family.benefit}</span>
@@ -213,13 +216,18 @@ const team = page.roleNames
 
   .family-link {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: clamp(52px,9vw,112px) minmax(0, 1fr) auto;
     align-items: center;
     gap: 8px 20px;
     min-height: 44px;
     padding-block: clamp(18px, 2.5vw, 24px);
     color: inherit;
     text-decoration: none;
+  }
+  @media(max-width:520px){
+    .family-link {gap:10px;grid-template-columns:1fr auto}
+    .family-link :global(svg[data-artwork]) {width:76px}
+    .family-body {grid-area:2/1/3/3}
   }
 
   .family-body {
